@@ -4,8 +4,8 @@
         <meta charset="utf-8">
         <title>Create account</title>
         <link href = "CSS/log.css" rel="stylesheet">
+        <script href="header.js" defer></script>
     </head>
-    <script href="header.js" defer></script>
     <body>
     <header>
     <nav>

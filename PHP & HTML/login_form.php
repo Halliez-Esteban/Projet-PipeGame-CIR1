@@ -9,8 +9,8 @@
     <meta charset="UTF-8">
     <link href = "CSS/log.css" rel="stylesheet">
     <title>Connect</title>
+    <script href="header.js" defer></script>
 </head>
-<script href="header.js" defer></script>
 <body>
     <header>
     <nav>
