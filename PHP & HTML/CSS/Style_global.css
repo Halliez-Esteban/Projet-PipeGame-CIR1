@@ -18,9 +18,10 @@
     border:solid;
 }
 
-.Bouton1{/*Css relatif a tous les boutons de conexion*/
+.login{/*Css relatif a tous les boutons de conexion*/
     position:relative;
     display: flex;
+    top: 20px;
     width: 20%;
     min-height: 30px;
     padding: 5px;
@@ -38,16 +39,17 @@
     border: solid var(rgb(189, 95, 189));
 }
 
-.Bouton1:hover{
+.login:hover{
     position:relative;
     background-color: var(--rose);
     border: solid var(--rose);
     color: var(black);
     transition: 0.5s;
 }
-.Bouton2{/*Css relatif a tous les boutons de conexion*/
+.signin{/*Css relatif a tous les boutons de conexion*/
     position:relative;
     display: flex;
+    top: 45%;
     width: 20%;
     min-height: 30px;
     padding: 5px;
@@ -65,7 +67,7 @@
     border: solid var(--verdigris);
 }
 
-.Bouton2:hover{
+.signin:hover{
     position:relative;
     background-color: var(--vertclair);
     border: solid var(--vertclair);
@@ -73,9 +75,10 @@
     transition: 0.5s;
 }
 
-.Bouton3{/*Css relatif a tous les boutons de conexion*/
+.guest{/*Css relatif a tous les boutons de conexion*/
     position:relative;
     display: flex;
+    top: 75%;
     width: 20%;
     min-height: 30px;
     padding: 5px;
@@ -93,7 +96,7 @@
     border: solid var(--verdigris);
 }
 
-.Bouton3:hover{
+.guest:hover{
     position:relative;
     background-color: var(--vertclair);
     border: solid var(--vertclair);
