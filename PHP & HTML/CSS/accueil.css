@@ -1,3 +1,7 @@
+*{
+  margin: 0;
+  padding: 0;
+}
 body {
     background-color:#40798C;
     font-family: "Exo 2", sans-serif;
@@ -18,8 +22,18 @@ main {
 }
 footer {
   border-top:2px solid white;
-  background-color: #A790A5;
+  background-color: #4C1E4F;
   grid-area: footer;
+  color: white;
+  border-bottom: 0px;
+  border-left: 0px;
+  border-right: 0px;
+  border-top: 0.5px;
+  border-style: solid;
+  grid-area: footer;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
 }
 
 h1 {
@@ -48,6 +62,7 @@ h1 {
 }
 
 header {
+  text-align:center;
   position: sticky;
   display: inline;
   height: 100%;
@@ -68,11 +83,11 @@ nav{
   bottom: -5px;
 }
 
-.accueil,
-.score,
-.theme,
-.login,
-.who {
+ .accueil,
+ .score,
+ .theme,
+ .login,
+ .who {
   color: white;
   font-family: sans-serif;
   text-decoration: none;
@@ -88,6 +103,7 @@ ul {
   display: inline;
   list-style-type: none;
   margin: auto;
+  padding:auto;
 }
 
 ul li {

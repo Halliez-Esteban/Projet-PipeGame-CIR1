@@ -18,7 +18,8 @@
     border:solid;
 }
 
-.login{/*Css relatif a tous les boutons de conexion*/
+
+.log{/*Css relatif a tous les boutons de connexion*/
     position:relative;
     display: flex;
     top: 20px;
@@ -39,7 +40,7 @@
     border: solid var(rgb(189, 95, 189));
 }
 
-.login:hover{
+.log:hover{
     position:relative;
     background-color: var(--rose);
     border: solid var(--rose);
