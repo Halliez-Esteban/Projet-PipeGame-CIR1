@@ -60,4 +60,4 @@ bool isGameEnd(Pipe* tab[]);
 Pipe* InitPipe();
 Game InitGame();
 bool solveGame(Game* game);
-bool solveGameDFS(Pipe * current, Pipe * tab[]); #pragma once
+bool solveGameDFS(Pipe * current, Pipe * tab[]);
