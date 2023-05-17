@@ -22,12 +22,12 @@
 .log{/*Css relatif a tous les boutons de connexion*/
     position:relative;
     display: flex;
-    top: 20px;
+    top: 85px;
     width: 20%;
     min-height: 30px;
     padding: 5px;
     margin: auto;
-    background-color: var(rgb(189, 95, 189));
+    background-color: var(#b55db9);
     color: black;
     justify-content: center;
     align-items: center;
@@ -37,25 +37,25 @@
     transition: 0.5s;
     text-decoration: none;
     text-align: center;
-    border: solid var(rgb(189, 95, 189));
+    border: solid var(#b55db9);
 }
 
 .log:hover{
     position:relative;
-    background-color: var(--rose);
-    border: solid var(--rose);
+    background-color: var(#F5F5DC);
+    border: solid var(#F5F5DC);
     color: var(black);
     transition: 0.5s;
 }
 .signin{/*Css relatif a tous les boutons de conexion*/
     position:relative;
     display: flex;
-    top: 45%;
+    top: 100px;
     width: 20%;
     min-height: 30px;
     padding: 5px;
     margin: auto;
-    background-color: var(--verdigris);
+    background-color: var(#8268ad);
     color: black;
     justify-content: center;
     align-items: center;
@@ -65,13 +65,13 @@
     transition: 0.5s;
     text-decoration: none;
     text-align: center;
-    border: solid var(--verdigris);
+    border: solid var(#8268ad);
 }
 
 .signin:hover{
     position:relative;
-    background-color: var(--vertclair);
-    border: solid var(--vertclair);
+    background-color: var(#F5F5DC);
+    border: solid var(#F5F5DC);
     color: var(black);
     transition: 0.5s;
 }
@@ -79,12 +79,12 @@
 .guest{/*Css relatif a tous les boutons de conexion*/
     position:relative;
     display: flex;
-    top: 75%;
+    top: 150px;
     width: 20%;
     min-height: 30px;
     padding: 5px;
     margin: auto;
-    background-color: var(--verdigris);
+    background-color: var(#60a1b6);
     color: black;
     justify-content: center;
     align-items: center;
@@ -94,13 +94,13 @@
     transition: 0.5s;
     text-decoration: none;
     text-align: center;
-    border: solid var(--verdigris);
+    border: solid var(#60a1b6);
 }
 
 .guest:hover{
     position:relative;
-    background-color: var(--vertclair);
-    border: solid var(--vertclair);
+    background-color: var(#F5F5DC);
+    border: solid var(#F5F5DC);
     color: var(black);
     transition: 0.5s;
 }

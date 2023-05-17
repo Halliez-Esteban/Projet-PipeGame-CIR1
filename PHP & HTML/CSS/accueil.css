@@ -19,6 +19,8 @@ body {
 main {
   margin-top:30px;
   grid-area: accueil;
+  background: rgb(67,204,205);
+  background: linear-gradient(0deg, rgba(67,204,205,1) 6%, rgba(144,14,128,1) 93%);
 }
 footer {
   border-top:2px solid white;
