@@ -15,7 +15,19 @@
 //#define easy 8
 // #define intermediate 15
 // #define hard 20
+#ifdef test
+#define SIZE 2
+#endif
+#ifdef easy
 #define SIZE 8
+#endif
+#ifdef intermediate
+#define SIZE 15
+#endif
+#ifdef hard
+#define SIZE 20
+#endif
+
 
 /*-------------------------------------------------------------------------------------------*/
 /*----------------------------------Définition des types-------------------------------------*/

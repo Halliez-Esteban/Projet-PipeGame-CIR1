@@ -1,6 +1,6 @@
 #include "plomber.h"
 
-bool isConnected(int side, Pipe* tuyau, Pipe* tab[])
+bool isConnected(int side, Pipe* tuyau, Pipe tab[SIZE][SIZE])
 {
     switch (side)
     {
@@ -25,13 +25,13 @@ bool isConnected(int side, Pipe* tuyau, Pipe* tab[])
     return false;
 }
 
-bool isAtValidPlace(Pipe tuyau, Pipe* tab[]) {
+bool isAtValidPlace(Pipe tuyau, Pipe tab[SIZE][SIZE]) {
     if (isConnected(RIGHT, &tuyau, tab) && isConnected(LEFT, &tuyau, tab) && isConnected(UP, &tuyau, tab) && isConnected(DOWN, &tuyau, tab)) return true;
     return false;
 }
 
 
-bool isGameEnd(Pipe* tab[]) {
+bool isGameEnd(Pipe tab[SIZE][SIZE]) {
     for (int i = 0; i < SIZE; i++) {
         for (int j = 0; j < SIZE; j++) {
             if (!isAtValidPlace(tab[i][j], tab)) return false;
@@ -40,7 +40,7 @@ bool isGameEnd(Pipe* tab[]) {
     return true;
 }
 
-bool solveGameDFS(Pipe* current, Pipe* tab[]) {
+bool solveGameDFS(Pipe* current, Pipe tab[SIZE][SIZE]) {
     int i = 0;
     if (isGameEnd(tab)) {
         // Le jeu est terminé, une solution a été trouvée
