@@ -4,8 +4,8 @@
         <meta charset="utf-8">
         <link href="CSS/game.css" rel="stylesheet">
         <title>IDROLICO</title>
+        <script href="header.js" defer></script>
     </head>
-    <script href="header.js" defer></script>
     <body>
         <header>
         <nav>

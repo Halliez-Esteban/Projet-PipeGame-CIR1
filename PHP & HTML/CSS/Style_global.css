@@ -9,14 +9,13 @@
 }
 
 .boite{
-    display:flex;
-    border: solid;
-    position:center;
-    width:90%;
-    left: 50;
+    display: flex;
+    position: absolute;
     justify-content: center;
     align-items: center;
-    flex-direction: row;
+    height: 100px;
+    width: 100px;
+    border:solid;
 }
 
 .Bouton1{/*Css relatif a tous les boutons de conexion*/
@@ -26,7 +25,7 @@
     min-height: 30px;
     padding: 5px;
     margin: auto;
-    background-color: var(--verdigris);
+    background-color: var(rgb(189, 95, 189));
     color: black;
     justify-content: center;
     align-items: center;
@@ -36,13 +35,13 @@
     transition: 0.5s;
     text-decoration: none;
     text-align: center;
-    border: solid var(--verdigris);
+    border: solid var(rgb(189, 95, 189));
 }
 
 .Bouton1:hover{
     position:relative;
-    background-color: var(--vertclair);
-    border: solid var(--vertclair);
+    background-color: var(--rose);
+    border: solid var(--rose);
     color: var(black);
     transition: 0.5s;
 }

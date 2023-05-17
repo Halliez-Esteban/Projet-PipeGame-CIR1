@@ -1,25 +1,18 @@
-let head = document.querySelector("header");
+var prevScrollpos = window.pageYOffset;
 
-function disappear(prevPos, currPos){
-    if(currPos > prevPos){
-        head.setAttribute("hidden", "");
-    }
-    else{
-        head.removeAttribute("hidden");
-    }
+/* Get the header element and it's position */
+var headerDiv = document.querySelector("header");
+var headerBottom = headerDiv.offsetTop + headerDiv.offsetHeight;
+
+window.onscroll = function() {
+  var currentScrollPos = window.pageYOffset;
+
+  if (prevScrollpos <= currentScrollPos ){
+      headerDiv.style.top ="-2.5rem";
+  }
+  else{  
+      headerDiv.style.top = "0";
+  }
+
+  prevScrollpos = currentScrollPos;
 }
-
-let lastKnownPos = 0; scrollPos;
-let ticking = false;
-
-document.addEventListener("scroll", (event)=>{
-    scrollPos = window.scrollY;
-    if(!ticking){
-        window.requestAnimationFrame(()=>{
-            disappear(lastKnownPos, scrollPos);
-            ticking = false;
-        });
-        ticking = true;
-    }
-    lastKnownPos = scrollPos;
-});

@@ -1,5 +1,5 @@
 body {
-    background-color:#4C1E4F;
+    background-color:#40798C;
     font-family: "Exo 2", sans-serif;
     font-size: 10px;
     overflow-x: hidden;
@@ -18,7 +18,7 @@ main {
 }
 footer {
   border-top:2px solid white;
-  background-color: #4C1E4F;
+  background-color: #A790A5;
   grid-area: footer;
 }
 
