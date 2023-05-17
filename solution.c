@@ -74,5 +74,5 @@ bool solveGameDFS(Pipe* current, Pipe* tab[]) {
 
 bool solveGame(Game* game) {
     // Appelle l'algorithme de résolution en profondeur (DFS)
-    return solveGameDFS(game->beginning, game->tab);
+    return solveGameDFS(game->begin, game->tab);
 }

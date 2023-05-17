@@ -4,7 +4,7 @@ int main() {
     int k = 0;
     Game testgame;
     testgame.size = 2;
-    testgame.beginning = NULL;
+    testgame.begin = NULL;
     testgame.end = NULL;
 
     Pipe* pipe1 = (Pipe*)malloc(sizeof(Pipe));
@@ -66,7 +66,7 @@ int main() {
     testgame.tab[1][0] = pipe4;
 
     // Assignation des pointeurs beginning et end dans testgame
-    testgame.beginning = pipe1;
+    testgame.begin = pipe1;
     testgame.end = pipe4;
 
     if (solveGame(&testgame)) {

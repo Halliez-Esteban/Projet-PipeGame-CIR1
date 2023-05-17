@@ -12,6 +12,7 @@
 #define DOWN 2
 #define SIZE 8
 #define test 2
+//#define easy 8
 // #define intermediate 15
 // #define hard 20
 #define SIZE 8
@@ -20,30 +21,36 @@
 /*----------------------------------Définition des types-------------------------------------*/
 /*-------------------------------------------------------------------------------------------*/
 
-typedef struct pipe {
-    int direction[4]; // [right,up,left,down]
-    int x;
+//Création de la structure tuyau
+typedef struct Pipe {
+    int direction[4]; //Position 0: up; 1: right; 2: down; 3:left 
+    int x; //Coordonnées du Pipe dans le niveau
     int y;
-    struct pipe* previous[4]; //[right, up, left,down] pointeur sur le précédent si le tuyau est ouvert a cet endroit, sinon NULL
+    struct Pipe* previous[4]; //[right, up, left,down] pointeur sur le précédent si le tuyau est ouvert a cet endroit, sinon NULL
+    int nbr_sorties;
 }Pipe;
 
+
+//Création de la structure jeu
 typedef struct game {
-    int size; //Taille de la grille de niveau
-#ifdef test
-    struct pipe* tab[2][2];
-#endif
+	int size; //Taille de la grille de niveau
 #ifdef easy
-    struct pipe* tab[8][8];
+	struct Pipe* tab[8][8];
 #endif
 #ifdef intermediate
-    struct pipe* tab[15][15];
+	struct Pipe* tab[15][15];
 #endif
 #ifdef hard
-    struct pipe* tab[20][20];
+	struct Pipe* tab[20][20];
 #endif
-    Pipe* beginning;
-    Pipe* end;
+#ifdef test
+	struct Pipe* tab[2][2];
+#endif
+	Pipe* begin; //Coordonnées du premier tuyau
+	Pipe* end; //Coordonnées du dernier tuyau
+	int points;
 }Game;
+
 
 
 
