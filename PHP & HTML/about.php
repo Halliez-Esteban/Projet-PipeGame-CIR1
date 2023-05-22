@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <link href="CSS/game.css" rel="stylesheet">
+        <title>MayneKraft 2.0</title>
+    </head>
+    <body>
+        <header>
+            <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
+            
+            <div id="nav">
+            <nav>
+                <ul>
+                    <li><a class="accueil" href="accueil.php">HOME</a></li>
+                    <li><a class="score" href="score.php">SCORE</a></li>
+                    <li><a class="theme" href="theme.php">THEME</a> </li>
+                    <li><a class="login" href="login.php">MY ACCOUNT</a></li>
+                    <li><a class="who" href="who.html">ABOUT US</a></li>
+                </ul>
+            </nav>  
+            </div>
+        </header>
+        <main>
+        <h1> Le scooby gang </h1>
+        <h2> les membres de ce groupe fantastique:</h2> 
+        
+
+
+
+
+        </main>
+        </div>
+        <div class="contacter">
+            <h2>Contact us</h2>
+            <ul>
+                <li><p>E-mail :  Ferrari.corp@gmail.com</p></li>
+                <li><p>phone number : 0650184350</p></li>
+                <li><a href="contact.html">Contact form</a></li>
+            </ul>
+        </div>
+        <div class="legal">
+            <h2>Legal Notice</h2>
+            <ul>
+                <li><a href="#">Terms and Conditions of Use</a></li>
+                <li><a href="#">General Terms and Conditions of Sale</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+        </footer>
+    </body>
+</html>
