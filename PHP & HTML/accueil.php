@@ -19,11 +19,10 @@
                 <li><a class="score" href="score.php">SCORE</a></li>
                 <li><a class="theme" href="theme.php">THEME</a> </li>
                 <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
-                <li><a class="who" href="about.html">ABOUT US</a></li>
+                <li><a class="who" href="who.html">ABOUT US</a></li>
             </ul>
         </nav>  
         </header>
-
         <main>
             <div>
                 <?php

@@ -80,6 +80,28 @@ header {
   border-bottom: 2px solid white;
 }
 
+header>a{
+  position:absolute;
+  height:25px;
+  width:200px;
+  left:20px;
+  top:20px;
+  color:white;
+  z-index:1000;
+}
+
+#Titre{
+  height:100%;
+  width:100%;
+}
+
+header nav{
+  display: block;
+  text-align:center;
+  position: relative;
+  bottom: -8px;
+}
+
 nav{
   position: relative;
   display: inline;
