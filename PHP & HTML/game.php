@@ -4,19 +4,22 @@
         <meta charset="utf-8">
         <link href="CSS/game.css" rel="stylesheet">
         <title>IDROLICO</title>
-        <script href="header.js" defer></script>
     </head>
     <body>
         <header>
-        <nav>
-            <ul>
-                <li><a class="accueil" href="index.php">HOME</a></li>
-                <li><a class="score" href="score.php">SCORE</a></li>
-                <li><a class="theme" href="theme.php">THEME</a> </li>
-                <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
-                <li><a class="who" href="who.html">ABOUT US</a></li>
-            </ul>
-        </nav>  
+            <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
+            
+            <div id="nav">
+            <nav>
+                <ul>
+                    <li><a class="accueil" href="accueil.php">HOME</a></li>
+                    <li><a class="score" href="score.php">SCORE</a></li>
+                    <li><a class="theme" href="theme.php">THEME</a> </li>
+                    <li><a class="login" href="login.php">MY ACCOUNT</a></li>
+                    <li><a class="who" href="who.html">ABOUT US</a></li>
+                </ul>
+            </nav>  
+            </div>
         </header>
         <main>
             <div class="game">
