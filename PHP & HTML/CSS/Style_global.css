@@ -1,31 +1,34 @@
-*{
-    --rose: #A790A5; /*Variables générales pour le site*/
+* {
+    --rose: #A790A5;
     --cerulean: #40798C;
     --verdigris: #70A9A1;
     --vertclair: #9EC1A3;
     --palatinate: #4C1E4F;
-    --main-font: "Josefin Sans",sans-serif;
+    --main-font: "Josefin Sans", sans-serif;
+    --color: #b55db9;
+    --beige: #F5F5DC;
     font-family: var(--main-font);
-}
-
-.boite{
+  }
+  
+  .boite {
     display: flex;
     position: absolute;
     justify-content: center;
     align-items: center;
     height: 100px;
     width: 100px;
-    border:solid;
-}
-
-.Bouton1{/*Css relatif a tous les boutons de conexion*/
-    position:relative;
+    border: solid;
+  }
+  
+  .log {
+    position: relative;
     display: flex;
+    top: 85px;
     width: 20%;
     min-height: 30px;
     padding: 5px;
     margin: auto;
-    background-color: var(rgb(189, 95, 189));
+    background-color: var(--color);
     color: black;
     justify-content: center;
     align-items: center;
@@ -35,19 +38,50 @@
     transition: 0.5s;
     text-decoration: none;
     text-align: center;
-    border: solid var(rgb(189, 95, 189));
-}
-
-.Bouton1:hover{
-    position:relative;
-    background-color: var(--rose);
-    border: solid var(--rose);
-    color: var(black);
+    border: solid var(--color);
+  }
+  
+  .log:hover {
+    position: relative;
+    background-color: #F5F5DC;
+    border: solid var(--color);
+    color: black;
     transition: 0.5s;
-}
-.Bouton2{/*Css relatif a tous les boutons de conexion*/
-    position:relative;
+  }
+  
+  .signin {
+    position: relative;
     display: flex;
+    top: 100px;
+    width: 20%;
+    min-height: 30px;
+    padding: 5px;
+    margin: auto;
+    background-color: var(--cerulean);
+    color: black;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    transition: 0.5s;
+    text-decoration: none;
+    text-align: center;
+    border: solid var(--cerulean);
+  }
+  
+  .signin:hover {
+    position: relative;
+    background-color: #F5F5DC;
+    border: solid var(--cerulean);
+    color: black;
+    transition: 0.5s;
+  }
+  
+  .guest {
+    position: relative;
+    display: flex;
+    top: 150px;
     width: 20%;
     min-height: 30px;
     padding: 5px;
@@ -65,38 +99,10 @@
     border: solid var(--verdigris);
 }
 
-.Bouton2:hover{
+.guest:hover{
     position:relative;
-    background-color: var(--vertclair);
-    border: solid var(--vertclair);
-    color: var(black);
-    transition: 0.5s;
-}
-
-.Bouton3{/*Css relatif a tous les boutons de conexion*/
-    position:relative;
-    display: flex;
-    width: 20%;
-    min-height: 30px;
-    padding: 5px;
-    margin: auto;
-    background-color: var(--verdigris);
+    background-color:#F5F5DC;
+    border: solid #F5F5DC;
     color: black;
-    justify-content: center;
-    align-items: center;
-    border-radius: 20px;
-    font-size: 24px;
-    font-weight: bold;
-    transition: 0.5s;
-    text-decoration: none;
-    text-align: center;
-    border: solid var(--verdigris);
-}
-
-.Bouton3:hover{
-    position:relative;
-    background-color: var(--vertclair);
-    border: solid var(--vertclair);
-    color: var(black);
     transition: 0.5s;
 }
