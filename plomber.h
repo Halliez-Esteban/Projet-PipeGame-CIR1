@@ -10,7 +10,6 @@
 #define UP 0
 #define LEFT 3
 #define DOWN 2
-#define SIZE 8
 #define test 2
 //#define easy 8
 // #define intermediate 15
@@ -73,10 +72,10 @@ typedef struct game {
 
 void turn(Pipe* t);
 //void solution(Pipe* tab[], Pipe first);
-bool isConnected(int side, Pipe* tuyau, Pipe* tab[]);
-bool isAtValidPlace(Pipe tuyau, Pipe* tab[]);
-bool isGameEnd(Pipe* tab[]);
+bool isConnected(int side, Pipe* tuyau, Pipe* tab[SIZE][SIZE]);
+bool isAtValidPlace(Pipe tuyau, Pipe* tab[SIZE][SIZE]);
+bool isGameEnd(Pipe* tab[SIZE][SIZE]);
 Pipe* InitPipe();
 Game InitGame();
 bool solveGame(Game* game);
-bool solveGameDFS(Pipe * current, Pipe * tab[]);
+bool solveGameDFS(Pipe * current, Pipe * tab[SIZE][SIZE]);
