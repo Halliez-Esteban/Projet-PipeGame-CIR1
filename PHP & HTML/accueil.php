@@ -9,7 +9,6 @@
         <link href = "CSS/accueil.css" rel="stylesheet">  
         <link href = "CSS/Style_global.css" rel="stylesheet">
         <title>Home</title>
-        <script href="header.js" defer></script>
     </head>
     <body>
     <header>

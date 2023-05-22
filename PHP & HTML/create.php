@@ -13,7 +13,7 @@
 
         if($passwd === $verif_passwd){
             require("conn_bdd.php");
-            $reqSQL="INSERT INTO users(user_name,passwd,last_lvl_reached) VALUES (:user_name,:passwd,:lastlvlreached)";
+            $reqSQL="INSERT INTO users(name,passwd,last_lvl_reached) VALUES (:user_name,:passwd,:lastlvlreached)";
             $req = $conn->prepare($reqSQL);
             $req->execute(array(':user_name'=>$name,':passwd'=>$passwd,':lastlvlreached'=>1));
             header("Location:game.php");

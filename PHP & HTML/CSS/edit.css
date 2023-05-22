@@ -1,0 +1,23 @@
+.grid8, .grid15, .grid20{
+    display: grid;
+    border: solid 2px black;
+}
+
+.case{
+    border: solid 0.5px black;
+}
+
+.grid8{
+    grid-template-columns: repeat(8,100px);
+    grid-template-rows: repeat(8,100px);
+}
+
+.grid15{
+    grid-template-columns: repeat(15,50px);
+    grid-template-rows: repeat(15,50px);
+}
+
+.grid20{
+    grid-template-columns: repeat(20,25px);
+    grid-template-rows: repeat(20,25px);
+}
