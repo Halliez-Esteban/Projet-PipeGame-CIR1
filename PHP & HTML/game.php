@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <link href="CSS/game.css" rel="stylesheet">
-        <title>IDROLICO</title>
+        <title>MayneKraft 2.0</title>
     </head>
     <body>
         <header>
