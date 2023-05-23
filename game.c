@@ -116,20 +116,20 @@ Pipe* InitPipe() {
 
 
 Game InitGame() {
-	Game game;
-	game.points = 0;
+	Game newgame;
+	newgame.points = 0;
 
 #ifdef test
 	//Création du niveau
 	for (int i = 0; i < 2; i++) { //Grille de 8x8
 		for (int j = 0; j < 2; j++) {
-			game.tab[i][j] = InitPipe();
-			game.tab[i][j]->x = i;
-			game.tab[i][j]->y = j;
-			game.points += game.tab[i][j]->nbr_sorties;
+			newgame.tab[i][j] = InitPipe();
+			newgame.tab[i][j]->x = i;
+			newgame.tab[i][j]->y = j;
+			newgame.points += newgame.tab[i][j]->nbr_sorties;
 		}
 	}
-	game.size = 4;
+	newgame.size = 4;
 
 	//Création du début du niveau
 	int begin_x;
@@ -146,16 +146,16 @@ Game InitGame() {
 
 	for (int i = 0; i < 2; i++) {
 		for (int j = 0; j < 2; j++) {
-			if ((game.tab[i][j]->x == begin_x) && (game.tab[i][j]->y == begin_y)) { //On repère le tuyau de départ dans son code propre 
-				game.begin = game.tab[i][j];
+			if ((newgame.tab[i][j]->x == begin_x) && (newgame.tab[i][j]->y == begin_y)) { //On repère le tuyau de départ dans son code propre 
+				newgame.begin = newgame.tab[i][j];
 			}
-			if ((game.tab[i][j]->x == end_x) && (game.tab[i][j]->y == end_y)) { //On repère le tuyau de fin dans son code propre 
-				game.end = game.tab[i][j];
+			if ((newgame.tab[i][j]->x == end_x) && (newgame.tab[i][j]->y == end_y)) { //On repère le tuyau de fin dans son code propre 
+				newgame.end = newgame.tab[i][j];
 			}
 		}
 	}
 
-	return game;
+	return newgame;
 }
 #endif
 

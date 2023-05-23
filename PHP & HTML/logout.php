@@ -1,6 +1,6 @@
 <?php
 session_start();
-if(isset($_SESSION["last_lvl"]) && isset($_SESSION["login"] && isset($_SESSION["name"])) && isset($_SESSION["id"])){
+if(isset($_SESSION["last_lvl"]) && isset($_SESSION["login"]) && isset($_SESSION["name"]) && isset($_SESSION["id"])){
     require("conn_bdd.php");
     $reqSQL = "SELECT last_lvl_reached FROM users WHERE name = ?";
     $req = $conn->prepare($reqSQL);
