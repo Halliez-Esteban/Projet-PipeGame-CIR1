@@ -720,10 +720,18 @@ session_start();
                 <div class="case" hidden>399</div>
                 <div class="case" hidden>400</div>
             </div>
-            <div>Choose a grid type</div>
+            <div>Choose a grid type (please close the grid first before changing)</div>
             <button id="8x8">8x8</button>
             <button id="15x15">15x15</button>
             <button id="20x20">20x20</button>
+            <br><br>
+            <div>Add a tile</div>
+            <button id="rastraight"><img src="pictures/rail_droit.png"></button>
+            <button id="raturn"><img src="pictures/rail_courbe.png"></button>
+            <button id="restraight"></button>
+            <button id="return"></button>
+            <button id="wstraight"></button>
+            <button id="wturn"></button>
         </main>
         <footer>
             <div class="reseaux">
