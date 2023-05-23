@@ -26,124 +26,699 @@ session_start();
         </header>
         <main>
             <div class="grid8" hidden>
-                <div class="case" id="c8-1-1" hidden>1</div>
-                <div class="case" id="c8-1-2" hidden>2</div>
-                <div class="case" id="c8-1-3" hidden>3</div>
-                <div class="case" id="c8-1-4" hidden>4</div>
-                <div class="case" id="c8-1-5" hidden>5</div>
-                <div class="case" id="c8-1-6" hidden>6</div>
-                <div class="case" id="c8-1-7" hidden>7</div>
-                <div class="case" id="c8-1-8" hidden>8</div>
-                <div class="case" id="c8-2-1" hidden>9</div>
-                <div class="case" id="c8-2-2" hidden>10</div>
-                <div class="case" id="c8-2-3" hidden>11</div>
-                <div class="case" id="c8-2-4" hidden>12</div>
-                <div class="case" id="c8-2-5" hidden>13</div>
-                <div class="case" id="c8-2-6" hidden>14</div>
-                <div class="case" id="c8-2-7" hidden>15</div>
-                <div class="case" id="c8-2-8" hidden>16</div>
-                <div class="case" id="c8-3-1" hidden>17</div>
-                <div class="case" id="c8-3-2" hidden>18</div>
-                <div class="case" id="c8-3-3" hidden>19</div>
-                <div class="case" id="c8-3-4" hidden>20</div>
-                <div class="case" id="c8-3-5" hidden>21</div>
-                <div class="case" id="c8-3-6" hidden>22</div>
-                <div class="case" id="c8-3-7" hidden>23</div>
-                <div class="case" id="c8-3-8" hidden>24</div>
-                <div class="case" id="c8-4-1" hidden>25</div>
-                <div class="case" id="c8-4-2" hidden>26</div>
-                <div class="case" id="c8-4-3" hidden>27</div>
-                <div class="case" id="c8-4-4" hidden>28</div>
-                <div class="case" id="c8-4-5" hidden>29</div>
-                <div class="case" id="c8-4-6" hidden>30</div>
-                <div class="case" id="c8-4-7" hidden>31</div>
-                <div class="case" id="c8-4-8" hidden>32</div>
-                <div class="case" id="c8-5-1" hidden>33</div>
-                <div class="case" id="c8-5-2" hidden>34</div>
-                <div class="case" id="c8-5-3" hidden>35</div>
-                <div class="case" id="c8-5-4" hidden>36</div>
-                <div class="case" id="c8-5-5" hidden>37</div>
-                <div class="case" id="c8-5-6" hidden>38</div>
-                <div class="case" id="c8-5-7" hidden>39</div>
-                <div class="case" id="c8-5-8" hidden>40</div>
-                <div class="case" id="c8-6-1" hidden>41</div>
-                <div class="case" id="c8-6-2" hidden>42</div>
-                <div class="case" id="c8-6-3" hidden>43</div>
-                <div class="case" id="c8-6-4" hidden>44</div>
-                <div class="case" id="c8-6-5" hidden>45</div>
-                <div class="case" id="c8-6-6" hidden>46</div>
-                <div class="case" id="c8-6-7" hidden>47</div>
-                <div class="case" id="c8-6-8" hidden>48</div>
-                <div class="case" id="c8-7-1" hidden>49</div>
-                <div class="case" id="c8-7-2" hidden>50</div>
-                <div class="case" id="c8-7-3" hidden>51</div>
-                <div class="case" id="c8-7-4" hidden>52</div>
-                <div class="case" id="c8-7-5" hidden>53</div>
-                <div class="case" id="c8-7-6" hidden>54</div>
-                <div class="case" id="c8-7-7" hidden>55</div>
-                <div class="case" id="c8-7-8" hidden>56</div>
-                <div class="case" id="c8-8-1" hidden>57</div>
-                <div class="case" id="c8-8-2" hidden>58</div>
-                <div class="case" id="c8-8-3" hidden>59</div>
-                <div class="case" id="c8-8-4" hidden>60</div>
-                <div class="case" id="c8-8-5" hidden>61</div>
-                <div class="case" id="c8-8-6" hidden>62</div>
-                <div class="case" id="c8-8-7" hidden>63</div>
-                <div class="case" id="c8-8-8" hidden>64</div>
+                <div class="case" hidden>1</div>
+                <div class="case" hidden>2</div>
+                <div class="case" hidden>3</div>
+                <div class="case" hidden>4</div>
+                <div class="case" hidden>5</div>
+                <div class="case" hidden>6</div>
+                <div class="case" hidden>7</div>
+                <div class="case" hidden>8</div>
+                <div class="case" hidden>9</div>
+                <div class="case" hidden>10</div>
+                <div class="case" hidden>11</div>
+                <div class="case" hidden>12</div>
+                <div class="case" hidden>13</div>
+                <div class="case" hidden>14</div>
+                <div class="case" hidden>15</div>
+                <div class="case" hidden>16</div>
+                <div class="case" hidden>17</div>
+                <div class="case" hidden>18</div>
+                <div class="case" hidden>19</div>
+                <div class="case" hidden>20</div>
+                <div class="case" hidden>21</div>
+                <div class="case" hidden>22</div>
+                <div class="case" hidden>23</div>
+                <div class="case" hidden>24</div>
+                <div class="case" hidden>25</div>
+                <div class="case" hidden>26</div>
+                <div class="case" hidden>27</div>
+                <div class="case" hidden>28</div>
+                <div class="case" hidden>29</div>
+                <div class="case" hidden>30</div>
+                <div class="case" hidden>31</div>
+                <div class="case" hidden>32</div>
+                <div class="case" hidden>33</div>
+                <div class="case" hidden>34</div>
+                <div class="case" hidden>35</div>
+                <div class="case" hidden>36</div>
+                <div class="case" hidden>37</div>
+                <div class="case" hidden>38</div>
+                <div class="case" hidden>39</div>
+                <div class="case" hidden>40</div>
+                <div class="case" hidden>41</div>
+                <div class="case" hidden>42</div>
+                <div class="case" hidden>43</div>
+                <div class="case" hidden>44</div>
+                <div class="case" hidden>45</div>
+                <div class="case" hidden>46</div>
+                <div class="case" hidden>47</div>
+                <div class="case" hidden>48</div>
+                <div class="case" hidden>49</div>
+                <div class="case" hidden>50</div>
+                <div class="case" hidden>51</div>
+                <div class="case" hidden>52</div>
+                <div class="case" hidden>53</div>
+                <div class="case" hidden>54</div>
+                <div class="case" hidden>55</div>
+                <div class="case" hidden>56</div>
+                <div class="case" hidden>57</div>
+                <div class="case" hidden>58</div>
+                <div class="case" hidden>59</div>
+                <div class="case" hidden>60</div>
+                <div class="case" hidden>61</div>
+                <div class="case" hidden>62</div>
+                <div class="case" hidden>63</div>
+                <div class="case" hidden>64</div>
             </div>
             <div class="grid15" hidden>
-                <div class="case" id="c15-1-1" hidden>1</div>
-                <div class="case" id="c15-1-2" hidden>2</div>
-                <div class="case" id="c15-1-3" hidden>3</div>
-                <div class="case" id="c15-1-4" hidden>4</div>
-                <div class="case" id="c15-1-5" hidden>5</div>
-                <div class="case" id="c15-1-6" hidden>6</div>
-                <div class="case" id="c15-1-7" hidden>7</div>
-                <div class="case" id="c15-1-8" hidden>8</div>
-                <div class="case" id="c15-1-9" hidden>9</div>
-                <div class="case" id="c15-1-10" hidden>10</div>
-                <div class="case" id="c15-1-11" hidden>11</div>
-                <div class="case" id="c15-1-12" hidden>12</div>
-                <div class="case" id="c15-1-13" hidden>13</div>
-                <div class="case" id="c15-1-14" hidden>14</div>
-                <div class="case" id="c15-1-15" hidden>15</div>
-                <div class="case" id="c15-2-1" hidden>16</div>
-                <div class="case" id="c15-2-2" hidden>17</div>
-                <div class="case" id="c15-2-3" hidden>18</div>
-                <div class="case" id="c15-2-4" hidden>19</div>
-                <div class="case" id="c15-2-5" hidden>20</div>
-                <div class="case" id="c15-2-6" hidden>21</div>
-                <div class="case" id="c15-2-7" hidden>22</div>
-                <div class="case" id="c15-2-8" hidden>23</div>
-                <div class="case" id="c15-2-9" hidden>24</div>
-                <div class="case" id="c15-2-10" hidden>25</div>
-                <div class="case" id="c15-2-11" hidden>26</div>
-                <div class="case" id="c15-2-12" hidden>27</div>
-                <div class="case" id="c15-2-13" hidden>28</div>
-                <div class="case" id="c15-2-14" hidden>29</div>
-                <div class="case" id="c15-2-15" hidden>30</div>
+                <div class="case" hidden>1</div>
+                <div class="case" hidden>2</div>
+                <div class="case" hidden>3</div>
+                <div class="case" hidden>4</div>
+                <div class="case" hidden>5</div>
+                <div class="case" hidden>6</div>
+                <div class="case" hidden>7</div>
+                <div class="case" hidden>8</div>
+                <div class="case" hidden>9</div>
+                <div class="case" hidden>10</div>
+                <div class="case" hidden>11</div>
+                <div class="case" hidden>12</div>
+                <div class="case" hidden>13</div>
+                <div class="case" hidden>14</div>
+                <div class="case" hidden>15</div>
+                <div class="case" hidden>16</div>
+                <div class="case" hidden>17</div>
+                <div class="case" hidden>18</div>
+                <div class="case" hidden>19</div>
+                <div class="case" hidden>20</div>
+                <div class="case" hidden>21</div>
+                <div class="case" hidden>22</div>
+                <div class="case" hidden>23</div>
+                <div class="case" hidden>24</div>
+                <div class="case" hidden>25</div>
+                <div class="case" hidden>26</div>
+                <div class="case" hidden>27</div>
+                <div class="case" hidden>28</div>
+                <div class="case" hidden>29</div>
+                <div class="case" hidden>30</div>
+                <div class="case" hidden>31</div>
+                <div class="case" hidden>32</div>
+                <div class="case" hidden>33</div>
+                <div class="case" hidden>34</div>
+                <div class="case" hidden>35</div>
+                <div class="case" hidden>36</div>
+                <div class="case" hidden>37</div>
+                <div class="case" hidden>38</div>
+                <div class="case" hidden>39</div>
+                <div class="case" hidden>40</div>
+                <div class="case" hidden>41</div>
+                <div class="case" hidden>42</div>
+                <div class="case" hidden>43</div>
+                <div class="case" hidden>44</div>
+                <div class="case" hidden>45</div>
+                <div class="case" hidden>46</div>
+                <div class="case" hidden>47</div>
+                <div class="case" hidden>48</div>
+                <div class="case" hidden>49</div>
+                <div class="case" hidden>50</div>
+                <div class="case" hidden>51</div>
+                <div class="case" hidden>52</div>
+                <div class="case" hidden>53</div>
+                <div class="case" hidden>54</div>
+                <div class="case" hidden>55</div>
+                <div class="case" hidden>56</div>
+                <div class="case" hidden>57</div>
+                <div class="case" hidden>58</div>
+                <div class="case" hidden>59</div>
+                <div class="case" hidden>60</div>
+                <div class="case" hidden>61</div>
+                <div class="case" hidden>62</div>
+                <div class="case" hidden>63</div>
+                <div class="case" hidden>64</div>
+                <div class="case" hidden>65</div>
+                <div class="case" hidden>66</div>
+                <div class="case" hidden>67</div>
+                <div class="case" hidden>68</div>
+                <div class="case" hidden>69</div>
+                <div class="case" hidden>70</div>
+                <div class="case" hidden>71</div>
+                <div class="case" hidden>72</div>
+                <div class="case" hidden>73</div>
+                <div class="case" hidden>74</div>
+                <div class="case" hidden>75</div>
+                <div class="case" hidden>76</div>
+                <div class="case" hidden>77</div>
+                <div class="case" hidden>78</div>
+                <div class="case" hidden>79</div>
+                <div class="case" hidden>80</div>
+                <div class="case" hidden>81</div>
+                <div class="case" hidden>82</div>
+                <div class="case" hidden>83</div>
+                <div class="case" hidden>84</div>
+                <div class="case" hidden>85</div>
+                <div class="case" hidden>86</div>
+                <div class="case" hidden>87</div>
+                <div class="case" hidden>88</div>
+                <div class="case" hidden>89</div>
+                <div class="case" hidden>90</div>
+                <div class="case" hidden>91</div>
+                <div class="case" hidden>92</div>
+                <div class="case" hidden>93</div>
+                <div class="case" hidden>94</div>
+                <div class="case" hidden>95</div>
+                <div class="case" hidden>96</div>
+                <div class="case" hidden>97</div>
+                <div class="case" hidden>98</div>
+                <div class="case" hidden>99</div>
+                <div class="case" hidden>100</div>
+                <div class="case" hidden>101</div>
+                <div class="case" hidden>102</div>
+                <div class="case" hidden>103</div>
+                <div class="case" hidden>104</div>
+                <div class="case" hidden>105</div>
+                <div class="case" hidden>106</div>
+                <div class="case" hidden>107</div>
+                <div class="case" hidden>108</div>
+                <div class="case" hidden>109</div>
+                <div class="case" hidden>110</div>
+                <div class="case" hidden>111</div>
+                <div class="case" hidden>112</div>
+                <div class="case" hidden>113</div>
+                <div class="case" hidden>114</div>
+                <div class="case" hidden>115</div>
+                <div class="case" hidden>116</div>
+                <div class="case" hidden>117</div>
+                <div class="case" hidden>118</div>
+                <div class="case" hidden>119</div>
+                <div class="case" hidden>120</div>
+                <div class="case" hidden>121</div>
+                <div class="case" hidden>122</div>
+                <div class="case" hidden>123</div>
+                <div class="case" hidden>124</div>
+                <div class="case" hidden>125</div>
+                <div class="case" hidden>126</div>
+                <div class="case" hidden>127</div>
+                <div class="case" hidden>128</div>
+                <div class="case" hidden>129</div>
+                <div class="case" hidden>130</div>
+                <div class="case" hidden>131</div>
+                <div class="case" hidden>132</div>
+                <div class="case" hidden>133</div>
+                <div class="case" hidden>134</div>
+                <div class="case" hidden>135</div>
+                <div class="case" hidden>136</div>
+                <div class="case" hidden>137</div>
+                <div class="case" hidden>138</div>
+                <div class="case" hidden>139</div>
+                <div class="case" hidden>140</div>
+                <div class="case" hidden>141</div>
+                <div class="case" hidden>142</div>
+                <div class="case" hidden>143</div>
+                <div class="case" hidden>144</div>
+                <div class="case" hidden>145</div>
+                <div class="case" hidden>146</div>
+                <div class="case" hidden>147</div>
+                <div class="case" hidden>148</div>
+                <div class="case" hidden>149</div>
+                <div class="case" hidden>150</div>
+                <div class="case" hidden>151</div>
+                <div class="case" hidden>152</div>
+                <div class="case" hidden>153</div>
+                <div class="case" hidden>154</div>
+                <div class="case" hidden>155</div>
+                <div class="case" hidden>156</div>
+                <div class="case" hidden>157</div>
+                <div class="case" hidden>158</div>
+                <div class="case" hidden>159</div>
+                <div class="case" hidden>160</div>
+                <div class="case" hidden>161</div>
+                <div class="case" hidden>162</div>
+                <div class="case" hidden>163</div>
+                <div class="case" hidden>164</div>
+                <div class="case" hidden>165</div>
+                <div class="case" hidden>166</div>
+                <div class="case" hidden>167</div>
+                <div class="case" hidden>168</div>
+                <div class="case" hidden>169</div>
+                <div class="case" hidden>170</div>
+                <div class="case" hidden>171</div>
+                <div class="case" hidden>172</div>
+                <div class="case" hidden>173</div>
+                <div class="case" hidden>174</div>
+                <div class="case" hidden>175</div>
+                <div class="case" hidden>176</div>
+                <div class="case" hidden>177</div>
+                <div class="case" hidden>178</div>
+                <div class="case" hidden>179</div>
+                <div class="case" hidden>180</div>
+                <div class="case" hidden>181</div>
+                <div class="case" hidden>182</div>
+                <div class="case" hidden>183</div>
+                <div class="case" hidden>184</div>
+                <div class="case" hidden>185</div>
+                <div class="case" hidden>186</div>
+                <div class="case" hidden>187</div>
+                <div class="case" hidden>188</div>
+                <div class="case" hidden>189</div>
+                <div class="case" hidden>190</div>
+                <div class="case" hidden>191</div>
+                <div class="case" hidden>192</div>
+                <div class="case" hidden>193</div>
+                <div class="case" hidden>194</div>
+                <div class="case" hidden>195</div>
+                <div class="case" hidden>196</div>
+                <div class="case" hidden>197</div>
+                <div class="case" hidden>198</div>
+                <div class="case" hidden>199</div>
+                <div class="case" hidden>200</div>
+                <div class="case" hidden>201</div>
+                <div class="case" hidden>202</div>
+                <div class="case" hidden>203</div>
+                <div class="case" hidden>204</div>
+                <div class="case" hidden>205</div>
+                <div class="case" hidden>206</div>
+                <div class="case" hidden>207</div>
+                <div class="case" hidden>208</div>
+                <div class="case" hidden>209</div>
+                <div class="case" hidden>210</div>
+                <div class="case" hidden>211</div>
+                <div class="case" hidden>212</div>
+                <div class="case" hidden>213</div>
+                <div class="case" hidden>214</div>
+                <div class="case" hidden>215</div>
+                <div class="case" hidden>216</div>
+                <div class="case" hidden>217</div>
+                <div class="case" hidden>218</div>
+                <div class="case" hidden>219</div>
+                <div class="case" hidden>220</div>
+                <div class="case" hidden>221</div>
+                <div class="case" hidden>222</div>
+                <div class="case" hidden>223</div>
+                <div class="case" hidden>224</div>
+                <div class="case" hidden>225</div>
             </div>
             <div class="grid20" hidden>
-                <div class="case" id="c20-1-1" hidden>1</div>
-                <div class="case" id="c20-1-2" hidden>2</div>
-                <div class="case" id="c20-1-3" hidden>3</div>
-                <div class="case" id="c20-1-4" hidden>4</div>
-                <div class="case" id="c20-1-5" hidden>5</div>
-                <div class="case" id="c20-1-6" hidden>6</div>
-                <div class="case" id="c20-1-7" hidden>7</div>
-                <div class="case" id="c20-1-8" hidden>8</div>
-                <div class="case" id="c20-1-9" hidden>9</div>
-                <div class="case" id="c20-1-10" hidden>10</div>
-                <div class="case" id="c20-1-11" hidden>11</div>
-                <div class="case" id="c20-1-12" hidden>12</div>
-                <div class="case" id="c20-1-13" hidden>13</div>
-                <div class="case" id="c20-1-14" hidden>14</div>
-                <div class="case" id="c20-1-15" hidden>15</div>
-                <div class="case" id="c20-1-16" hidden>16</div>
-                <div class="case" id="c20-1-17" hidden>17</div>
-                <div class="case" id="c20-1-18" hidden>18</div>
-                <div class="case" id="c20-1-19" hidden>19</div>
-                <div class="case" id="c20-1-20" hidden>20</div>
+                <div class="case" hidden>1</div>
+                <div class="case" hidden>2</div>
+                <div class="case" hidden>3</div>
+                <div class="case" hidden>4</div>
+                <div class="case" hidden>5</div>
+                <div class="case" hidden>6</div>
+                <div class="case" hidden>7</div>
+                <div class="case" hidden>8</div>
+                <div class="case" hidden>9</div>
+                <div class="case" hidden>10</div>
+                <div class="case" hidden>11</div>
+                <div class="case" hidden>12</div>
+                <div class="case" hidden>13</div>
+                <div class="case" hidden>14</div>
+                <div class="case" hidden>15</div>
+                <div class="case" hidden>16</div>
+                <div class="case" hidden>17</div>
+                <div class="case" hidden>18</div>
+                <div class="case" hidden>19</div>
+                <div class="case" hidden>20</div>
+                <div class="case" hidden>21</div>
+                <div class="case" hidden>22</div>
+                <div class="case" hidden>23</div>
+                <div class="case" hidden>24</div>
+                <div class="case" hidden>25</div>
+                <div class="case" hidden>26</div>
+                <div class="case" hidden>27</div>
+                <div class="case" hidden>28</div>
+                <div class="case" hidden>29</div>
+                <div class="case" hidden>30</div>
+                <div class="case" hidden>31</div>
+                <div class="case" hidden>32</div>
+                <div class="case" hidden>33</div>
+                <div class="case" hidden>34</div>
+                <div class="case" hidden>35</div>
+                <div class="case" hidden>36</div>
+                <div class="case" hidden>37</div>
+                <div class="case" hidden>38</div>
+                <div class="case" hidden>39</div>
+                <div class="case" hidden>40</div>
+                <div class="case" hidden>41</div>
+                <div class="case" hidden>42</div>
+                <div class="case" hidden>43</div>
+                <div class="case" hidden>44</div>
+                <div class="case" hidden>45</div>
+                <div class="case" hidden>46</div>
+                <div class="case" hidden>47</div>
+                <div class="case" hidden>48</div>
+                <div class="case" hidden>49</div>
+                <div class="case" hidden>50</div>
+                <div class="case" hidden>51</div>
+                <div class="case" hidden>52</div>
+                <div class="case" hidden>53</div>
+                <div class="case" hidden>54</div>
+                <div class="case" hidden>55</div>
+                <div class="case" hidden>56</div>
+                <div class="case" hidden>57</div>
+                <div class="case" hidden>58</div>
+                <div class="case" hidden>59</div>
+                <div class="case" hidden>60</div>
+                <div class="case" hidden>61</div>
+                <div class="case" hidden>62</div>
+                <div class="case" hidden>63</div>
+                <div class="case" hidden>64</div>
+                <div class="case" hidden>65</div>
+                <div class="case" hidden>66</div>
+                <div class="case" hidden>67</div>
+                <div class="case" hidden>68</div>
+                <div class="case" hidden>69</div>
+                <div class="case" hidden>70</div>
+                <div class="case" hidden>71</div>
+                <div class="case" hidden>72</div>
+                <div class="case" hidden>73</div>
+                <div class="case" hidden>74</div>
+                <div class="case" hidden>75</div>
+                <div class="case" hidden>76</div>
+                <div class="case" hidden>77</div>
+                <div class="case" hidden>78</div>
+                <div class="case" hidden>79</div>
+                <div class="case" hidden>80</div>
+                <div class="case" hidden>81</div>
+                <div class="case" hidden>82</div>
+                <div class="case" hidden>83</div>
+                <div class="case" hidden>84</div>
+                <div class="case" hidden>85</div>
+                <div class="case" hidden>86</div>
+                <div class="case" hidden>87</div>
+                <div class="case" hidden>88</div>
+                <div class="case" hidden>89</div>
+                <div class="case" hidden>90</div>
+                <div class="case" hidden>91</div>
+                <div class="case" hidden>92</div>
+                <div class="case" hidden>93</div>
+                <div class="case" hidden>94</div>
+                <div class="case" hidden>95</div>
+                <div class="case" hidden>96</div>
+                <div class="case" hidden>97</div>
+                <div class="case" hidden>98</div>
+                <div class="case" hidden>99</div>
+                <div class="case" hidden>100</div>
+                <div class="case" hidden>101</div>
+                <div class="case" hidden>102</div>
+                <div class="case" hidden>103</div>
+                <div class="case" hidden>104</div>
+                <div class="case" hidden>105</div>
+                <div class="case" hidden>106</div>
+                <div class="case" hidden>107</div>
+                <div class="case" hidden>108</div>
+                <div class="case" hidden>109</div>
+                <div class="case" hidden>110</div>
+                <div class="case" hidden>111</div>
+                <div class="case" hidden>112</div>
+                <div class="case" hidden>113</div>
+                <div class="case" hidden>114</div>
+                <div class="case" hidden>115</div>
+                <div class="case" hidden>116</div>
+                <div class="case" hidden>117</div>
+                <div class="case" hidden>118</div>
+                <div class="case" hidden>119</div>
+                <div class="case" hidden>120</div>
+                <div class="case" hidden>121</div>
+                <div class="case" hidden>122</div>
+                <div class="case" hidden>123</div>
+                <div class="case" hidden>124</div>
+                <div class="case" hidden>125</div>
+                <div class="case" hidden>126</div>
+                <div class="case" hidden>127</div>
+                <div class="case" hidden>128</div>
+                <div class="case" hidden>129</div>
+                <div class="case" hidden>130</div>
+                <div class="case" hidden>131</div>
+                <div class="case" hidden>132</div>
+                <div class="case" hidden>133</div>
+                <div class="case" hidden>134</div>
+                <div class="case" hidden>135</div>
+                <div class="case" hidden>136</div>
+                <div class="case" hidden>137</div>
+                <div class="case" hidden>138</div>
+                <div class="case" hidden>139</div>
+                <div class="case" hidden>140</div>
+                <div class="case" hidden>141</div>
+                <div class="case" hidden>142</div>
+                <div class="case" hidden>143</div>
+                <div class="case" hidden>144</div>
+                <div class="case" hidden>145</div>
+                <div class="case" hidden>146</div>
+                <div class="case" hidden>147</div>
+                <div class="case" hidden>148</div>
+                <div class="case" hidden>149</div>
+                <div class="case" hidden>150</div>
+                <div class="case" hidden>151</div>
+                <div class="case" hidden>152</div>
+                <div class="case" hidden>153</div>
+                <div class="case" hidden>154</div>
+                <div class="case" hidden>155</div>
+                <div class="case" hidden>156</div>
+                <div class="case" hidden>157</div>
+                <div class="case" hidden>158</div>
+                <div class="case" hidden>159</div>
+                <div class="case" hidden>160</div>
+                <div class="case" hidden>161</div>
+                <div class="case" hidden>162</div>
+                <div class="case" hidden>163</div>
+                <div class="case" hidden>164</div>
+                <div class="case" hidden>165</div>
+                <div class="case" hidden>166</div>
+                <div class="case" hidden>167</div>
+                <div class="case" hidden>168</div>
+                <div class="case" hidden>169</div>
+                <div class="case" hidden>170</div>
+                <div class="case" hidden>171</div>
+                <div class="case" hidden>172</div>
+                <div class="case" hidden>173</div>
+                <div class="case" hidden>174</div>
+                <div class="case" hidden>175</div>
+                <div class="case" hidden>176</div>
+                <div class="case" hidden>177</div>
+                <div class="case" hidden>178</div>
+                <div class="case" hidden>179</div>
+                <div class="case" hidden>180</div>
+                <div class="case" hidden>181</div>
+                <div class="case" hidden>182</div>
+                <div class="case" hidden>183</div>
+                <div class="case" hidden>184</div>
+                <div class="case" hidden>185</div>
+                <div class="case" hidden>186</div>
+                <div class="case" hidden>187</div>
+                <div class="case" hidden>188</div>
+                <div class="case" hidden>189</div>
+                <div class="case" hidden>190</div>
+                <div class="case" hidden>191</div>
+                <div class="case" hidden>192</div>
+                <div class="case" hidden>193</div>
+                <div class="case" hidden>194</div>
+                <div class="case" hidden>195</div>
+                <div class="case" hidden>196</div>
+                <div class="case" hidden>197</div>
+                <div class="case" hidden>198</div>
+                <div class="case" hidden>199</div>
+                <div class="case" hidden>200</div>
+                <div class="case" hidden>201</div>
+                <div class="case" hidden>202</div>
+                <div class="case" hidden>203</div>
+                <div class="case" hidden>204</div>
+                <div class="case" hidden>205</div>
+                <div class="case" hidden>206</div>
+                <div class="case" hidden>207</div>
+                <div class="case" hidden>208</div>
+                <div class="case" hidden>209</div>
+                <div class="case" hidden>210</div>
+                <div class="case" hidden>211</div>
+                <div class="case" hidden>212</div>
+                <div class="case" hidden>213</div>
+                <div class="case" hidden>214</div>
+                <div class="case" hidden>215</div>
+                <div class="case" hidden>216</div>
+                <div class="case" hidden>217</div>
+                <div class="case" hidden>218</div>
+                <div class="case" hidden>219</div>
+                <div class="case" hidden>220</div>
+                <div class="case" hidden>221</div>
+                <div class="case" hidden>222</div>
+                <div class="case" hidden>223</div>
+                <div class="case" hidden>224</div>
+                <div class="case" hidden>225</div>
+                <div class="case" hidden>226</div>
+                <div class="case" hidden>227</div>
+                <div class="case" hidden>228</div>
+                <div class="case" hidden>229</div>
+                <div class="case" hidden>230</div>
+                <div class="case" hidden>231</div>
+                <div class="case" hidden>232</div>
+                <div class="case" hidden>233</div>
+                <div class="case" hidden>234</div>
+                <div class="case" hidden>235</div>
+                <div class="case" hidden>236</div>
+                <div class="case" hidden>237</div>
+                <div class="case" hidden>238</div>
+                <div class="case" hidden>239</div>
+                <div class="case" hidden>240</div>
+                <div class="case" hidden>241</div>
+                <div class="case" hidden>242</div>
+                <div class="case" hidden>243</div>
+                <div class="case" hidden>244</div>
+                <div class="case" hidden>245</div>
+                <div class="case" hidden>246</div>
+                <div class="case" hidden>247</div>
+                <div class="case" hidden>248</div>
+                <div class="case" hidden>249</div>
+                <div class="case" hidden>250</div>
+                <div class="case" hidden>251</div>
+                <div class="case" hidden>252</div>
+                <div class="case" hidden>253</div>
+                <div class="case" hidden>254</div>
+                <div class="case" hidden>255</div>
+                <div class="case" hidden>256</div>
+                <div class="case" hidden>257</div>
+                <div class="case" hidden>258</div>
+                <div class="case" hidden>259</div>
+                <div class="case" hidden>260</div>
+                <div class="case" hidden>261</div>
+                <div class="case" hidden>262</div>
+                <div class="case" hidden>263</div>
+                <div class="case" hidden>264</div>
+                <div class="case" hidden>265</div>
+                <div class="case" hidden>266</div>
+                <div class="case" hidden>267</div>
+                <div class="case" hidden>268</div>
+                <div class="case" hidden>269</div>
+                <div class="case" hidden>270</div>
+                <div class="case" hidden>271</div>
+                <div class="case" hidden>272</div>
+                <div class="case" hidden>273</div>
+                <div class="case" hidden>274</div>
+                <div class="case" hidden>275</div>
+                <div class="case" hidden>276</div>
+                <div class="case" hidden>277</div>
+                <div class="case" hidden>278</div>
+                <div class="case" hidden>279</div>
+                <div class="case" hidden>280</div>
+                <div class="case" hidden>281</div>
+                <div class="case" hidden>282</div>
+                <div class="case" hidden>283</div>
+                <div class="case" hidden>284</div>
+                <div class="case" hidden>285</div>
+                <div class="case" hidden>286</div>
+                <div class="case" hidden>287</div>
+                <div class="case" hidden>288</div>
+                <div class="case" hidden>289</div>
+                <div class="case" hidden>290</div>
+                <div class="case" hidden>291</div>
+                <div class="case" hidden>292</div>
+                <div class="case" hidden>293</div>
+                <div class="case" hidden>294</div>
+                <div class="case" hidden>295</div>
+                <div class="case" hidden>296</div>
+                <div class="case" hidden>297</div>
+                <div class="case" hidden>298</div>
+                <div class="case" hidden>299</div>
+                <div class="case" hidden>300</div>
+                <div class="case" hidden>301</div>
+                <div class="case" hidden>302</div>
+                <div class="case" hidden>303</div>
+                <div class="case" hidden>304</div>
+                <div class="case" hidden>305</div>
+                <div class="case" hidden>306</div>
+                <div class="case" hidden>307</div>
+                <div class="case" hidden>308</div>
+                <div class="case" hidden>309</div>
+                <div class="case" hidden>310</div>
+                <div class="case" hidden>311</div>
+                <div class="case" hidden>312</div>
+                <div class="case" hidden>313</div>
+                <div class="case" hidden>314</div>
+                <div class="case" hidden>315</div>
+                <div class="case" hidden>316</div>
+                <div class="case" hidden>317</div>
+                <div class="case" hidden>318</div>
+                <div class="case" hidden>319</div>
+                <div class="case" hidden>320</div>
+                <div class="case" hidden>321</div>
+                <div class="case" hidden>322</div>
+                <div class="case" hidden>323</div>
+                <div class="case" hidden>324</div>
+                <div class="case" hidden>325</div>
+                <div class="case" hidden>326</div>
+                <div class="case" hidden>327</div>
+                <div class="case" hidden>328</div>
+                <div class="case" hidden>329</div>
+                <div class="case" hidden>330</div>
+                <div class="case" hidden>331</div>
+                <div class="case" hidden>332</div>
+                <div class="case" hidden>333</div>
+                <div class="case" hidden>334</div>
+                <div class="case" hidden>335</div>
+                <div class="case" hidden>336</div>
+                <div class="case" hidden>337</div>
+                <div class="case" hidden>338</div>
+                <div class="case" hidden>339</div>
+                <div class="case" hidden>340</div>
+                <div class="case" hidden>341</div>
+                <div class="case" hidden>342</div>
+                <div class="case" hidden>343</div>
+                <div class="case" hidden>344</div>
+                <div class="case" hidden>345</div>
+                <div class="case" hidden>346</div>
+                <div class="case" hidden>347</div>
+                <div class="case" hidden>348</div>
+                <div class="case" hidden>349</div>
+                <div class="case" hidden>350</div>
+                <div class="case" hidden>351</div>
+                <div class="case" hidden>352</div>
+                <div class="case" hidden>353</div>
+                <div class="case" hidden>354</div>
+                <div class="case" hidden>355</div>
+                <div class="case" hidden>356</div>
+                <div class="case" hidden>357</div>
+                <div class="case" hidden>358</div>
+                <div class="case" hidden>359</div>
+                <div class="case" hidden>360</div>
+                <div class="case" hidden>361</div>
+                <div class="case" hidden>362</div>
+                <div class="case" hidden>363</div>
+                <div class="case" hidden>364</div>
+                <div class="case" hidden>365</div>
+                <div class="case" hidden>366</div>
+                <div class="case" hidden>367</div>
+                <div class="case" hidden>368</div>
+                <div class="case" hidden>369</div>
+                <div class="case" hidden>370</div>
+                <div class="case" hidden>371</div>
+                <div class="case" hidden>372</div>
+                <div class="case" hidden>373</div>
+                <div class="case" hidden>374</div>
+                <div class="case" hidden>375</div>
+                <div class="case" hidden>376</div>
+                <div class="case" hidden>377</div>
+                <div class="case" hidden>378</div>
+                <div class="case" hidden>379</div>
+                <div class="case" hidden>380</div>
+                <div class="case" hidden>381</div>
+                <div class="case" hidden>382</div>
+                <div class="case" hidden>383</div>
+                <div class="case" hidden>384</div>
+                <div class="case" hidden>385</div>
+                <div class="case" hidden>386</div>
+                <div class="case" hidden>387</div>
+                <div class="case" hidden>388</div>
+                <div class="case" hidden>389</div>
+                <div class="case" hidden>390</div>
+                <div class="case" hidden>391</div>
+                <div class="case" hidden>392</div>
+                <div class="case" hidden>393</div>
+                <div class="case" hidden>394</div>
+                <div class="case" hidden>395</div>
+                <div class="case" hidden>396</div>
+                <div class="case" hidden>397</div>
+                <div class="case" hidden>398</div>
+                <div class="case" hidden>399</div>
+                <div class="case" hidden>400</div>
             </div>
             <div>Choose a grid type</div>
             <button id="8x8">8x8</button>
