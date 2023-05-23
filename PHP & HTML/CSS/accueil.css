@@ -1,10 +1,11 @@
 *{
   margin: 0;
   padding: 0;
+  --main-font: "Josefin Sans", sans-serif;
 }
 
 body {
-    background-color:#40798C;
+    background-color:white;
     font-family: "Exo 2", sans-serif;
     font-size: 10px;
     overflow-x: hidden;
@@ -14,14 +15,15 @@ body {
       "accueil"
       "footer";
     grid-template-columns: 100%;
-    grid-template-rows: 30px 100vh 250px;
+    grid-template-rows: 30px auto 250px;
   }
 
 main {
+  position:relative;
+  background-image: url(../pictures/dirt.jpg);
   margin-top:30px;
   grid-area: accueil;
-  background: rgb(67,204,205);
-  background: linear-gradient(0deg, rgba(67,204,205,1) 6%, rgba(144,14,128,1) 93%);
+  border-bottom:2px solid white;
 }
 footer {
   border-top:2px solid white;
@@ -72,9 +74,8 @@ header {
   width: calc(100% - 30px);
   top: 0;
   z-index: 1000;
-  opacity: 0.8;
   grid-area: header;
-  background-color: rgba(76, 30, 79, 0.9);
+  background-image: url(../pictures/grass.jpg);
   padding: 15px;
   opacity: 1;
   border-bottom: 2px solid white;
@@ -102,12 +103,6 @@ header nav{
   bottom: -8px;
 }
 
-nav{
-  position: relative;
-  display: inline;
-  bottom: -5px;
-}
-
  .accueil,
  .score,
  .theme,
@@ -124,14 +119,13 @@ nav{
   font-size: 13px;
   }
 
-ul {
+header ul {
   display: inline;
   list-style-type: none;
   margin: auto;
-  padding:auto;
 }
-
-ul li {
+  
+header ul li {
   display: inline;
   padding-left: 5%;
 }
@@ -147,9 +141,44 @@ ul li {
   border-radius: 2px 20px 2px 20px;
 }
 
+#background-video{
+  height:100%;
+  width:100%;
+}
+
+.log, .signin, .guest {
+ position:absolute;
+ display:block;
+ left: 50%; /* à 50%/50% du parent référent */
+ transform: translate(-50%);
+ text-align:center;
+ color:white;
+ width: 300px;
+ min-height: 30px;
+ padding: 5px;
+ background-image: url(../pictures/stone.jpg);
+ border-radius: 4px;
+ font-size: 24px;
+ font-weight: bold;
+ transition: 0.5s;
+ text-decoration: none;
+ border: 2px solid white;
+}
+
+.log{
+  margin-top:200px;
+}
+
+.signin{
+  margin-top:300px;
+}
+
+.guest{
+  margin-top:400px;
+}
+
 footer {
-    border-top:2px solid white;
-    background-color: #4C1E4F;
+    background-image: url(../pictures/stone.jpg);
     grid-area: footer;
     color: white;
     border-bottom: 0px;
