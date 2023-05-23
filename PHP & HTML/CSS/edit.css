@@ -8,16 +8,16 @@
 }
 
 .grid8{
-    grid-template-columns: repeat(8,auto);
-    grid-template-rows: repeat(8,auto);
+    grid-template-columns: repeat(8,155.7px);
+    grid-template-rows: repeat(8,155.7px);
 }
 
 .grid15{
-    grid-template-columns: repeat(15,auto);
-    grid-template-rows: repeat(15,auto);
+    grid-template-columns: repeat(15,83px);
+    grid-template-rows: repeat(15,83px);
 }
 
 .grid20{
-    grid-template-columns: repeat(20,auto);
-    grid-template-rows: repeat(20,auto);
+    grid-template-columns: repeat(20,62.2px);
+    grid-template-rows: repeat(20,62.2px);
 }
