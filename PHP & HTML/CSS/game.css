@@ -5,7 +5,7 @@
 }
 
 body {
-    background-color:#4C1E4F;
+    background-color:white;
     font-family: "Exo 2", sans-serif;
     font-size: 10px;
     overflow-x: hidden;
@@ -26,7 +26,7 @@ header {
   top: 0;
   z-index: 100;
   grid-area: header;
-  background-color: rgba(76, 30, 79, 0.9);
+  background-image: url(../pictures/grass.jpg);
   padding: 15px;
   opacity: 1;
   border-bottom: 2px solid white;
@@ -35,6 +35,7 @@ header {
 main {
   margin-top:30px;
   grid-area: accueil;
+  border-bottom:2px solid white;
 }
 
 header>a{
@@ -98,23 +99,24 @@ header ul li {
 }
 
 .game{
-  background-color:#A790A5;
+  background-color:black;
   width:70%;
   height:100%;
   float:left;
 }
 
 .menu{
-  background-color:white;
+  background-image: url(../pictures/dirt.jpg);
   width:30%;
   height:100%;
   display:inline-block;
 }
 
 .menu form{
+  color:white;
   height:100%;
   width:100%;
-  border-left:2px solid #4C1E4F;
+  border-left:2px solid #392A16;
 }
 
 .menu form input{
@@ -138,7 +140,7 @@ header ul li {
   margin:auto;
   height:50px;
   width:200px;
-  background-color:#A790A5;
+  background-color:#392A16;
 }
 
 .menu #chrono{
@@ -146,14 +148,14 @@ header ul li {
   margin:auto;
   height:50px;
   width:200px;
-  background-color:#A790A5;
+  background-color:#392A16;
 }
 
 #reset,#newgame,#solve{
   border:none;
   margin:auto;
   margin-top:20px;
-  background-color:#4C1E4F;
+  background-color:#392A16;
   color:white;
   border-radius:10px;
 }
@@ -163,8 +165,7 @@ header ul li {
 }
 
 footer {
-  border-top:2px solid white;
-  background-color: #4C1E4F;
+  background-image: url(../pictures/stone.jpg);
   grid-area: footer;
   color: white;
   border-bottom: 0px;
