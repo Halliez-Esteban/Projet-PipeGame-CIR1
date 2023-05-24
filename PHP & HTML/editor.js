@@ -16,6 +16,7 @@ let buttonwatert = document.getElementById("wturn");
 let prevCaseSelected = null, currCaseSelected = null;
 
 let gridactive = false;
+let activeGrid = null;
 
 let cases8 = grid8.children;
 let cases15 = grid15.children;
@@ -41,6 +42,7 @@ button8.addEventListener("click", ()=>{
         button15.setAttribute("disabled", "true");
         button20.setAttribute("disabled", "true");
         gridactive = true;
+        activeGrid = grid8;
     }
     else{
         grid8.classList.remove("grid8");
@@ -51,6 +53,7 @@ button8.addEventListener("click", ()=>{
         button15.removeAttribute("disabled");
         button20.removeAttribute("disabled");
         gridactive = false;
+        activeGrid = null;
     }
 });
 
@@ -74,6 +77,7 @@ button15.addEventListener("click", ()=>{
         button8.setAttribute("disabled", "true");
         button20.setAttribute("disabled", "true");
         gridactive = true;
+        activeGrid = grid15;
     }
     else{
         grid15.setAttribute("hidden", "true");
@@ -84,6 +88,7 @@ button15.addEventListener("click", ()=>{
         button8.removeAttribute("disabled");
         button20.removeAttribute("disabled");
         gridactive = false;
+        activeGrid = null;
     }
 });
 
@@ -107,6 +112,7 @@ button20.addEventListener("click", ()=>{
         gridactive = true;
         button15.setAttribute("disabled", "true");
         button8.setAttribute("disabled", "true");
+        activeGrid = grid20;
     }
     else{
         grid20.setAttribute("hidden", "true");
@@ -117,6 +123,95 @@ button20.addEventListener("click", ()=>{
         button15.removeAttribute("disabled");
         button8.removeAttribute("disabled");
         gridactive = false;
+        activeGrid = null;
     }
 });
 
+for(let i = 0; i < cases8.length; i++){
+    cases8[i].addEventListener("click", ()=>{
+        if(activeGrid === grid8){
+            currCaseSelected = cases8[i];
+            if(prevCaseSelected !== null){
+                prevCaseSelected.classList.remove("selected");
+            }
+            currCaseSelected.classList.add("selected");
+            prevCaseSelected = currCaseSelected;
+        }
+    });
+};
+
+for(let i = 0; i < cases15.length; i++){
+    cases15[i].addEventListener("click", ()=>{
+        if(activeGrid === grid8){
+            currCaseSelected = cases15[i];
+            if(prevCaseSelected !== null){
+                prevCaseSelected.classList.remove("selected");
+            }
+            currCaseSelected.classList.add("selected");
+            prevCaseSelected = currCaseSelected;
+        }
+    });
+};
+
+for(let i = 0; i < cases20.length; i++){
+    cases20[i].addEventListener("click", ()=>{
+        if(activeGrid === grid20){
+            currCaseSelected = cases20[i];
+            if(prevCaseSelected !== null){
+                prevCaseSelected.classList.remove("selected");
+            }
+            currCaseSelected.classList.add("selected");
+            prevCaseSelected = currCaseSelected;
+        }
+    });
+};
+
+buttonrails.addEventListener("click", ()=>{
+    let image = document.createElement("img");
+    image.src = "pictures/rail_droit.png";
+    if(activeGrid === grid8){
+        image.classList.add("img8");
+    }
+    else if(activeGrid === grid15){
+        image.classList.add("img15");
+    }
+    else if(activeGrid === grid20){
+        image.classList.add("img20");
+    }
+    if(currCaseSelected !== null){
+        if(currCaseSelected.children === null){
+            currCaseSelected.appendChild(image);
+        }
+        else{
+            while(currCaseSelected.firstChild){
+                currCaseSelected.removeChild(currCaseSelected.firstChild);
+            };
+            currCaseSelected.appendChild(image);
+        }
+    }
+});
+
+buttonrailt.addEventListener("click", () => {
+    let image = document.createElement("img");
+    image.src = "pictures/rail_courbe.png";
+    if(activeGrid === grid8){
+        image.classList.add("img8");
+    }
+    else if(activeGrid === grid15){
+        image.classList.add("img15");
+    }
+    else if(activeGrid === grid20){
+        image.classList.add("img20");
+    }
+    if(currCaseSelected !== null){
+        if(currCaseSelected.children === null){
+            currCaseSelected.appendChild(image);
+        }
+        else{
+            while(currCaseSelected.firstChild){
+                currCaseSelected.removeChild(currCaseSelected.firstChild);
+            };
+            currCaseSelected.appendChild(image);
+        }
+    }
+})

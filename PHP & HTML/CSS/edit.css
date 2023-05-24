@@ -22,3 +22,22 @@
     grid-template-columns: repeat(20,62.2px);
     grid-template-rows: repeat(20,62.2px);
 }
+
+.selected{
+    background-color: red;
+}
+
+.img8{
+    width: 155.7px;
+    height: 155.7px;
+}
+
+.img15{
+    width: 83px;
+    height: 83px;
+}
+
+.img20{
+    width: 62.2px;
+    height: 62.2px;
+}
