@@ -41,3 +41,15 @@
     width: 62.2px;
     height: 62.2px;
 }
+
+.rotate1{
+    rotate: 90deg;
+}
+
+.rotate2{
+    rotate:180deg;
+}
+
+.rotate3{
+    rotate: 270deg;
+}

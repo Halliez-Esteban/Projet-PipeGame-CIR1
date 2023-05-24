@@ -13,6 +13,8 @@ let buttonredt = document.getElementById("return");
 let buttonwaters = document.getElementById("wstraight");
 let buttonwatert = document.getElementById("wturn");
 
+let buttonrotate = document.getElementById("rotate");
+
 let prevCaseSelected = null, currCaseSelected = null;
 
 let gridactive = false;
@@ -214,4 +216,24 @@ buttonrailt.addEventListener("click", () => {
             currCaseSelected.appendChild(image);
         }
     }
-})
+});
+
+buttonrotate.addEventListener("click", ()=>{
+    if(gridactive && currCaseSelected !== null && currCaseSelected.children !== null){
+        let image = currCaseSelected.firstChild;
+        if(image.classList.contains("rotate1")){
+            image.classList.remove("rotate1");
+            image.classList.add("rotate2");
+        }
+        else if(image.classList.contains("rotate2")){
+            image.classList.remove("rotate2");
+            image.classList.add("rotate3");
+        }
+        else if(image.classList.contains("rotate3")){
+            image.classList.remove("rotate3");
+        }
+        else{
+            image.classList.add("rotate1");
+        }
+    }
+});

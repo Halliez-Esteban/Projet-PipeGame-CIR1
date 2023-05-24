@@ -726,12 +726,20 @@ session_start();
             <button id="20x20">20x20</button>
             <br><br>
             <div>Add a tile</div>
+            <br>
+            <div>Rails</div>
             <button id="rastraight"><img src="pictures/rail_droit.png"></button>
             <button id="raturn"><img src="pictures/rail_courbe.png"></button>
+            <br><br>
+            <div>Redstone</div>
             <button id="restraight"></button>
             <button id="return"></button>
+            <br><br>
+            <div>Water</div>
             <button id="wstraight"></button>
             <button id="wturn"></button>
+            <br><br>
+            <button id="rotate">Rotate the current tile (must have been placed)</button>
         </main>
         <footer>
             <div class="reseaux">
