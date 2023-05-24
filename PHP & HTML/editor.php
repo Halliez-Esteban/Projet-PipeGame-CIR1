@@ -745,7 +745,7 @@ session_start();
             <div class="contacter">
                 <h2>Contact us</h2>
                 <ul>
-                    <li><p>E-mail :  Ferrari.corp@gmail.com</p></li>
+                    <li><p>E-mail :  MayneKraft.corp@gmail.com</p></li>
                     <li><p>phone number : 0650184350</p></li>
                     <li><a href="contact.html">Contact form</a></li>
                 </ul>

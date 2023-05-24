@@ -5,6 +5,7 @@
 
 .case{
     border: solid 0.5px black;
+    cursor: pointer;
 }
 
 .grid8{

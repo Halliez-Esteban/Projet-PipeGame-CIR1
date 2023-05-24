@@ -13,6 +13,8 @@ let buttonredt = document.getElementById("return");
 let buttonwaters = document.getElementById("wstraight");
 let buttonwatert = document.getElementById("wturn");
 
+let prevCaseSelected = null, currCaseSelected = null;
+
 let gridactive = false;
 
 let cases8 = grid8.children;
@@ -117,3 +119,4 @@ button20.addEventListener("click", ()=>{
         gridactive = false;
     }
 });
+
