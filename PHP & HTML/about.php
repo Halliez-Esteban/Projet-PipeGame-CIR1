@@ -24,10 +24,18 @@
         <main>
         <h1> Le scooby gang </h1>
         <h2> les membres de ce groupe fantastique:</h2> 
-        
-
-
-
+        <h2> Robin </h2>
+        <h3> blablabla</h3>
+        <h2> Yesi </h3>
+        <h3> aka le goat <h3>
+        <h2> Sacha <h2>
+        <h3> balblanla </h3>
+        <h2> Esteban </h2>
+        <h3></h3>
+        <h2> Anthony <h2>
+        <h3></h3>
+        <h2> Cyriaque <h2>
+        <h3></h3>    
 
         </main>
         </div>
