@@ -1,4 +1,5 @@
 #include "plomber.h"
+#include"piles.h"
 
 void turn(Pipe* t)
 {
@@ -15,7 +16,7 @@ void turn(Pipe* t)
 Pipe* InitPipe() {
 	Pipe* NewPipe;
 	NewPipe = (Pipe*)malloc(sizeof(Pipe)); //Allocation de mémoire
-	if (NewPipe == NULL || NewPipe->direction == NULL)
+	if (NewPipe == NULL)
 	{
 		fprintf(stderr, "Allocation impossible");
 		exit(EXIT_FAILURE);
@@ -23,8 +24,8 @@ Pipe* InitPipe() {
 	int count = 0;
 
 #ifdef hard
-	int x = rand() % 5;
-	if (x == 0 || x == 1) {
+	int x = rand() % 3;
+	if (x == 0) {
 		while (count != 1) { //Tant que le tuyau n'est pas valide, on en regénère un nouveau
 			count = 0;
 			NewPipe->direction[0] = rand() % 2; //Initialisation des sorties du tuyau
@@ -38,21 +39,7 @@ Pipe* InitPipe() {
 			NewPipe->nbr_sorties = count;
 		}
 	}
-	else if (x == 2 || x == 3) {
-		while (count != 3) { //Tant que le tuyau n'est pas valide, on en regénère un nouveau
-			count = 0;
-			NewPipe->direction[0] = rand() % 2; //Initialisation des sorties du tuyau
-			NewPipe->direction[1] = rand() % 2; //Si 1 alors sortie, si 0 pas de sortie
-			NewPipe->direction[2] = rand() % 2;
-			NewPipe->direction[3] = rand() % 2;
-			if (NewPipe->direction[0] == 1) count++;
-			if (NewPipe->direction[1] == 1) count++;
-			if (NewPipe->direction[2] == 1) count++;
-			if (NewPipe->direction[3] == 1) count++;
-			NewPipe->nbr_sorties = count;
-		}
-	}
-	else {
+	else if (x == 1 || x == 2) {
 		while (count != 2) { //Tant que le tuyau n'est pas valide, on en regénère un nouveau
 			count = 0;
 			NewPipe->direction[0] = rand() % 2; //Initialisation des sorties du tuyau
@@ -82,7 +69,7 @@ Pipe* InitPipe() {
 	}
 #endif
 #ifdef easy
-	while (count < 2) { //Tant que le tuyau n'est pas valide, on en regénère un nouveau
+	while (count != 2 && count!=4) { //Tant que le tuyau n'est pas valide, on en regénère un nouveau
 		count = 0;
 		NewPipe->direction[0] = rand() % 2; //Initialisation des sorties du tuyau
 		NewPipe->direction[1] = rand() % 2; //Si 1 alors sortie, si 0 pas de sortie
@@ -96,7 +83,7 @@ Pipe* InitPipe() {
 	}
 #endif
 #ifdef intermediate
-	while (count < 2) { //Tant que le tuyau n'est pas valide, on en regénère un nouveau
+	while (count != 2 && count!=4) { //Tant que le tuyau n'est pas valide, on en regénère un nouveau
 		count = 0;
 		NewPipe->direction[0] = rand() % 2; //Initialisation des sorties du tuyau
 		NewPipe->direction[1] = rand() % 2; //Si 1 alors sortie, si 0 pas de sortie
@@ -113,7 +100,24 @@ Pipe* InitPipe() {
 	return NewPipe;
 }
 
-
+Pipe* InitBeginEnd() {
+	int count;
+	Pipe* NewPipe;
+	NewPipe = (Pipe*)malloc(sizeof(Pipe)); //Allocation de mémoire
+	while (count != 1) { //Tant que le tuyau n'est pas valide, on en regénère un nouveau
+		count = 0;
+		NewPipe->direction[0] = rand() % 2; //Initialisation des sorties du tuyau
+		NewPipe->direction[1] = rand() % 2; //Si 1 alors sortie, si 0 pas de sortie
+		NewPipe->direction[2] = rand() % 2;
+		NewPipe->direction[3] = rand() % 2;
+		if (NewPipe->direction[0] == 1) count++;
+		if (NewPipe->direction[1] == 1) count++;
+		if (NewPipe->direction[2] == 1) count++;
+		if (NewPipe->direction[3] == 1) count++;
+		NewPipe->nbr_sorties = count;
+	}
+	return NewPipe;
+}
 
 Game InitGame() {
 	Game game;
@@ -121,7 +125,7 @@ Game InitGame() {
 
 #ifdef test
 	//Création du niveau
-	for (int i = 0; i < 2; i++) { //Grille de 8x8
+	for (int i = 0; i < 2; i++) { //Grille de 2x2
 		for (int j = 0; j < 2; j++) {
 			game.tab[i][j] = InitPipe();
 			game.tab[i][j]->x = i;
@@ -154,6 +158,8 @@ Game InitGame() {
 			}
 		}
 	}
+	game.begin = InitBeginEnd();
+	game.end = InitBeginEnd();
 
 	return game;
 }
@@ -217,13 +223,15 @@ for (int i = 0; i < 8; i++) {
 		}
 	}
 }
+game.begin = InitBeginEnd();
+game.end = InitBeginEnd();
 
 return game;
 }
 #endif
 #ifdef intermediate
 //Création du niveau
-for (int i = 0; i < 15; i++) {
+for (int i = 0; i < 15; i++) { //Grille de 15x15
 	for (int j = 0; j < 15; j++) {
 		game.tab[i][j] = InitPipe();
 		game.tab[i][j]->x = i;
@@ -231,6 +239,7 @@ for (int i = 0; i < 15; i++) {
 		game.points += game.tab[i][j]->nbr_sorties;
 	}
 }
+game.size = 225;
 
 //Création du début du niveau
 int begin_x;
@@ -277,6 +286,8 @@ for (int i = 0; i < 15; i++) {
 		}
 	}
 }
+game.begin = InitBeginEnd();
+game.end = InitBeginEnd();
 
 return game;
 }
@@ -285,7 +296,7 @@ return game;
 #ifdef hard
 
 //Création du niveau
-for (int i = 0; i < 20; i++) {
+for (int i = 0; i < 20; i++) { //Grille de 20x20
 	for (int j = 0; j < 20; j++) {
 		game.tab[i][j] = InitPipe();
 		game.tab[i][j]->x = i;
@@ -293,6 +304,7 @@ for (int i = 0; i < 20; i++) {
 		game.points += game.tab[i][j]->nbr_sorties;
 	}
 }
+game.size = 400;
 
 //Création du début du niveau
 int begin_x;
@@ -339,6 +351,8 @@ for (int i = 0; i < 20; i++) {
 		}
 	}
 }
+game.begin = InitBeginEnd();
+game.end = InitBeginEnd();
 
 return game;
 }
