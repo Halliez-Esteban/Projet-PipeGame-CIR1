@@ -25,9 +25,9 @@ int main() {
 
     Pipe* pipe3 = (Pipe*)malloc(sizeof(Pipe));
     pipe3->direction[0] = 1;
-    pipe3->direction[1] = 1;
+    pipe3->direction[1] = 0;
     pipe3->direction[2] = 0;
-    pipe3->direction[3] = 0;
+    pipe3->direction[3] = 1;
     pipe3->x = 1;
     pipe3->y = 1;
 
