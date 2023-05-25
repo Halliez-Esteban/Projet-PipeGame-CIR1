@@ -17,7 +17,7 @@
         $req->execute(array($name, $passwd));
         $result = $req->fetchAll(PDO::FETCH_ASSOC);
 
-        if(!isempty($result) && $result[0]["name"] == $name && $result[0]["passwd"] == $passwd){
+        if(!empty($result) && $result[0]["name"] == $name && $result[0]["passwd"] == $passwd){
             
             $_SESSION["login"] = true;
             $_SESSION["last_lvl"] = $result[0]["last_lvl_reached"];
