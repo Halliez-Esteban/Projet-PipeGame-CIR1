@@ -1,6 +1,6 @@
-let grid8 = document.querySelector("div.grid8");
-let grid15 = document.querySelector("div.grid15");
-let grid20 = document.querySelector("div.grid20");
+let grid8 = document.getElementById("grid8");
+let grid15 = document.getElementById("grid15");
+let grid20 = document.getElementById("grid20");
 
 let button8 = document.getElementById("8x8");
 let button15 = document.getElementById("15x15");
@@ -14,6 +14,7 @@ let buttonwaters = document.getElementById("wstraight");
 let buttonwatert = document.getElementById("wturn");
 
 let buttonrotate = document.getElementById("rotate");
+let buttonclear = document.getElementById("clear");
 
 let prevCaseSelected = null, currCaseSelected = null;
 
@@ -181,15 +182,12 @@ buttonrails.addEventListener("click", ()=>{
         image.classList.add("img20");
     }
     if(currCaseSelected !== null){
-        if(currCaseSelected.children === null){
-            currCaseSelected.appendChild(image);
-        }
-        else{
+        if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
-            currCaseSelected.appendChild(image);
         }
+        currCaseSelected.appendChild(image);
     }
 });
 
@@ -206,15 +204,100 @@ buttonrailt.addEventListener("click", () => {
         image.classList.add("img20");
     }
     if(currCaseSelected !== null){
-        if(currCaseSelected.children === null){
-            currCaseSelected.appendChild(image);
-        }
-        else{
+        if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
-            currCaseSelected.appendChild(image);
         }
+        currCaseSelected.appendChild(image);
+    }
+});
+
+buttonreds.addEventListener("click", ()=>{
+    let image = document.createElement("img");
+    image.src="pictures/redstone_droit.png";
+    if(activeGrid === grid8){
+        image.classList.add("img8");
+    }
+    else if(activeGrid === grid15){
+        image.classList.add("img15");
+    }
+    else if(activeGrid === grid20){
+        image.classList.add("img20");
+    }
+    if(currCaseSelected !== null){
+        if(currCaseSelected.children !== null){
+            while(currCaseSelected.firstChild){
+                currCaseSelected.removeChild(currCaseSelected.firstChild);
+            };
+        }
+        currCaseSelected.appendChild(image);
+    }
+});
+
+buttonredt.addEventListener("click", ()=>{
+    let image = document.createElement("img");
+    image.src="pictures/redstone_courbe.png";
+    if(activeGrid === grid8){
+        image.classList.add("img8");
+    }
+    else if(activeGrid === grid15){
+        image.classList.add("img15");
+    }
+    else if(activeGrid === grid20){
+        image.classList.add("img20");
+    }
+    if(currCaseSelected !== null){
+        if(currCaseSelected.children !== null){
+            while(currCaseSelected.firstChild){
+                currCaseSelected.removeChild(currCaseSelected.firstChild);
+            };
+        }
+        currCaseSelected.appendChild(image);
+    }
+});
+
+buttonwaters.addEventListener("click", ()=>{
+    let image = document.createElement("img");
+    image.src="pictures/eau_droit.png";
+    if(activeGrid === grid8){
+        image.classList.add("img8");
+    }
+    else if(activeGrid === grid15){
+        image.classList.add("img15");
+    }
+    else if(activeGrid === grid20){
+        image.classList.add("img20");
+    }
+    if(currCaseSelected !== null){
+        if(currCaseSelected.children !== null){
+            while(currCaseSelected.firstChild){
+                currCaseSelected.removeChild(currCaseSelected.firstChild);
+            };
+        }
+        currCaseSelected.appendChild(image);
+    }
+});
+
+buttonwatert.addEventListener("click", ()=>{
+    let image = document.createElement("img");
+    image.src="pictures/eau_courbe.png";
+    if(activeGrid === grid8){
+        image.classList.add("img8");
+    }
+    else if(activeGrid === grid15){
+        image.classList.add("img15");
+    }
+    else if(activeGrid === grid20){
+        image.classList.add("img20");
+    }
+    if(currCaseSelected !== null){
+        if(currCaseSelected.children !== null){
+            while(currCaseSelected.firstChild){
+                currCaseSelected.removeChild(currCaseSelected.firstChild);
+            };
+        }
+        currCaseSelected.appendChild(image);
     }
 });
 
@@ -237,3 +320,35 @@ buttonrotate.addEventListener("click", ()=>{
         }
     }
 });
+
+buttonclear.addEventListener("click", ()=>{
+    if(gridactive){
+        if(activeGrid === grid8){
+            for(let i = 0; i<cases8.length; i++){
+                if(cases8[i].children !== null){
+                    while(cases8[i].firstChild){
+                        cases8[i].removeChild(cases8[i].firstChild);
+                    }
+                }
+            }
+        }
+        else if(activeGrid === grid15){
+            for(let i = 0; i<cases15.length; i++){
+                if(cases15[i].children !== null){
+                    while(cases15[i].firstChild){
+                        cases15[i].removeChild(cases15[i].firstChild);
+                    }
+                }
+            }
+        }
+        else{
+            for(let i = 0; i<cases20.length; i++){
+                if(cases20[i].children !== null){
+                    while(cases20[i].firstChild){
+                        cases20[i].removeChild(cases20[i].firstChild);
+                    }
+                }
+            }
+        }
+    }
+})

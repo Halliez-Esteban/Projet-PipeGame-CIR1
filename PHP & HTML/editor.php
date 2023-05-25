@@ -25,7 +25,7 @@ session_start();
             </div>
         </header>
         <main>
-            <div class="grid8" hidden>
+            <div id="grid8" hidden>
                 <div class="case" hidden></div>
                 <div class="case" hidden></div>
                 <div class="case" hidden></div>
@@ -91,7 +91,7 @@ session_start();
                 <div class="case" hidden></div>
                 <div class="case" hidden></div>
             </div>
-            <div class="grid15" hidden>
+            <div id="grid15" hidden>
                 <div class="case" hidden></div>
                 <div class="case" hidden></div>
                 <div class="case" hidden></div>
@@ -318,7 +318,7 @@ session_start();
                 <div class="case" hidden></div>
                 <div class="case" hidden></div>
             </div>
-            <div class="grid20" hidden>
+            <div id="grid20" hidden>
                 <div class="case" hidden></div>
                 <div class="case" hidden></div>
                 <div class="case" hidden></div>
@@ -732,14 +732,16 @@ session_start();
             <button id="raturn"><img src="pictures/rail_courbe.png"></button>
             <br><br>
             <div>Redstone</div>
-            <button id="restraight"></button>
-            <button id="return"></button>
+            <button id="restraight"><img src="pictures/redstone_droit.png"></button>
+            <button id="return"><img src="pictures/redstone_courbe.png"></button>
             <br><br>
             <div>Water</div>
-            <button id="wstraight"></button>
-            <button id="wturn"></button>
+            <button id="wstraight"><img src="pictures/eau_droit.png"></button>
+            <button id="wturn"><img src="pictures/eau_courbe.png"></button>
             <br><br>
             <button id="rotate">Rotate the current tile (must have been placed)</button>
+            <br><br>
+            <button id="clear">Delete all tiles placed</button>
         </main>
         <footer>
             <div class="reseaux">
