@@ -12,6 +12,7 @@ session_start();
     </head>
     <body>
         <header>
+            <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             <div id="nav">
             <nav>
                 <ul>
@@ -25,6 +26,7 @@ session_start();
             </div>
         </header>
         <main>
+            <div class="grids">
             <div id="grid8" hidden>
                 <div class="case" hidden></div>
                 <div class="case" hidden></div>
@@ -720,28 +722,31 @@ session_start();
                 <div class="case" hidden></div>
                 <div class="case" hidden></div>
             </div>
-            <div>Choose a grid type (please close the grid first before changing)</div>
-            <button id="8x8">8x8</button>
-            <button id="15x15">15x15</button>
-            <button id="20x20">20x20</button>
-            <br><br>
-            <div>Add a tile</div>
-            <br>
-            <div>Rails</div>
-            <button id="rastraight"><img src="pictures/rail_droit.png"></button>
-            <button id="raturn"><img src="pictures/rail_courbe.png"></button>
-            <br><br>
-            <div>Redstone</div>
-            <button id="restraight"><img src="pictures/redstone_droit.png"></button>
-            <button id="return"><img src="pictures/redstone_courbe.png"></button>
-            <br><br>
-            <div>Water</div>
-            <button id="wstraight"><img src="pictures/eau_droit.png"></button>
-            <button id="wturn"><img src="pictures/eau_courbe.png"></button>
-            <br><br>
-            <button id="rotate">Rotate the current tile (must have been placed)</button>
-            <br><br>
-            <button id="clear">Delete all tiles placed</button>
+            </div>
+            <div class="tools">
+                <div>Choose a grid type (please close the grid first before changing)</div>
+                <button id="b8x8">8x8</button>
+                <button id="b15x15">15x15</button>
+                <button id="b20x20">20x20</button>
+                <br><br>
+                <div>Add a tile</div>
+                <br>
+                <div>Rails</div>
+                <button id="rastraight"><img src="pictures/rail_droit.png"></button>
+                <button id="raturn"><img src="pictures/rail_courbe.png"></button>
+                <br><br>
+                <div>Redstone</div>
+                <button id="restraight"><img src="pictures/redstone_droit.png"></button>
+                <button id="return"><img src="pictures/redstone_courbe.png"></button>
+                <br><br>
+                <div>Water</div>
+                <button id="wstraight"><img src="pictures/eau_droit.png"></button>
+                <button id="wturn"><img src="pictures/eau_courbe.png"></button>
+                <br><br>
+                <button id="rotate">Rotate the current tile</button>
+                <br><br>
+                <button id="clear">Delete all tiles placed</button>
+            </div>
         </main>
         <footer>
             <div class="reseaux">

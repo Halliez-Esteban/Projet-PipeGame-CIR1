@@ -2,9 +2,9 @@ let grid8 = document.getElementById("grid8");
 let grid15 = document.getElementById("grid15");
 let grid20 = document.getElementById("grid20");
 
-let button8 = document.getElementById("8x8");
-let button15 = document.getElementById("15x15");
-let button20 = document.getElementById("20x20");
+let button8 = document.getElementById("b8x8");
+let button15 = document.getElementById("b15x15");
+let button20 = document.getElementById("b20x20");
 
 let buttonrails = document.getElementById("rastraight");
 let buttonrailt = document.getElementById("raturn");
@@ -145,7 +145,7 @@ for(let i = 0; i < cases8.length; i++){
 
 for(let i = 0; i < cases15.length; i++){
     cases15[i].addEventListener("click", ()=>{
-        if(activeGrid === grid8){
+        if(activeGrid === grid15){
             currCaseSelected = cases15[i];
             if(prevCaseSelected !== null){
                 prevCaseSelected.classList.remove("selected");
