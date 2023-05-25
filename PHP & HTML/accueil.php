@@ -13,7 +13,7 @@
     </head>
     <body>
         <header>
-        <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
+        <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
         
         <nav>
             <ul>
@@ -26,21 +26,37 @@
         </nav>  
         </header>
         <main>
+<<<<<<< HEAD
             <audio autoplay="false" id="clic" src="pictures/clic_bouton.mp3"></audio>
             <?php
             if (isset($_SESSION["login"])){
                 echo "<a href='logout.php' class='log' id='boutonout'>Log out here</a>";
+=======
+            <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
+            <?php
+            if (isset($_SESSION["login"])){
+                echo "<a href='logout.php'>Log out here</a>";
+>>>>>>> d6153ea81b0f1e45a6bea6b827d875d91558fbc1
             }
 
             else{
                 echo "<a href='login_form.php' class='log' id='boutonin'>Login</a>";
             }
             ?>
+<<<<<<< HEAD
             <a href="form.php" class="signin" id="boutonsign">No account ? Sign in </a>
             <a href="game.php" class="guest" id="boutonguest">Play as a guest (no data will be saved)</a>
             <video id="background-video" autoplay loop muted>
                 <source src="pictures/Background_video.mp4" type="video/mp4">
             </video>
+=======
+            <a href="form.php" id="signin" class="signin">Sign in</a>
+            <a href="game.php" class="guest">Play as a guest</a>
+
+                <video id="background-video" autoplay loop muted>
+                    <source src="pictures/Background_video.mp4" type="video/mp4">
+                </video>
+>>>>>>> d6153ea81b0f1e45a6bea6b827d875d91558fbc1
             <div>
         </main>
         
