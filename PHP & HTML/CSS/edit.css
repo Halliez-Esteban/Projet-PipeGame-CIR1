@@ -1,6 +1,5 @@
 .grid8, .grid15, .grid20{
     display: grid;
-    border: solid 2px black;
 }
 
 .case{
@@ -9,18 +8,18 @@
 }
 
 .grid8{
-    grid-template-columns: repeat(8,155.7px);
-    grid-template-rows: repeat(8,155.7px);
+    grid-template-columns: repeat(8,100px);
+    grid-template-rows: repeat(8,100px);
 }
 
 .grid15{
-    grid-template-columns: repeat(15,83px);
-    grid-template-rows: repeat(15,83px);
+    grid-template-columns: repeat(15,57.5px);
+    grid-template-rows: repeat(15,57.5px);
 }
 
 .grid20{
-    grid-template-columns: repeat(20,62.2px);
-    grid-template-rows: repeat(20,62.2px);
+    grid-template-columns: repeat(20,42.5px);
+    grid-template-rows: repeat(20,42.5px);
 }
 
 .selected{
@@ -28,18 +27,18 @@
 }
 
 .img8{
-    width: 155.7px;
-    height: 155.7px;
+    width: 100px;
+    height: 100px;
 }
 
 .img15{
-    width: 83px;
-    height: 83px;
+    width: 57.5px;
+    height: 57.5px;
 }
 
 .img20{
-    width: 62.2px;
-    height: 62.2px;
+    width: 42.5px;
+    height: 42.5px;
 }
 
 .rotate1{
@@ -52,4 +51,198 @@
 
 .rotate3{
     rotate: 270deg;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color:white;
+    font-family: "Exo 2", sans-serif;
+    font-size: 10px;
+    overflow-x: hidden;
+    display:grid;
+    grid-template-areas:
+      "header"
+      "accueil"
+      "footer";
+    grid-template-columns: 100%;
+    grid-template-rows: 30px 155vh 250px;
+}
+
+header {
+    position: sticky;
+    display: inline;
+    height: 100%;
+    width: calc(100% - 30px);
+    top: 0;
+    z-index: 100;
+    grid-area: header;
+    background-image: url(../pictures/grass.jpg);
+    padding: 15px;
+    opacity: 1;
+    border-bottom: 2px solid white;
+}
+
+main {
+    margin-top:30px;
+    grid-area: accueil;
+    border-bottom:2px solid white;
+}
+
+header>a{
+  position:absolute;
+  height:25px;
+  width:200px;
+  left:20px;
+  top:20px;
+  color:white;
+  z-index:1000;
+}
+
+#Titre{
+    height:100%;
+    width:100%;
+}
+  
+header nav{
+  display: block;
+  text-align:center;
+  position: relative;
+  bottom: -8px;
+}
+ 
+.accueil, .score, .theme, .login, .who {
+    color: white;
+    font-family: sans-serif;
+    text-decoration: none;
+    padding: 7px;
+    border-radius: 20px 20px 20px 20px;
+    transition-property: background-color, border-radius;
+    transition-duration: 0.3s;
+    transition-timing-function: linear;
+    font-size: 13px;
+}
+
+header ul {
+    display: inline;
+    list-style-type: none;
+    margin: auto;
+}
+  
+header ul li {
+    display: inline;
+    padding-left: 5%;
+}
+  
+.accueil:hover, .score:hover, .theme:hover, .who:hover, .login:hover {
+    color:black;
+    cursor: pointer;
+    background-color: white;
+    border-radius: 2px 20px 2px 20px;
+}
+
+.grids{
+    width:70%;
+    height:100%;
+    float:left;
+}
+.tools{
+    background-image: url(../pictures/dirt.jpg);
+    width:30%;
+    height:100%;
+    display:inline-block;
+}
+
+#rastraight, #raturn, #restraight, #return, #wstraight, #wturn{
+    width: 30%;
+    height: 15%;
+    border-radius:10px;
+    margin-right: 25px;
+    margin-left: 35px;
+}
+
+button img{
+    width: 60%;
+    height: 60%;
+}
+
+.tools div{
+    text-align:center;
+    font-size:20px;
+    padding-top:5px;
+    color: white;
+}
+
+#b8x8, #b15x15, #b20x20, #rotate, #clear{
+    display:block;
+    margin:auto;
+    height:30px;
+    width:200px;
+    background-color:#392A16;
+    color: white;
+}
+
+footer {
+    background-image: url(../pictures/stone.jpg);
+    grid-area: footer;
+    color: white;
+    border-bottom: 0px;
+    border-left: 0px;
+    border-right: 0px;
+    border-top: 0.5px;
+    border-style: solid;
+    grid-area: footer;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+footer div h2 {
+    margin-top:30px;
+    position: relative;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    top: 5%;
+}
+
+footer img {
+    margin-left: 18px;
+}
+  
+footer a, footer .contacter p {
+    color: #f7f2f3;
+    text-decoration: None;
+    font-family: sans-serif;
+    font-style: italic;
+}
+  
+.reseaux ul, .contacter ul, .legal ul {
+    list-style-type: none;
+}
+  
+#logo2, #logo3, #logo4 {
+    height: 15px;
+    width: 15px;
+    border-radius: 5px;
+}
+  
+.insta:hover, .youtube:hover, .twitter:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}
+  
+footer div h2 {
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+  
+footer a, footer .contacter p {
+    font-size: 12px;
+    line-height: 40px;
 }

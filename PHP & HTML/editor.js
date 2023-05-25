@@ -2,9 +2,9 @@ let grid8 = document.getElementById("grid8");
 let grid15 = document.getElementById("grid15");
 let grid20 = document.getElementById("grid20");
 
-let button8 = document.getElementById("8x8");
-let button15 = document.getElementById("15x15");
-let button20 = document.getElementById("20x20");
+let button8 = document.getElementById("b8x8");
+let button15 = document.getElementById("b15x15");
+let button20 = document.getElementById("b20x20");
 
 let buttonrails = document.getElementById("rastraight");
 let buttonrailt = document.getElementById("raturn");
@@ -15,6 +15,7 @@ let buttonwatert = document.getElementById("wturn");
 
 let buttonrotate = document.getElementById("rotate");
 let buttonclear = document.getElementById("clear");
+let buttonsubmit = document.getElementById("submit");
 
 let prevCaseSelected = null, currCaseSelected = null;
 
@@ -44,6 +45,10 @@ button8.addEventListener("click", ()=>{
         }
         button15.setAttribute("disabled", "true");
         button20.setAttribute("disabled", "true");
+        buttonreds.setAttribute("disabled","true");
+        buttonredt.setAttribute("disabled","true");
+        buttonwaters.setAttribute("disabled","true");
+        buttonwatert.setAttribute("disabled","true");
         gridactive = true;
         activeGrid = grid8;
     }
@@ -55,6 +60,10 @@ button8.addEventListener("click", ()=>{
         }
         button15.removeAttribute("disabled");
         button20.removeAttribute("disabled");
+        buttonreds.removeAttribute("disabled");
+        buttonredt.removeAttribute("disabled");
+        buttonwaters.removeAttribute("disabled");
+        buttonwatert.removeAttribute("disabled");
         gridactive = false;
         activeGrid = null;
     }
@@ -79,6 +88,10 @@ button15.addEventListener("click", ()=>{
         }
         button8.setAttribute("disabled", "true");
         button20.setAttribute("disabled", "true");
+        buttonreds.setAttribute("disabled","true")
+        buttonredt.setAttribute("disabled","true")
+        buttonrails.setAttribute("disabled","true")
+        buttonrailt.setAttribute("disabled","true")
         gridactive = true;
         activeGrid = grid15;
     }
@@ -90,6 +103,10 @@ button15.addEventListener("click", ()=>{
         }
         button8.removeAttribute("disabled");
         button20.removeAttribute("disabled");
+        buttonreds.removeAttribute("disabled");
+        buttonredt.removeAttribute("disabled");
+        buttonrails.removeAttribute("disabled");
+        buttonrailt.removeAttribute("disabled");
         gridactive = false;
         activeGrid = null;
     }
@@ -115,6 +132,10 @@ button20.addEventListener("click", ()=>{
         gridactive = true;
         button15.setAttribute("disabled", "true");
         button8.setAttribute("disabled", "true");
+        buttonrails.setAttribute("disabled","true")
+        buttonrailt.setAttribute("disabled","true")
+        buttonwaters.setAttribute("disabled","true")
+        buttonwatert.setAttribute("disabled","true")
         activeGrid = grid20;
     }
     else{
@@ -125,6 +146,10 @@ button20.addEventListener("click", ()=>{
         }
         button15.removeAttribute("disabled");
         button8.removeAttribute("disabled");
+        buttonrails.removeAttribute("disabled");
+        buttonrailt.removeAttribute("disabled");
+        buttonwaters.removeAttribute("disabled");
+        buttonwatert.removeAttribute("disabled");
         gridactive = false;
         activeGrid = null;
     }
@@ -145,7 +170,7 @@ for(let i = 0; i < cases8.length; i++){
 
 for(let i = 0; i < cases15.length; i++){
     cases15[i].addEventListener("click", ()=>{
-        if(activeGrid === grid8){
+        if(activeGrid === grid15){
             currCaseSelected = cases15[i];
             if(prevCaseSelected !== null){
                 prevCaseSelected.classList.remove("selected");
@@ -172,15 +197,7 @@ for(let i = 0; i < cases20.length; i++){
 buttonrails.addEventListener("click", ()=>{
     let image = document.createElement("img");
     image.src = "pictures/rail_droit.png";
-    if(activeGrid === grid8){
-        image.classList.add("img8");
-    }
-    else if(activeGrid === grid15){
-        image.classList.add("img15");
-    }
-    else if(activeGrid === grid20){
-        image.classList.add("img20");
-    }
+    image.classList.add("img8");
     if(currCaseSelected !== null){
         if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
@@ -194,15 +211,7 @@ buttonrails.addEventListener("click", ()=>{
 buttonrailt.addEventListener("click", () => {
     let image = document.createElement("img");
     image.src = "pictures/rail_courbe.png";
-    if(activeGrid === grid8){
-        image.classList.add("img8");
-    }
-    else if(activeGrid === grid15){
-        image.classList.add("img15");
-    }
-    else if(activeGrid === grid20){
-        image.classList.add("img20");
-    }
+    image.classList.add("img8");
     if(currCaseSelected !== null){
         if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
@@ -216,15 +225,7 @@ buttonrailt.addEventListener("click", () => {
 buttonreds.addEventListener("click", ()=>{
     let image = document.createElement("img");
     image.src="pictures/redstone_droit.png";
-    if(activeGrid === grid8){
-        image.classList.add("img8");
-    }
-    else if(activeGrid === grid15){
-        image.classList.add("img15");
-    }
-    else if(activeGrid === grid20){
-        image.classList.add("img20");
-    }
+    image.classList.add("img20");
     if(currCaseSelected !== null){
         if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
@@ -238,15 +239,7 @@ buttonreds.addEventListener("click", ()=>{
 buttonredt.addEventListener("click", ()=>{
     let image = document.createElement("img");
     image.src="pictures/redstone_courbe.png";
-    if(activeGrid === grid8){
-        image.classList.add("img8");
-    }
-    else if(activeGrid === grid15){
-        image.classList.add("img15");
-    }
-    else if(activeGrid === grid20){
-        image.classList.add("img20");
-    }
+    image.classList.add("img20");
     if(currCaseSelected !== null){
         if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
@@ -260,15 +253,7 @@ buttonredt.addEventListener("click", ()=>{
 buttonwaters.addEventListener("click", ()=>{
     let image = document.createElement("img");
     image.src="pictures/eau_droit.png";
-    if(activeGrid === grid8){
-        image.classList.add("img8");
-    }
-    else if(activeGrid === grid15){
-        image.classList.add("img15");
-    }
-    else if(activeGrid === grid20){
-        image.classList.add("img20");
-    }
+    image.classList.add("img15");
     if(currCaseSelected !== null){
         if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
@@ -282,15 +267,7 @@ buttonwaters.addEventListener("click", ()=>{
 buttonwatert.addEventListener("click", ()=>{
     let image = document.createElement("img");
     image.src="pictures/eau_courbe.png";
-    if(activeGrid === grid8){
-        image.classList.add("img8");
-    }
-    else if(activeGrid === grid15){
-        image.classList.add("img15");
-    }
-    else if(activeGrid === grid20){
-        image.classList.add("img20");
-    }
+    image.classList.add("img15");
     if(currCaseSelected !== null){
         if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
