@@ -27,7 +27,6 @@ main {
 }
 footer {
   border-top:2px solid white;
-  background-color: #4C1E4F;
   grid-area: footer;
   color: white;
   border-bottom: 0px;
@@ -75,23 +74,31 @@ header {
   top: 0;
   z-index: 1000;
   grid-area: header;
-  background-image: url(../pictures/grass.jpg);
+  background-image: url(../pictures/grass.png);
   padding: 15px;
   opacity: 1;
   border-bottom: 2px solid white;
 }
 
-header>a{
+header>#Titre{
   position:absolute;
   height:25px;
   width:200px;
   left:20px;
   top:20px;
   color:white;
-  z-index:1000;
 }
 
-#Titre{
+main>#Titre{
+  position:absolute;
+  height:90px;
+  width:800px;
+  left: 50%; /* à 50%/50% du parent référent */
+  transform: translate(-50%);
+  margin-top:90px;
+}
+
+#Titre>img{
   height:100%;
   width:100%;
 }
@@ -153,28 +160,37 @@ header ul li {
  transform: translate(-50%);
  text-align:center;
  color:white;
- width: 300px;
- min-height: 30px;
+ width: 390px;
+ min-height: 25px;
  padding: 5px;
- background-image: url(../pictures/stone.jpg);
- border-radius: 4px;
+ background-image: url(../pictures/stone.png);
  font-size: 24px;
  font-weight: bold;
- transition: 0.5s;
+ transition: 0.1s;
  text-decoration: none;
- border: 2px solid white;
+ border:1px solid black;
+ border-radius:3px;
+ z-index:100;
+}
+
+.log, .signin, .guest:visited{
+  background-image: url(../pictures/stone.png);
+}
+
+.log:hover, .signin:hover, .guest:hover{
+  background-image: url(../pictures/stone2.png);
 }
 
 .log{
-  margin-top:200px;
-}
-
-.signin{
   margin-top:300px;
 }
 
+.signin{
+  margin-top:375px;
+}
+
 .guest{
-  margin-top:400px;
+  margin-top:450px;
 }
 
 footer {
