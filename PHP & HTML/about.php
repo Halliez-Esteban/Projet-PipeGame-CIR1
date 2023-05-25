@@ -15,8 +15,8 @@
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
                     <li><a class="score" href="score.php">SCORE</a></li>
                     <li><a class="theme" href="theme.php">THEME</a> </li>
-                    <li><a class="login" href="login.php">MY ACCOUNT</a></li>
-                    <li><a class="who" href="who.html">ABOUT US</a></li>
+                    <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
+                    <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
             </nav>  
             </div>
@@ -24,10 +24,18 @@
         <main>
         <h1> Le scooby gang </h1>
         <h2> les membres de ce groupe fantastique:</h2> 
-        
-
-
-
+        <h2> Robin </h2>
+        <h3> blablabla</h3>
+        <h2> Yesi </h3>
+        <h3> aka le goat <h3>
+        <h2> Sacha <h2>
+        <h3> balblanla </h3>
+        <h2> Esteban </h2>
+        <h3></h3>
+        <h2> Anthony <h2>
+        <h3></h3>
+        <h2> Cyriaque <h2>
+        <h3></h3>    
 
         </main>
         </div>

@@ -1,4 +1,5 @@
 #include "plomber.h"
+#include"piles.h"
 int main() {
     srand(time(NULL));
     int k = 0;
@@ -6,8 +7,8 @@ int main() {
     game.size = SIZE;
     game.points = 0;
 
-    // Création des tuyaux
-    Pipe* pipe1 = (Pipe*)malloc(sizeof(Pipe));
+    Pipe* pipe1;
+    pipe1 = (Pipe*)malloc(sizeof(Pipe));
     pipe1->direction[0] = 0;
     pipe1->direction[1] = 0;
     pipe1->direction[2] = 1;
@@ -15,35 +16,41 @@ int main() {
     pipe1->x = 0;
     pipe1->y = 0;
 
-    Pipe* pipe2 = (Pipe*)malloc(sizeof(Pipe));
-    pipe2->direction[0] = 1;
-    pipe2->direction[1] = 1;
-    pipe2->direction[2] = 0;
-    pipe2->direction[3] = 0;
+    Pipe* pipe2;
+    pipe2 = (Pipe*)malloc(sizeof(Pipe));
+    pipe2->direction[UP] = 1;
+    // Initialisation des autres membres de pipe2
+    pipe2->direction[DOWN] = 0;
+    pipe2->direction[LEFT] = 0;
+    pipe2->direction[RIGHT] = 1;
     pipe2->x = 0;
     pipe2->y = 1;
 
-    Pipe* pipe3 = (Pipe*)malloc(sizeof(Pipe));
-    pipe3->direction[0] = 1;
-    pipe3->direction[1] = 1;
-    pipe3->direction[2] = 0;
-    pipe3->direction[3] = 0;
+
+    Pipe* pipe3;
+    pipe3 = (Pipe*)malloc(sizeof(Pipe));
+    pipe3->direction[UP] = 1;
+    // Initialisation des autres membres de pipe3
+    pipe3->direction[DOWN] = 0;
+    pipe3->direction[LEFT] = 1;
+    pipe3->direction[RIGHT] = 0;
     pipe3->x = 1;
     pipe3->y = 1;
 
-    Pipe* pipe4 = (Pipe*)malloc(sizeof(Pipe));
-    pipe4->direction[0] = 0;
-    pipe4->direction[1] = 0;
-    pipe4->direction[2] = 1;
-    pipe4->direction[3] = 0;
+    Pipe* pipe4;
+    pipe4 = (Pipe*)malloc(sizeof(Pipe));
+    pipe4->direction[UP] = 0;
+    // Initialisation des autres membres de pipe4
+    pipe4->direction[DOWN] = 1;
+    pipe4->direction[LEFT] = 0;
+    pipe4->direction[RIGHT] = 0;
     pipe4->x = 1;
     pipe4->y = 0;
-
-    // Assignation des tuyaux à la grille
-    game.tab[0][0] = pipe1;
-    game.tab[0][1] = pipe2;
-    game.tab[1][1] = pipe3;
-    game.tab[1][0] = pipe4;
+    // Assignation des pointeurs dans testgame.tab
+    testgame.tab[0][0] = pipe1;
+    testgame.tab[0][1] = pipe2;
+    testgame.tab[1][1] = pipe3;
+    testgame.tab[1][0] = pipe4;
 
     // Assignation des tuyaux de début et de fin
     game.begin = pipe1;
@@ -57,12 +64,7 @@ int main() {
     game.end->previous[DOWN] = NULL;
     game.end->previous[LEFT] = NULL;
 
-    if (solveGame(&game)) {
-        printf("Le jeu a ete resolu avec succes!\n");
-    }
-    else {
-        printf("Aucune solution trouvée pour le jeu.\n");
-    }
+    SolveGame(testgame);
 
     // Libération de la mémoire
 

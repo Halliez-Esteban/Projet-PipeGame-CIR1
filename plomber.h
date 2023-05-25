@@ -6,6 +6,8 @@
 #include <string.h>
 #include <locale.h>
 #include <stdbool.h>
+#include <math.h> 
+#include"piles.h"
 #define RIGHT 1
 #define UP 0
 #define LEFT 3
@@ -33,11 +35,10 @@
 /*-------------------------------------------------------------------------------------------*/
 
 //Création de la structure tuyau
-typedef struct Pipe {
+typedef struct pipe {
     int direction[4]; //Position 0: up; 1: right; 2: down; 3:left 
     int x; //Coordonnées du Pipe dans le niveau
     int y;
-    struct Pipe* previous[4]; //[right, up, left,down] pointeur sur le précédent si le tuyau est ouvert a cet endroit, sinon NULL
     int nbr_sorties;
 }Pipe;
 
@@ -46,19 +47,19 @@ typedef struct Pipe {
 typedef struct game {
 	int size; //Taille de la grille de niveau
 #ifdef easy
-	struct Pipe* tab[8][8];
+	struct pipe* tab[8][8];
 #endif
 #ifdef intermediate
-	struct Pipe* tab[15][15];
+	struct pipe* tab[15][15];
 #endif
 #ifdef hard
-	struct Pipe* tab[20][20];
+	struct pipe* tab[20][20];
 #endif
 #ifdef test
-	struct Pipe* tab[2][2];
+	struct pipe* tab[2][2];
 #endif
-	Pipe* begin; //Coordonnées du premier tuyau
-	Pipe* end; //Coordonnées du dernier tuyau
+	struct pipe* begin; //Coordonnées du premier tuyau
+	struct pipe* end; //Coordonnées du dernier tuyau
 	int points;
 }Game;
 
@@ -72,10 +73,20 @@ typedef struct game {
 
 void turn(Pipe* t);
 //void solution(Pipe* tab[], Pipe first);
-bool isConnected(int side, Pipe* tuyau, Pipe* tab[SIZE][SIZE]);
-bool isAtValidPlace(Pipe tuyau, Pipe* tab[SIZE][SIZE]);
-bool isGameEnd(Pipe* tab[SIZE][SIZE]);
 Pipe* InitPipe();
 Game InitGame();
+/*
+bool isConnected(int side, Pipe* tuyau, Pipe* tab[]);
+bool isAtValidPlace(Pipe tuyau, Pipe* tab[]);
+bool isGameEnd(Pipe* tab[]);
 bool solveGame(Game* game);
-bool solveGameDFS(Pipe * current, Pipe * tab[SIZE][SIZE]);
+bool solveGameDFS(Pipe * current, Pipe * tab[]);
+*/
+void turn(Pipe* t);
+Pipe* InitPipe();
+Pipe* InitBeginEnd();
+Game InitGame();
+bool ConnectedPipe(Pipe* currentPipe, Pipe* previousPipe);
+bool isCorner(Pipe* pipe);
+void TakeNextPipe(Pipe* currentPipe, Pipe* previousPipe, Game* game);
+void SolveGame(Game* game);
