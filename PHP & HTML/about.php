@@ -2,7 +2,7 @@
 <html lang="fr">
     <head>
         <meta charset="utf-8">
-        <link href="CSS/game.css" rel="stylesheet">
+        <link href="CSS/about.css" rel="stylesheet">
         <title>MayneKraft 2.0</title>
     </head>
     <body>
