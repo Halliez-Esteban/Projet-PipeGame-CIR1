@@ -3,18 +3,16 @@
 int main() {
     srand(time(NULL));
     int k = 0;
-    Game testgame;
-    testgame.size = 2;
-    testgame.begin = NULL;
-    testgame.end = NULL;
+    Game game;
+    game.size = SIZE;
+    game.points = 0;
 
     Pipe* pipe1;
     pipe1 = (Pipe*)malloc(sizeof(Pipe));
-    pipe1->direction[UP] = 0;
-    // Initialisation des autres membres de pipe1
-    pipe1->direction[DOWN] = 1;
-    pipe1->direction[LEFT] = 0;
-    pipe1->direction[RIGHT] = 0;
+    pipe1->direction[0] = 0;
+    pipe1->direction[1] = 0;
+    pipe1->direction[2] = 1;
+    pipe1->direction[3] = 0;
     pipe1->x = 0;
     pipe1->y = 0;
 
@@ -54,17 +52,21 @@ int main() {
     testgame.tab[1][1] = pipe3;
     testgame.tab[1][0] = pipe4;
 
-    // Assignation des pointeurs beginning et end dans testgame
-    testgame.begin = pipe1;
-    testgame.end = pipe4;
+    // Assignation des tuyaux de début et de fin
+    game.begin = pipe1;
+    game.begin->previous[UP] = NULL;
+    game.begin->previous[RIGHT] = NULL;
+    game.begin->previous[DOWN] = NULL;
+    game.begin->previous[LEFT] = NULL;
+    game.end = pipe4;
+    game.end->previous[UP] = NULL;
+    game.end->previous[RIGHT] = NULL;
+    game.end->previous[DOWN] = NULL;
+    game.end->previous[LEFT] = NULL;
 
     SolveGame(testgame);
 
     // Libération de la mémoire
-    free(pipe1);
-    free(pipe2);
-    free(pipe3);
-    free(pipe4);
 
     return 0;
 }

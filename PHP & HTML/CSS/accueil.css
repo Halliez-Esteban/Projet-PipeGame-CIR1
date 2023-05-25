@@ -1,5 +1,11 @@
+*{
+  margin: 0;
+  padding: 0;
+  --main-font: "Josefin Sans", sans-serif;
+}
+
 body {
-    background-color:#4C1E4F;
+    background-color:white;
     font-family: "Exo 2", sans-serif;
     font-size: 10px;
     overflow-x: hidden;
@@ -9,17 +15,30 @@ body {
       "accueil"
       "footer";
     grid-template-columns: 100%;
-    grid-template-rows: 30px 100vh 250px;
+    grid-template-rows: 30px auto 250px;
   }
 
 main {
+  position:relative;
+  background-image: url(../pictures/dirt.jpg);
   margin-top:30px;
   grid-area: accueil;
+  border-bottom:2px solid white;
 }
 footer {
   border-top:2px solid white;
   background-color: #4C1E4F;
   grid-area: footer;
+  color: white;
+  border-bottom: 0px;
+  border-left: 0px;
+  border-right: 0px;
+  border-top: 0.5px;
+  border-style: solid;
+  grid-area: footer;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
 }
 
 h1 {
@@ -48,31 +67,47 @@ h1 {
 }
 
 header {
+  text-align:center;
   position: sticky;
   display: inline;
   height: 100%;
   width: calc(100% - 30px);
   top: 0;
   z-index: 1000;
-  opacity: 0.8;
   grid-area: header;
-  background-color: rgba(76, 30, 79, 0.9);
+  background-image: url(../pictures/grass.jpg);
   padding: 15px;
   opacity: 1;
   border-bottom: 2px solid white;
 }
 
-nav{
-  position: relative;
-  display: inline;
-  bottom: -5px;
+header>a{
+  position:absolute;
+  height:25px;
+  width:200px;
+  left:20px;
+  top:20px;
+  color:white;
+  z-index:1000;
 }
 
-.accueil,
-.score,
-.theme,
-.login,
-.who {
+#Titre{
+  height:100%;
+  width:100%;
+}
+
+header nav{
+  display: block;
+  text-align:center;
+  position: relative;
+  bottom: -8px;
+}
+
+ .accueil,
+ .score,
+ .theme,
+ .login,
+ .who {
   color: white;
   font-family: sans-serif;
   text-decoration: none;
@@ -84,13 +119,13 @@ nav{
   font-size: 13px;
   }
 
-ul {
+header ul {
   display: inline;
   list-style-type: none;
   margin: auto;
 }
-
-ul li {
+  
+header ul li {
   display: inline;
   padding-left: 5%;
 }
@@ -106,9 +141,44 @@ ul li {
   border-radius: 2px 20px 2px 20px;
 }
 
+#background-video{
+  height:100%;
+  width:100%;
+}
+
+.log, .signin, .guest {
+ position:absolute;
+ display:block;
+ left: 50%; /* à 50%/50% du parent référent */
+ transform: translate(-50%);
+ text-align:center;
+ color:white;
+ width: 300px;
+ min-height: 30px;
+ padding: 5px;
+ background-image: url(../pictures/stone.jpg);
+ border-radius: 4px;
+ font-size: 24px;
+ font-weight: bold;
+ transition: 0.5s;
+ text-decoration: none;
+ border: 2px solid white;
+}
+
+.log{
+  margin-top:200px;
+}
+
+.signin{
+  margin-top:300px;
+}
+
+.guest{
+  margin-top:400px;
+}
+
 footer {
-    border-top:2px solid white;
-    background-color: #4C1E4F;
+    background-image: url(../pictures/stone.jpg);
     grid-area: footer;
     color: white;
     border-bottom: 0px;
