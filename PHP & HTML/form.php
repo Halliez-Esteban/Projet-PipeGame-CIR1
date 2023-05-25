@@ -4,21 +4,24 @@
         <meta charset="utf-8">
         <title>Create account</title>
         <link href = "CSS/log.css" rel="stylesheet">
-        <script href="header.js" defer></script>
     </head>
     <body>
     <header>
-    <nav>
-            <ul>
-                <li><a class="accueil" href="accueil.php">HOME</a></li>
-                <li><a class="score" href="scores.php">SCORE</a></li>
-                <li><a class="theme" href="theme.php">THEME</a> </li>
-                <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
-                <li><a class="who" href="who.html">ABOUT US</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
+            <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
+            
+            <div id="nav">
+            <nav>
+                <ul>
+                    <li><a class="accueil" href="accueil.php">HOME</a></li>
+                    <li><a class="score" href="score.php">SCORE</a></li>
+                        <li><a class="theme" href="theme.php">THEME</a> </li>
+                        <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
+                        <li><a class="who" href="about.php">ABOUT US</a></li>
+                    </ul>
+                </nav>  
+                </div>
+            </header>
+        <main>
     <div class="boite">
         <h1 id="title">Create an account to continue.</h1>
         <form method="post" action="create.php">
