@@ -724,7 +724,7 @@ session_start();
             </div>
             </div>
             <div class="tools">
-                <div>Choose a grid type (please close the grid first before changing)</div>
+                <div>Choose a grid type</div>
                 <button id="b8x8">8x8</button>
                 <button id="b15x15">15x15</button>
                 <button id="b20x20">20x20</button>
@@ -746,6 +746,8 @@ session_start();
                 <button id="rotate">Rotate the current tile</button>
                 <br><br>
                 <button id="clear">Delete all tiles placed</button>
+                <br><br>
+                <button id="submit">Submit your level</button>
             </div>
         </main>
         <footer>

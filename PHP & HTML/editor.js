@@ -15,6 +15,7 @@ let buttonwatert = document.getElementById("wturn");
 
 let buttonrotate = document.getElementById("rotate");
 let buttonclear = document.getElementById("clear");
+let buttonsubmit = document.getElementById("submit");
 
 let prevCaseSelected = null, currCaseSelected = null;
 
