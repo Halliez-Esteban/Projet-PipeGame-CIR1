@@ -2,10 +2,14 @@
   margin:0;
   padding:0;
 }
+
+@font-face {
+  font-family: 'Minecraft';
+  src: url('../fonts/Minecraft.otf') format('truetype');
+}
+
 body {
-    background: rgb(76,30,79);
-    background: linear-gradient(61deg, rgba(76,30,79,1) 0%, rgba(64,121,140,1) 100%);
-    font-family: "Exo 2", sans-serif;
+    font-family: 'Minecraft',sans-serif;
     font-size: 10px;
     overflow-x: hidden;
     display:grid;
@@ -14,31 +18,32 @@ body {
       "accueil"
       "footer";
     grid-template-columns: 100%;
-    grid-template-rows: 30px 100vh 250px;
+    grid-template-rows: 30px auto 250px;
  }
 
-
 .boite {
+  position:absolute;
+  left: 50%; /* à 50%/50% du parent référent */
+  transform: translate(-50%);
   border: 1px solid #9ec1a3;
   border-radius: 10px;
-  background: rgb(76,30,79);
-  background: linear-gradient(129deg, rgba(76,30,79,1) 67%, rgba(145,44,142,1) 100%);
   height: 60%;
+  width:60%;
   color: white;
   font-size: 18px;
   text-align:center;
-
-  margin: 50px;
-
+  margin-top: 80px;
+  background-image: url(../pictures/dirt.jpg);
+  z-index:100;
 }
 
 #title{
   display:block;
   margin-top:50px;
+  margin-bottom:50px;
 }
 
 header {
-  text-align:center;
   position: sticky;
   display: inline;
   height: 100%;
@@ -47,7 +52,7 @@ header {
   z-index: 1000;
   opacity: 0.8;
   grid-area: header;
-  background-color: rgba(76, 30, 79, 0.9);
+  background-image: url(../pictures/grass.png);
   padding: 15px;
   opacity: 1;
   border-bottom: 2px solid white;
@@ -73,24 +78,66 @@ header nav{
   position: relative;
   bottom: -8px;
 }
+
+.accueil,
+.score,
+.theme,
+.login,
+.who {
+  color: white;
+  font-family: 'Minecraft',sans-serif;
+  text-decoration: none;
+  padding: 6px;
+  border-radius: 20px 20px 20px 20px;
+  transition-property: background-color, border-radius,box-shadow;
+  transition-duration: 0.3s;
+  transition-timing-function: linear;
+  font-size: 15px;
+  } 
+
+header ul {
+  display: inline;
+  list-style-type: none;
+  margin: auto;
+}
+
+header ul li {
+  display: inline;
+  padding-left: 4%;
+}
+
+.accueil:hover,
+.score:hover,
+.theme:hover,
+.who:hover,
+.login:hover {
+  color:black;
+  cursor: pointer;
+  background-color: white;
+  border-radius: 2px 2px 2px 2px;
+  box-shadow: 4px 2px 1px #393939;
+}
+
+#background-video{
+  height:100%;
+  width:100%;
+}
+
 main {
+  position:relative;
+  background-color:black;
   margin-top:30px;
   grid-area: accueil;
 }
+
 footer {
-  border-top:2px solid white;
-  background-color: #4C1E4F;
-  grid-area: footer;
+  background-image: url(../pictures/charbon.png);
   color: white;
-  border-bottom: 0px;
-  border-left: 0px;
-  border-right: 0px;
-  border-top: 0.5px;
-  border-style: solid;
   grid-area: footer;
   display: flex;
   flex-direction: row;
   justify-content: space-evenly;
+  border-top:1px solid black;
 }
 
 footer div h2 {
@@ -157,64 +204,25 @@ footer .contacter p {
   
 }
 
-header nav{
-  position: relative;
-  display: inline;
-  bottom: -5px;
-}
-
-.accueil,
-.score,
-.theme,
-.login,
-.who {
-  color: white;
-  font-family: sans-serif;
-  text-decoration: none;
-  padding: 7px;
-  border-radius: 20px 20px 20px 20px;
-  transition-property: background-color, border-radius;
- 
-  transition-duration: 0.3s;
-  transition-timing-function: linear;
-  font-size: 13px;
-  }
-
-header ul {
-  display: inline;
-  list-style-type: none;
-  margin: auto;
-}
-
-header ul li {
-  display: inline;
-  padding-left: 5%;
-}
-
-.accueil:hover,
-.score:hover,
-.theme:hover,
-.who:hover,
-.login:hover {
-  cursor: pointer;
-  background-color: #A790A5;
-  color:black;
-  border-radius: 2px 20px 2px 20px;
-}
-
-.Bouton1{
-  height: 30px;
-  width: 100px;
-  color:white;
-  background-color:#005E7C;
-  border:none;
+.bouton{
   border-radius: 10px;
+  border:none;
+  font-family: 'Minecraft',sans-serif;
+  margin:auto;
+  margin-top:40px;
+  width: 200px;
+  min-height: 30px;
+  background-image: url(../pictures/stone.png);
+  color:white;
+  border-radius:3px;
+  border: 1px solid black;
+  font-size:15px;
 }
-.Bouton1:hover{
-  background-color:#A790A5;
-  color:black;
 
+.bouton:hover{
+  background-image: url(../pictures/stone2.png);
 }
+
 .form{
   display:block;
   margin:30px;
