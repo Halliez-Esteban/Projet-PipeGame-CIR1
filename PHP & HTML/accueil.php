@@ -12,7 +12,7 @@
     </head>
     <body>
         <header>
-        <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
+        <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
         
         <nav>
             <ul>
@@ -25,9 +25,10 @@
         </nav>  
         </header>
         <main>
+            <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             <?php
             if (isset($_SESSION["login"])){
-                echo "<a href='logout.php'  >Log out here</a>";
+                echo "<a href='logout.php'>Log out here</a>";
             }
 
             else{
