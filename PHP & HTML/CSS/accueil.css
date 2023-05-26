@@ -38,20 +38,9 @@ h1 {
   color: white;
 }
 
-#logo {
-  position: absolute;
-  left: 10px;
-}
-
 h1 {
   left: 50px;
   font-size: 19px;
-}
-
-#logo {
-  top: 4px;
-  height: 50px;
-  width: 50px;
 }
 
 header {
@@ -71,19 +60,12 @@ header {
 
 header>#Titre{
   position:absolute;
-  height:25px;
-  width:200px;
-  left:20px;
-  top:20px;
 }
 
 main>#Titre{
   position:absolute;
-  height:90px;
-  width:800px;
   left: 50%; /* à 50%/50% du parent référent */
   transform: translate(-50%);
-  margin-top:90px;
 }
 
 #Titre>img{
@@ -98,20 +80,18 @@ header nav{
   bottom: -8px;
 }
 
- .accueil,
- .score,
- .theme,
- .login,
- .who {
+.accueil,
+.score,
+.theme,
+.login,
+.who {
   color: white;
   text-decoration: none;
   padding: 7px;
-  border-radius: 20px 20px 20px 20px;
   transition-property: background-color, border-radius;
   transition-duration: 0.3s;
   transition-timing-function: linear;
-  font-size: 15px;
-  }
+}
 
 header ul {
   display: inline;
@@ -121,7 +101,7 @@ header ul {
   
 header ul li {
   display: inline;
-  padding-left: 5%;
+  padding-left: 4%;
 }
 
 .accueil:hover,
@@ -147,11 +127,8 @@ header ul li {
  transform: translate(-50%);
  text-align:center;
  color:white;
- width: 390px;
- min-height: 25px;
  padding: 5px;
  background-image: url(../pictures/stone.png);
- font-size: 23px;
  text-decoration: none;
  border:1px solid black;
  border-radius:3px;
@@ -164,18 +141,6 @@ header ul li {
 
 .log:hover, .signin:hover, .guest:hover{
   background-image: url(../pictures/stone2.png);
-}
-
-.log{
-  margin-top:300px;
-}
-
-.signin{
-  margin-top:375px;
-}
-
-.guest{
-  margin-top:450px;
 }
 
 footer {
@@ -241,4 +206,148 @@ footer a,
 footer .contacter p {
     font-size: 12px;
     line-height: 40px;
+}
+
+@media only screen and (min-width: 960px) {
+  body{
+    display:grid;
+    grid-template-areas:
+      "header"
+      "accueil"
+      "footer";
+    grid-template-columns: 100%;
+    grid-template-rows: 30px auto 250px;
+  }
+
+  header>#Titre{
+    height:25px;
+    width:200px;
+    left:20px;
+    top:20px;
+  }
+
+  main>#Titre{
+    height:90px;
+    width:800px;
+    margin-top:90px;
+  }
+
+  .accueil,
+  .score,
+  .theme,
+  .login,
+  .who {
+    border-radius: 20px 20px 20px 20px;
+    font-size: 15px;
+  }
+
+  .log, .signin, .guest {
+    width: 390px;
+    min-height: 25px;
+    font-size: 23px;
+   }
+
+   .log{
+    margin-top:300px;
+  }
+  
+  .signin{
+    margin-top:375px;
+  }
+  
+  .guest{
+    margin-top:450px;
+  }
+}
+
+@media only screen and (min-width: 580px) and (max-width: 960px) {
+  body{
+    display:grid;
+    grid-template-areas:
+      "header"
+      "accueil"
+      "footer";
+    grid-template-columns: 100%;
+    grid-template-rows: 30px auto 200px;
+  }
+
+  header>#Titre{
+    height:15px;
+    width:100px;
+    left:20px;
+    top:23px;
+  }
+
+  main>#Titre{
+    height:50px;
+    width:400px;
+    margin-top:50px;
+  }
+
+  .accueil,
+  .score,
+  .theme,
+  .login,
+  .who {
+    border-radius: 20px 20px 20px 20px;
+    font-size: 12px;
+  }
+
+  .log, .signin, .guest {
+    width: 300px;
+    min-height: 20px;
+    font-size: 18px;
+   }
+
+   .log{
+    margin-top:200px;
+  }
+  
+  .signin{
+    margin-top:275px;
+  }
+  
+  .guest{
+    margin-top:350px;
+  }
+}
+
+@media only screen and (max-width: 580px) {
+  body{
+    display:grid;
+    grid-template-areas:
+      "header"
+      "accueil"
+      "footer";
+    grid-template-columns: 100%;
+    grid-template-rows: 30px auto 150px;
+  }
+
+  header>#Titre{
+    height:15px;
+    width:100px;
+    left:20px;
+    top:25px;
+  }
+
+  main>#Titre{
+    height:50px;
+    width:400px;
+    margin-top:50px;
+  }
+
+  .accueil,
+  .score,
+  .theme,
+  .login,
+  .who {
+    border-radius: 20px 20px 20px 20px;
+    font-size: 12px;
+  }
+
+  .log, .signin, .guest {
+    width: 300px;
+    min-height: 20px;
+    font-size: 18px;
+   }
 }
