@@ -24,15 +24,20 @@
         <main>
             <center>
                 <div id="table">
+                    <h3>scoreboard</h3>
                     <table>
                         <tr>
-                            <th>Id</th>
+                            <th>Level</th>
                             <th>Highscore</th>
-                            <th>Nom d'utilisateur</th>
+                            <th>User Name</th>
+                            <th>Id</th>
                         </tr>
                     </table>
                 </div>
             </center>
+            <video id="background-video" autoplay loop muted>
+                <source src="pictures/Background_video.mp4" type="video/mp4">
+            </video>
         </main>
 
         <footer>

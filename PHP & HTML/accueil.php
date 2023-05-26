@@ -38,9 +38,9 @@
             <a href="form.php" id="signin" class="signin">Sign in</a>
             <a href="game.php" class="guest">Play as a guest</a>
 
-                <video id="background-video" autoplay loop muted>
-                    <source src="pictures/Background_video.mp4" type="video/mp4">
-                </video>
+            <video id="background-video" autoplay loop muted>
+                <source src="pictures/Background_video.mp4" type="video/mp4">
+            </video>
             <div>
         </main>
         
