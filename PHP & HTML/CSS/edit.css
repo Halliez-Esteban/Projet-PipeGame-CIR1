@@ -176,7 +176,7 @@ button img{
     color: white;
 }
 
-#b8x8, #b15x15, #b20x20, #rotate, #clear{
+#b8x8, #b15x15, #b20x20, #rotate, #clear, #submit{
     display:block;
     margin:auto;
     height:30px;
