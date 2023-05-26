@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: May 25, 2023 at 12:14 PM
+-- Generation Time: May 26, 2023 at 12:54 PM
 -- Server version: 5.7.24
 -- PHP Version: 8.0.1
 
@@ -30,7 +30,8 @@ SET time_zone = "+00:00";
 CREATE TABLE `levels` (
   `lvl_id` int(11) NOT NULL,
   `lvl_name` varchar(50) NOT NULL,
-  `difficulty` varchar(30) NOT NULL
+  `difficulty` varchar(30) NOT NULL,
+  `grid` json NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -69,7 +70,8 @@ CREATE TABLE `user_made_lvls` (
   `id` int(11) NOT NULL,
   `name` varchar(50) NOT NULL,
   `difficulty` varchar(50) NOT NULL,
-  `creator_id` int(11) NOT NULL
+  `creator_id` int(11) NOT NULL,
+  `grid` json NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
