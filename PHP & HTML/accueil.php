@@ -28,7 +28,7 @@
             <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             <?php
             if (isset($_SESSION["login"])){
-                echo "<a href='logout.php'>Log out here</a>";
+                echo "<a href='logout.php' class='log'>Log out here</a>";
             }
 
             else{
@@ -38,6 +38,7 @@
             <a href="form.php" id="signin" class="signin">Sign in</a>
             <a href="game.php" class="guest">Play as a guest</a>
 
+            <img src="pictures/bg-image.jpg" id="background-image" alt="bg-image">
             <video id="background-video" autoplay loop muted>
                 <source src="pictures/Background_video.mp4" type="video/mp4">
             </video>
