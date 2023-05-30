@@ -1,8 +1,7 @@
 <?php
     session_start();
     require("conn_bdd.php");
-    if(isset($_POST["create"])){
-        
+    if(isset($_POST["create"])){       
         $name = valider_donnees($_POST["name"]);
         $passwd = valider_donnees($_POST["passwd"]);
         $verif_passwd = valider_donnees($_POST["verifpass"]);
