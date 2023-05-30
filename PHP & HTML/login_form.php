@@ -28,18 +28,21 @@
         </header>
     <main>
         <div class="boite">
-            <h1 id="title">Log in</h1>
-        <form method="post" action="login.php" class="form">
+            <h1 id="title">Log in to continue</h1>
+            <form method="post" action="login.php" class="form">
                 <label>Name :</label>
                 <input type="text" name="name"required>
                 <br><br>
                 <label>Password :</label>
                 <input type="password" name="passwd" required>
                 <br><br>
-                <input type="submit" name="submit" value="Log in" class="Bouton1">
-        </form>
+                <input type="submit" name="submit" value="Log in" class="bouton">
+            </form>
         <p class="Signin">Don't have an account? <a href="form.php" class="link">Sign in</a></p>
-</div>
+        </div>
+        <video id="background-video" autoplay loop muted>
+           <source src="pictures/Background_video.mp4" type="video/mp4">
+        </video>
 </main>
 
 <footer>

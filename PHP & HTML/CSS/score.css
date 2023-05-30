@@ -3,9 +3,14 @@
     padding: 0;
 }
 
+@font-face {
+  font-family: 'Minecraft';
+  src: url('../fonts/Minecraft.otf') format('truetype');
+}
+
 body {
     background-color:white;
-    font-family: "Exo 2", sans-serif;
+    font-family: 'Minecraft',sans-serif;;
     font-size: 10px;
     overflow-x: hidden;
     display:grid;
@@ -14,7 +19,7 @@ body {
       "accueil"
       "footer";
     grid-template-columns: 100%;
-    grid-template-rows: 30px 90vh 250px;
+    grid-template-rows: 30px auto 250px;
   }
 
 header {
@@ -25,15 +30,15 @@ header {
   top: 0;
   z-index: 100;
   grid-area: header;
-  background-image: url(../pictures/grass.jpg);
+  background-image: url(../pictures/grass.png);
   padding: 15px;
   opacity: 1;
-  border-bottom: 2px solid white;
+  border-bottom: 2px solid black;
 }
 
 main {
-  border-bottom:2px solid white;
-  background-image: url(../pictures/dirt.jpg);
+  position:relative;
+  background-color:black;
   margin-top:30px;
   grid-area: accueil;
 }
@@ -66,14 +71,14 @@ header nav{
 .login,
 .who {
   color: white;
-  font-family: sans-serif;
+  font-family: 'Minecraft',sans-serif;
   text-decoration: none;
-  padding: 7px;
+  padding: 6px;
   border-radius: 20px 20px 20px 20px;
-  transition-property: background-color, border-radius;
+  transition-property: background-color, border-radius,box-shadow;
   transition-duration: 0.3s;
   transition-timing-function: linear;
-  font-size: 13px;
+  font-size: 15px;
   } 
 
 header ul {
@@ -84,7 +89,7 @@ header ul {
 
 header ul li {
   display: inline;
-  padding-left: 5%;
+  padding-left: 4%;
 }
 
 .accueil:hover,
@@ -95,15 +100,29 @@ header ul li {
   color:black;
   cursor: pointer;
   background-color: white;
-  border-radius: 2px 20px 2px 20px;
+  border-radius: 2px 2px 2px 2px;
+  box-shadow: 4px 2px 1px #393939;
+}
+
+#background-video{
+  height:100%;
+  width:100%;
+}
+
+h3{
+  color:white;
+  font-size:20px;
+  margin:10px;
 }
 
 #table{
-  display:inline-block;
-  margin:50px;
-  padding:5px;
-  background-color:white;
-  border-radius:10px;
+  position:absolute;
+  left: 50%; /* à 50%/50% du parent référent */
+  transform: translate(-50%);
+  margin-top:100px;
+  padding:15px;
+  background-image: url(../pictures/charbon.png);
+  border-radius:5px;
 }
 
 table{
@@ -111,29 +130,24 @@ table{
   display:inline;
 }
 
-tr, th{
-  font-size:15px;
+#table table th{
+  font-size:17px;
   color:white;
-  border-radius:5px;
+  border-radius:3px;
   border-collapse:collapse;
-  background-color:#392A16;
+  background-color:black;
   text-align:center;
   padding:8px;
 }
 
 footer {
-  background-image: url(../pictures/stone.jpg);
+  background-image: url(../pictures/charbon.png);
   grid-area: footer;
   color: white;
-  border-bottom: 0px;
-  border-left: 0px;
-  border-right: 0px;
-  border-top: 0.5px;
-  border-style: solid;
-  grid-area: footer;
   display: flex;
   flex-direction: row;
   justify-content: space-evenly;
+  border-top:1px solid black;
 }
 
 footer div h2 {

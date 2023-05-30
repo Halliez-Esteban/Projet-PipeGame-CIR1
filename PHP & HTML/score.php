@@ -15,7 +15,7 @@
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
                     <li><a class="score" href="score.php">SCORE</a></li>
                     <li><a class="theme" href="theme.php">THEME</a> </li>
-                    <li><a class="login" href="login.php">MY ACCOUNT</a></li>
+                    <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
                     <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
             </nav>  
@@ -24,15 +24,20 @@
         <main>
             <center>
                 <div id="table">
+                    <h3>scoreboard</h3>
                     <table>
                         <tr>
-                            <th>Id</th>
+                            <th>Level</th>
                             <th>Highscore</th>
-                            <th>Nom d'utilisateur</th>
+                            <th>User Name</th>
+                            <th>Id</th>
                         </tr>
                     </table>
                 </div>
             </center>
+            <video id="background-video" autoplay loop muted>
+                <source src="pictures/Background_video.mp4" type="video/mp4">
+            </video>
         </main>
 
         <footer>

@@ -7,9 +7,9 @@
     </head>
     <body>
     <header>
-            <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
+        <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             
-            <div id="nav">
+        <div id="nav">
             <nav>
                 <ul>
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
@@ -17,26 +17,29 @@
                         <li><a class="theme" href="theme.php">THEME</a> </li>
                         <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
                         <li><a class="who" href="about.php">ABOUT US</a></li>
-                    </ul>
-                </nav>  
-                </div>
-            </header>
-        <main>
-    <div class="boite">
-        <h1 id="title">Create an account to continue.</h1>
-        <form method="post" action="create.php">
-            <label>Name :</label>
-            <input type="text" name="name" required maxlength="30">
-            <br><br>
-            <label>Password :</label>
-            <input type="password" name="passwd" required>
-            <br><br>
-            <label>Confirm your password</label>
-            <input type="password" name="verifpass" required>
-            <br><br>
-            <input type="submit" name="create" value="Create your account">
-        </form>
-    </div>
+                </ul>
+            </nav>  
+        </div>
+    </header>
+    <main>
+        <div class="boite">
+            <h1 id="title">Create an account to continue.</h1>
+            <form method="post" action="create.php">
+                <label>Name :</label>
+                <input type="text" name="name" required maxlength="30">
+                <br><br>
+                <label>Password :</label>
+                <input type="password" name="passwd" required>
+                <br><br>
+                <label>Confirm your password</label>
+                <input type="password" name="verifpass" required>
+                <br><br>
+                <input type="submit" class="bouton" name="create" value="Create">
+            </form>
+        </div>
+        <video id="background-video" autoplay loop muted>
+            <source src="pictures/Background_video.mp4" type="video/mp4">
+        </video>
     </main>
     <footer>
         <div class="reseaux">

@@ -724,10 +724,11 @@ session_start();
             </div>
             </div>
             <div class="tools">
-                <div>Choose a grid type (please close the grid first before changing)</div>
+                <div>Choose a grid type</div>
                 <button id="b8x8">8x8</button>
                 <button id="b15x15">15x15</button>
                 <button id="b20x20">20x20</button>
+                <button id="rotate">Rotate the current tile</button>
                 <br><br>
                 <div>Add a tile</div>
                 <br>
@@ -735,17 +736,17 @@ session_start();
                 <button id="rastraight"><img src="pictures/rail_droit.png"></button>
                 <button id="raturn"><img src="pictures/rail_courbe.png"></button>
                 <br><br>
-                <div>Redstone</div>
-                <button id="restraight"><img src="pictures/redstone_droit.png"></button>
-                <button id="return"><img src="pictures/redstone_courbe.png"></button>
-                <br><br>
                 <div>Water</div>
                 <button id="wstraight"><img src="pictures/eau_droit.png"></button>
                 <button id="wturn"><img src="pictures/eau_courbe.png"></button>
                 <br><br>
-                <button id="rotate">Rotate the current tile</button>
+                <div>Redstone</div>
+                <button id="restraight"><img src="pictures/redstone_droit.png"></button>
+                <button id="return"><img src="pictures/redstone_courbe.png"></button>
                 <br><br>
                 <button id="clear">Delete all tiles placed</button>
+                <br><br>
+                <button id="submit">Submit your level</button>
             </div>
         </main>
         <footer>

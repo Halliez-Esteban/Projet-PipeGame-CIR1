@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: May 16, 2023 at 08:13 AM
+-- Generation Time: May 26, 2023 at 12:54 PM
 -- Server version: 5.7.24
 -- PHP Version: 8.0.1
 
@@ -30,7 +30,8 @@ SET time_zone = "+00:00";
 CREATE TABLE `levels` (
   `lvl_id` int(11) NOT NULL,
   `lvl_name` varchar(50) NOT NULL,
-  `difficulty` varchar(30) NOT NULL
+  `difficulty` varchar(30) NOT NULL,
+  `grid` json NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -54,9 +55,23 @@ CREATE TABLE `scores` (
 
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
-  `name` varchar(30) NOT NULL,
+  `name` varchar(50) NOT NULL,
   `passwd` varchar(50) NOT NULL,
   `last_lvl_reached` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user_made_lvls`
+--
+
+CREATE TABLE `user_made_lvls` (
+  `id` int(11) NOT NULL,
+  `name` varchar(50) NOT NULL,
+  `difficulty` varchar(50) NOT NULL,
+  `creator_id` int(11) NOT NULL,
+  `grid` json NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
@@ -81,8 +96,14 @@ ALTER TABLE `scores`
 -- Indexes for table `users`
 --
 ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `user_made_lvls`
+--
+ALTER TABLE `user_made_lvls`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `last_lvl_reached` (`last_lvl_reached`);
+  ADD KEY `creator_id` (`creator_id`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -107,6 +128,12 @@ ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `user_made_lvls`
+--
+ALTER TABLE `user_made_lvls`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- Constraints for dumped tables
 --
 
@@ -118,10 +145,10 @@ ALTER TABLE `scores`
   ADD CONSTRAINT `scores_ibfk_2` FOREIGN KEY (`lvl`) REFERENCES `levels` (`lvl_id`);
 
 --
--- Constraints for table `users`
+-- Constraints for table `user_made_lvls`
 --
-ALTER TABLE `users`
-  ADD CONSTRAINT `users_ibfk_1` FOREIGN KEY (`last_lvl_reached`) REFERENCES `levels` (`lvl_id`);
+ALTER TABLE `user_made_lvls`
+  ADD CONSTRAINT `user_made_lvls_ibfk_1` FOREIGN KEY (`creator_id`) REFERENCES `users` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
