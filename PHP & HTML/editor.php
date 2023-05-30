@@ -26,7 +26,7 @@ session_start();
             </div>
         </header>
         <main>
-            <div class="grids">
+            <div class="grids" id="gridcontain">
             <div id="grid8" hidden>
                 <div class="case" hidden></div>
                 <div class="case" hidden></div>

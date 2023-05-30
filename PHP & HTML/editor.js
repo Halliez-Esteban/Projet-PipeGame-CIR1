@@ -1,3 +1,4 @@
+let gridContainer = document.getElementById("gridcontain")
 let grid8 = document.getElementById("grid8");
 let grid15 = document.getElementById("grid15");
 let grid20 = document.getElementById("grid20");
@@ -21,10 +22,19 @@ let prevCaseSelected = null, currCaseSelected = null;
 
 let gridactive = false;
 let activeGrid = null;
+let gridCleared = true;
+let submitting = false;
+let entryPlaced = false;
+let exitPlaced = false;
 
 let cases8 = grid8.children;
 let cases15 = grid15.children;
 let cases20 = grid20.children;
+
+let entry = null;
+let exit = null;
+
+let tileCount = 0;
 
 button8.addEventListener("click", ()=>{
     if(!gridactive){
@@ -53,19 +63,21 @@ button8.addEventListener("click", ()=>{
         activeGrid = grid8;
     }
     else{
-        grid8.classList.remove("grid8");
-        grid8.setAttribute("hidden", "true");
-        for(let i = 0; i< cases8.length; i++){
-            cases8[i].setAttribute("hidden", "true");
+        if(gridCleared){
+            grid8.classList.remove("grid8");
+            grid8.setAttribute("hidden", "true");
+            for(let i = 0; i< cases8.length; i++){
+                cases8[i].setAttribute("hidden", "true");
+            }
+            button15.removeAttribute("disabled");
+            button20.removeAttribute("disabled");
+            buttonreds.removeAttribute("disabled");
+            buttonredt.removeAttribute("disabled");
+            buttonwaters.removeAttribute("disabled");
+            buttonwatert.removeAttribute("disabled");
+            gridactive = false;
+            activeGrid = null;
         }
-        button15.removeAttribute("disabled");
-        button20.removeAttribute("disabled");
-        buttonreds.removeAttribute("disabled");
-        buttonredt.removeAttribute("disabled");
-        buttonwaters.removeAttribute("disabled");
-        buttonwatert.removeAttribute("disabled");
-        gridactive = false;
-        activeGrid = null;
     }
 });
 
@@ -96,19 +108,21 @@ button15.addEventListener("click", ()=>{
         activeGrid = grid15;
     }
     else{
-        grid15.setAttribute("hidden", "true");
-        grid15.classList.remove("grid15")
-        for(let i = 0; i < cases15.length; i++){
-            cases15[i].setAttribute("hidden", "true");
+        if(gridCleared){
+            grid15.setAttribute("hidden", "true");
+            grid15.classList.remove("grid15")
+            for(let i = 0; i < cases15.length; i++){
+                cases15[i].setAttribute("hidden", "true");
+            }
+            button8.removeAttribute("disabled");
+            button20.removeAttribute("disabled");
+            buttonreds.removeAttribute("disabled");
+            buttonredt.removeAttribute("disabled");
+            buttonrails.removeAttribute("disabled");
+            buttonrailt.removeAttribute("disabled");
+            gridactive = false;
+            activeGrid = null;
         }
-        button8.removeAttribute("disabled");
-        button20.removeAttribute("disabled");
-        buttonreds.removeAttribute("disabled");
-        buttonredt.removeAttribute("disabled");
-        buttonrails.removeAttribute("disabled");
-        buttonrailt.removeAttribute("disabled");
-        gridactive = false;
-        activeGrid = null;
     }
 });
 
@@ -139,31 +153,48 @@ button20.addEventListener("click", ()=>{
         activeGrid = grid20;
     }
     else{
-        grid20.setAttribute("hidden", "true");
-        grid20.classList.remove("grid20");
-        for(let i = 0; i < cases20.length; i++){
-            cases20[i].setAttribute("hidden", "true");
+        if(gridCleared){
+            grid20.setAttribute("hidden", "true");
+            grid20.classList.remove("grid20");
+            for(let i = 0; i < cases20.length; i++){
+                cases20[i].setAttribute("hidden", "true");
+            }
+            button15.removeAttribute("disabled");
+            button8.removeAttribute("disabled");
+            buttonrails.removeAttribute("disabled");
+            buttonrailt.removeAttribute("disabled");
+            buttonwaters.removeAttribute("disabled");
+            buttonwatert.removeAttribute("disabled");
+            gridactive = false;
+            activeGrid = null;
         }
-        button15.removeAttribute("disabled");
-        button8.removeAttribute("disabled");
-        buttonrails.removeAttribute("disabled");
-        buttonrailt.removeAttribute("disabled");
-        buttonwaters.removeAttribute("disabled");
-        buttonwatert.removeAttribute("disabled");
-        gridactive = false;
-        activeGrid = null;
     }
 });
 
 for(let i = 0; i < cases8.length; i++){
     cases8[i].addEventListener("click", ()=>{
         if(activeGrid === grid8){
-            currCaseSelected = cases8[i];
-            if(prevCaseSelected !== null){
-                prevCaseSelected.classList.remove("selected");
+            if(submitting){
+                if(!entryPlaced){
+                    cases8[i].classList.add("entry");
+                    entryPlaced = true;
+                    entry = cases8[i];
+                }
+                else if(entryPlaced && !exitPlaced && entry !== cases8[i]){
+                    cases8[i].classList.add("exit");
+                    exitPlaced = true;
+                    exit = cases8[i];
+                    buttonsubmit.removeAttribute("disabled");
+                }
             }
-            currCaseSelected.classList.add("selected");
-            prevCaseSelected = currCaseSelected;
+            else{
+                currCaseSelected = cases8[i];
+                if(prevCaseSelected !== null){
+                    prevCaseSelected.classList.remove("selected");
+                }
+                currCaseSelected.classList.add("selected");
+                prevCaseSelected = currCaseSelected;
+            }
         }
     });
 };
@@ -171,12 +202,27 @@ for(let i = 0; i < cases8.length; i++){
 for(let i = 0; i < cases15.length; i++){
     cases15[i].addEventListener("click", ()=>{
         if(activeGrid === grid15){
-            currCaseSelected = cases15[i];
-            if(prevCaseSelected !== null){
-                prevCaseSelected.classList.remove("selected");
+            if(submitting){
+                if(!entryPlaced){
+                    cases15[i].classList.add("entry");
+                    entryPlaced = true;
+                    entry = cases15[i];
+                }
+                else if(entryPlaced && !exitPlaced && entry !== cases15[i]){
+                    cases15[i].classList.add("exit");
+                    exitPlaced = true;
+                    exit = cases15[i];
+                    buttonsubmit.removeAttribute("disabled");
+                }
             }
-            currCaseSelected.classList.add("selected");
-            prevCaseSelected = currCaseSelected;
+            else{
+                currCaseSelected = cases15[i];
+                if(prevCaseSelected !== null){
+                    prevCaseSelected.classList.remove("selected");
+                }
+                currCaseSelected.classList.add("selected");
+                prevCaseSelected = currCaseSelected;
+            }
         }
     });
 };
@@ -184,12 +230,27 @@ for(let i = 0; i < cases15.length; i++){
 for(let i = 0; i < cases20.length; i++){
     cases20[i].addEventListener("click", ()=>{
         if(activeGrid === grid20){
-            currCaseSelected = cases20[i];
-            if(prevCaseSelected !== null){
-                prevCaseSelected.classList.remove("selected");
+            if(submitting){
+                if(!entryPlaced){
+                    cases20[i].classList.add("entry");
+                    entryPlaced = true;
+                    entry = cases20[i];
+                }
+                else if(entryPlaced && !exitPlaced && entry !== cases20[i]){
+                    cases20[i].classList.add("exit");
+                    exitPlaced = true;
+                    exit = cases20[i];
+                    buttonsubmit.removeAttribute("disabled");
+                }
             }
-            currCaseSelected.classList.add("selected");
-            prevCaseSelected = currCaseSelected;
+            else{
+                currCaseSelected = cases20[i];
+                if(prevCaseSelected !== null){
+                    prevCaseSelected.classList.remove("selected");
+                }
+                currCaseSelected.classList.add("selected");
+                prevCaseSelected = currCaseSelected;
+            }
         }
     });
 };
@@ -203,9 +264,12 @@ buttonrails.addEventListener("click", ()=>{
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
+            tileCount-=1;
         }
         currCaseSelected.appendChild(image);
+        tileCount+=1;
     }
+    gridCleared = false;
 });
 
 buttonrailt.addEventListener("click", () => {
@@ -217,9 +281,12 @@ buttonrailt.addEventListener("click", () => {
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
+            tileCount-=1;
         }
         currCaseSelected.appendChild(image);
+        tileCount+=1;
     }
+    gridCleared = false;
 });
 
 buttonreds.addEventListener("click", ()=>{
@@ -231,9 +298,12 @@ buttonreds.addEventListener("click", ()=>{
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
+            tileCount-=1;
         }
         currCaseSelected.appendChild(image);
+        tileCount+=1;
     }
+    gridCleared = false;
 });
 
 buttonredt.addEventListener("click", ()=>{
@@ -245,9 +315,12 @@ buttonredt.addEventListener("click", ()=>{
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
+            tileCount-=1;
         }
         currCaseSelected.appendChild(image);
+        tileCount+=1;
     }
+    gridCleared = false;
 });
 
 buttonwaters.addEventListener("click", ()=>{
@@ -259,9 +332,12 @@ buttonwaters.addEventListener("click", ()=>{
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
+            tileCount-=1;
         }
         currCaseSelected.appendChild(image);
+        tileCount+=1;
     }
+    gridCleared = false;
 });
 
 buttonwatert.addEventListener("click", ()=>{
@@ -273,9 +349,12 @@ buttonwatert.addEventListener("click", ()=>{
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
+            tileCount-=1;
         }
         currCaseSelected.appendChild(image);
+        tileCount+=1;
     }
+    gridCleared = false;
 });
 
 buttonrotate.addEventListener("click", ()=>{
@@ -306,6 +385,11 @@ buttonclear.addEventListener("click", ()=>{
                     while(cases8[i].firstChild){
                         cases8[i].removeChild(cases8[i].firstChild);
                     }
+                    if(cases8[i] === currCaseSelected){
+                        cases8[i].classList.remove("selected");
+                        currCaseSelected = null;
+                        prevCaseSelected = null;
+                    }
                 }
             }
         }
@@ -314,6 +398,11 @@ buttonclear.addEventListener("click", ()=>{
                 if(cases15[i].children !== null){
                     while(cases15[i].firstChild){
                         cases15[i].removeChild(cases15[i].firstChild);
+                    }
+                    if(cases15[i] === currCaseSelected){
+                        cases15[i].classList.remove("selected");
+                        currCaseSelected = null;
+                        prevCaseSelected = null;
                     }
                 }
             }
@@ -324,6 +413,68 @@ buttonclear.addEventListener("click", ()=>{
                     while(cases20[i].firstChild){
                         cases20[i].removeChild(cases20[i].firstChild);
                     }
+                    if(cases20[i] === currCaseSelected){
+                        cases20[i].classList.remove("selected");
+                        currCaseSelected = null;
+                        prevCaseSelected = null;
+                    }
+                }
+            }
+        }
+        gridCleared = true;
+        tileCount = 0;
+    }
+});
+
+buttonsubmit.addEventListener("click", ()=>{
+    if(gridactive && !gridCleared){
+        if(entryPlaced && exitPlaced){
+            //sauvegarde du niveau dans la bdd
+        }
+        else{
+            if(activeGrid === grid8){
+                if(tileCount >= 8){
+                    currCaseSelected.classList.remove("selected");
+                    submitting = true;
+                    let text = document.createElement("div");
+                    text.innerText = "Select an entry and an exit for your level";
+                    gridContainer.appendChild(text);
+                    button8.setAttribute("disabled", true);
+                    buttonrails.setAttribute("disabled", true);
+                    buttonrailt.setAttribute("disabled", true);
+                    buttonclear.setAttribute("diabled", true);
+                    buttonrotate.setAttribute("disabled", true);
+                    buttonsubmit.setAttribute("disabled", true);
+                }
+            }
+            else if(activeGrid === grid15){
+                if(tileCount >= 15){
+                    currCaseSelected.classList.remove("selected");
+                    submitting = true;
+                    let text = document.createElement("div");
+                    text.innerText = "Select an entry and an exit for your level";
+                    gridContainer.appendChild(text);
+                    button15.setAttribute("disabled", true);
+                    buttonwaters.setAttribute("disabled", true);
+                    buttonwatert.setAttribute("disabled", true);
+                    buttonclear.setAttribute("diabled", true);
+                    buttonrotate.setAttribute("disabled", true);
+                    buttonsubmit.setAttribute("disabled", true);
+                }
+            }
+            else{
+                if(tileCount >= 20){
+                    currCaseSelected.classList.remove("selected");
+                    submitting = true;
+                    let text = document.createElement("div");
+                    text.innerText = "Select an entry and an exit for your level";
+                    gridContainer.appendChild(text);
+                    button20.setAttribute("disabled", true);
+                    buttonreds.setAttribute("disabled", true);
+                    buttonredt.setAttribute("disabled", true);
+                    buttonclear.setAttribute("diabled", true);
+                    buttonrotate.setAttribute("disabled", true);
+                    buttonsubmit.setAttribute("disabled", true);
                 }
             }
         }
