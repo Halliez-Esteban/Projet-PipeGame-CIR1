@@ -1,11 +1,11 @@
 let gridContainer = document.getElementById("gridcontain")
-let grid8 = document.getElementById("grid8");
-let grid15 = document.getElementById("grid15");
-let grid20 = document.getElementById("grid20");
+let grid5 = document.getElementById("grid5");
+let grid7 = document.getElementById("grid7");
+let grid9 = document.getElementById("grid9");
 
-let button8 = document.getElementById("b8x8");
-let button15 = document.getElementById("b15x15");
-let button20 = document.getElementById("b20x20");
+let button5 = document.getElementById("b5x5");
+let button7 = document.getElementById("b7x7");
+let button9 = document.getElementById("b9x9");
 
 let buttonrails = document.getElementById("rastraight");
 let buttonrailt = document.getElementById("raturn");
@@ -27,50 +27,50 @@ let submitting = false;
 let entryPlaced = false;
 let exitPlaced = false;
 
-let cases8 = grid8.children;
-let cases15 = grid15.children;
-let cases20 = grid20.children;
+let cases5 = grid5.children;
+let cases7 = grid7.children;
+let cases9 = grid9.children;
 
 let entry = null;
 let exit = null;
 
 let tileCount = 0;
 
-button8.addEventListener("click", ()=>{
+button5.addEventListener("click", ()=>{
     if(!gridactive){
-        grid8.removeAttribute("hidden");
-        for(let i =0; i<cases8.length;i++){
-            cases8[i].removeAttribute("hidden");
+        grid5.removeAttribute("hidden");
+        for(let i =0; i<cases5.length;i++){
+            cases5[i].removeAttribute("hidden");
         }
-        grid8.classList.add("grid8");
-        grid15.setAttribute("hidden", "true");
-        grid15.classList.remove("grid15");
-        grid20.setAttribute("hidden", "true");
-        grid20.classList.remove("grid20");
-        for(let i =0; i<cases15.length;i++){
-            cases15[i].setAttribute("hidden", "true");
+        grid5.classList.add("grid5");
+        grid7.setAttribute("hidden", "true");
+        grid7.classList.remove("grid7");
+        grid9.setAttribute("hidden", "true");
+        grid9.classList.remove("grid9");
+        for(let i =0; i<cases7.length;i++){
+            cases7[i].setAttribute("hidden", "true");
         }
-        for(let i =0; i<cases20.length;i++){
-            cases20[i].setAttribute("hidden", "true");
+        for(let i =0; i<cases9.length;i++){
+            cases9[i].setAttribute("hidden", "true");
         }
-        button15.setAttribute("disabled", "true");
-        button20.setAttribute("disabled", "true");
+        button7.setAttribute("disabled", "true");
+        button9.setAttribute("disabled", "true");
         buttonreds.setAttribute("disabled","true");
         buttonredt.setAttribute("disabled","true");
         buttonwaters.setAttribute("disabled","true");
         buttonwatert.setAttribute("disabled","true");
         gridactive = true;
-        activeGrid = grid8;
+        activeGrid = grid5;
     }
     else{
         if(gridCleared){
-            grid8.classList.remove("grid8");
-            grid8.setAttribute("hidden", "true");
-            for(let i = 0; i< cases8.length; i++){
-                cases8[i].setAttribute("hidden", "true");
+            grid5.classList.remove("grid5");
+            grid5.setAttribute("hidden", "true");
+            for(let i = 0; i< cases5.length; i++){
+                cases5[i].setAttribute("hidden", "true");
             }
-            button15.removeAttribute("disabled");
-            button20.removeAttribute("disabled");
+            button7.removeAttribute("disabled");
+            button9.removeAttribute("disabled");
             buttonreds.removeAttribute("disabled");
             buttonredt.removeAttribute("disabled");
             buttonwaters.removeAttribute("disabled");
@@ -81,41 +81,41 @@ button8.addEventListener("click", ()=>{
     }
 });
 
-button15.addEventListener("click", ()=>{
+button7.addEventListener("click", ()=>{
     if(!gridactive){
-        grid15.removeAttribute("hidden");
-        for(let i =0; i<cases15.length;i++){
-            cases15[i].removeAttribute("hidden");
+        grid7.removeAttribute("hidden");
+        for(let i =0; i<cases7.length;i++){
+            cases7[i].removeAttribute("hidden");
         }
-        grid15.classList.add("grid15");
-        grid8.setAttribute("hidden", "true");
-        grid8.classList.remove("grid8");
-        grid20.setAttribute("hidden", "true");
-        grid20.classList.remove("grid20");
-        for(let i =0; i<cases8.length;i++){
-            cases8[i].setAttribute("hidden", "true");
+        grid7.classList.add("grid7");
+        grid5.setAttribute("hidden", "true");
+        grid5.classList.remove("grid5");
+        grid9.setAttribute("hidden", "true");
+        grid9.classList.remove("grid9");
+        for(let i =0; i<cases5.length;i++){
+            cases5[i].setAttribute("hidden", "true");
         }
-        for(let i =0; i<cases20.length;i++){
-            cases20[i].setAttribute("hidden", "true");
+        for(let i =0; i<cases9.length;i++){
+            cases9[i].setAttribute("hidden", "true");
         }
-        button8.setAttribute("disabled", "true");
-        button20.setAttribute("disabled", "true");
+        button5.setAttribute("disabled", "true");
+        button9.setAttribute("disabled", "true");
         buttonreds.setAttribute("disabled","true")
         buttonredt.setAttribute("disabled","true")
         buttonrails.setAttribute("disabled","true")
         buttonrailt.setAttribute("disabled","true")
         gridactive = true;
-        activeGrid = grid15;
+        activeGrid = grid7;
     }
     else{
         if(gridCleared){
-            grid15.setAttribute("hidden", "true");
-            grid15.classList.remove("grid15")
-            for(let i = 0; i < cases15.length; i++){
-                cases15[i].setAttribute("hidden", "true");
+            grid7.setAttribute("hidden", "true");
+            grid7.classList.remove("grid7")
+            for(let i = 0; i < cases7.length; i++){
+                cases7[i].setAttribute("hidden", "true");
             }
-            button8.removeAttribute("disabled");
-            button20.removeAttribute("disabled");
+            button5.removeAttribute("disabled");
+            button9.removeAttribute("disabled");
             buttonreds.removeAttribute("disabled");
             buttonredt.removeAttribute("disabled");
             buttonrails.removeAttribute("disabled");
@@ -126,41 +126,41 @@ button15.addEventListener("click", ()=>{
     }
 });
 
-button20.addEventListener("click", ()=>{
+button9.addEventListener("click", ()=>{
     if(!gridactive){
-        grid20.removeAttribute("hidden");
-        for(let i =0; i<cases20.length;i++){
-            cases20[i].removeAttribute("hidden");
+        grid9.removeAttribute("hidden");
+        for(let i =0; i<cases9.length;i++){
+            cases9[i].removeAttribute("hidden");
         }
-        grid20.classList.add("grid20");
-        grid15.setAttribute("hidden", "true");
-        grid15.classList.remove("grid15");
-        grid8.setAttribute("hidden", "true");
-        grid8.classList.remove("grid8");
-        for(let i =0; i<cases15.length;i++){
-            cases15[i].setAttribute("hidden", "true");
+        grid9.classList.add("grid9");
+        grid7.setAttribute("hidden", "true");
+        grid7.classList.remove("grid7");
+        grid5.setAttribute("hidden", "true");
+        grid5.classList.remove("grid5");
+        for(let i =0; i<cases7.length;i++){
+            cases7[i].setAttribute("hidden", "true");
         }
-        for(let i =0; i<cases8.length;i++){
-            cases8[i].setAttribute("hidden", "true");
+        for(let i =0; i<cases5.length;i++){
+            cases5[i].setAttribute("hidden", "true");
         }
         gridactive = true;
-        button15.setAttribute("disabled", "true");
-        button8.setAttribute("disabled", "true");
+        button7.setAttribute("disabled", "true");
+        button5.setAttribute("disabled", "true");
         buttonrails.setAttribute("disabled","true")
         buttonrailt.setAttribute("disabled","true")
         buttonwaters.setAttribute("disabled","true")
         buttonwatert.setAttribute("disabled","true")
-        activeGrid = grid20;
+        activeGrid = grid9;
     }
     else{
         if(gridCleared){
-            grid20.setAttribute("hidden", "true");
-            grid20.classList.remove("grid20");
-            for(let i = 0; i < cases20.length; i++){
-                cases20[i].setAttribute("hidden", "true");
+            grid9.setAttribute("hidden", "true");
+            grid9.classList.remove("grid9");
+            for(let i = 0; i < cases9.length; i++){
+                cases9[i].setAttribute("hidden", "true");
             }
-            button15.removeAttribute("disabled");
-            button8.removeAttribute("disabled");
+            button7.removeAttribute("disabled");
+            button5.removeAttribute("disabled");
             buttonrails.removeAttribute("disabled");
             buttonrailt.removeAttribute("disabled");
             buttonwaters.removeAttribute("disabled");
@@ -171,24 +171,24 @@ button20.addEventListener("click", ()=>{
     }
 });
 
-for(let i = 0; i < cases8.length; i++){
-    cases8[i].addEventListener("click", ()=>{
-        if(activeGrid === grid8){
+for(let i = 0; i < cases5.length; i++){
+    cases5[i].addEventListener("click", ()=>{
+        if(activeGrid === grid5){
             if(submitting){
                 if(!entryPlaced){
-                    cases8[i].classList.add("entry");
+                    cases5[i].classList.add("entry");
                     entryPlaced = true;
-                    entry = cases8[i];
+                    entry = cases5[i];
                 }
                 else if(entryPlaced && !exitPlaced && entry !== cases8[i]){
-                    cases8[i].classList.add("exit");
+                    cases5[i].classList.add("exit");
                     exitPlaced = true;
-                    exit = cases8[i];
+                    exit = cases5[i];
                     buttonsubmit.removeAttribute("disabled");
                 }
             }
             else{
-                currCaseSelected = cases8[i];
+                currCaseSelected = cases5[i];
                 if(prevCaseSelected !== null){
                     prevCaseSelected.classList.remove("selected");
                 }
@@ -199,24 +199,24 @@ for(let i = 0; i < cases8.length; i++){
     });
 };
 
-for(let i = 0; i < cases15.length; i++){
-    cases15[i].addEventListener("click", ()=>{
-        if(activeGrid === grid15){
+for(let i = 0; i < cases7.length; i++){
+    cases7[i].addEventListener("click", ()=>{
+        if(activeGrid === grid7){
             if(submitting){
                 if(!entryPlaced){
-                    cases15[i].classList.add("entry");
+                    cases7[i].classList.add("entry");
                     entryPlaced = true;
-                    entry = cases15[i];
+                    entry = cases7[i];
                 }
                 else if(entryPlaced && !exitPlaced && entry !== cases15[i]){
-                    cases15[i].classList.add("exit");
+                    cases7[i].classList.add("exit");
                     exitPlaced = true;
-                    exit = cases15[i];
+                    exit = cases7[i];
                     buttonsubmit.removeAttribute("disabled");
                 }
             }
             else{
-                currCaseSelected = cases15[i];
+                currCaseSelected = cases7[i];
                 if(prevCaseSelected !== null){
                     prevCaseSelected.classList.remove("selected");
                 }
@@ -227,24 +227,24 @@ for(let i = 0; i < cases15.length; i++){
     });
 };
 
-for(let i = 0; i < cases20.length; i++){
-    cases20[i].addEventListener("click", ()=>{
-        if(activeGrid === grid20){
+for(let i = 0; i < cases9.length; i++){
+    cases9[i].addEventListener("click", ()=>{
+        if(activeGrid === grid9){
             if(submitting){
                 if(!entryPlaced){
-                    cases20[i].classList.add("entry");
+                    cases9[i].classList.add("entry");
                     entryPlaced = true;
-                    entry = cases20[i];
+                    entry = cases9[i];
                 }
                 else if(entryPlaced && !exitPlaced && entry !== cases20[i]){
-                    cases20[i].classList.add("exit");
+                    cases9[i].classList.add("exit");
                     exitPlaced = true;
-                    exit = cases20[i];
+                    exit = cases9[i];
                     buttonsubmit.removeAttribute("disabled");
                 }
             }
             else{
-                currCaseSelected = cases20[i];
+                currCaseSelected = cases9[i];
                 if(prevCaseSelected !== null){
                     prevCaseSelected.classList.remove("selected");
                 }
@@ -258,7 +258,7 @@ for(let i = 0; i < cases20.length; i++){
 buttonrails.addEventListener("click", ()=>{
     let image = document.createElement("img");
     image.src = "pictures/rail_droit.png";
-    image.classList.add("img8");
+    image.classList.add("img5");
     if(currCaseSelected !== null){
         if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
@@ -275,7 +275,7 @@ buttonrails.addEventListener("click", ()=>{
 buttonrailt.addEventListener("click", () => {
     let image = document.createElement("img");
     image.src = "pictures/rail_courbe.png";
-    image.classList.add("img8");
+    image.classList.add("img5");
     if(currCaseSelected !== null){
         if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
@@ -292,7 +292,7 @@ buttonrailt.addEventListener("click", () => {
 buttonreds.addEventListener("click", ()=>{
     let image = document.createElement("img");
     image.src="pictures/redstone_droit.png";
-    image.classList.add("img20");
+    image.classList.add("img9");
     if(currCaseSelected !== null){
         if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
@@ -309,7 +309,7 @@ buttonreds.addEventListener("click", ()=>{
 buttonredt.addEventListener("click", ()=>{
     let image = document.createElement("img");
     image.src="pictures/redstone_courbe.png";
-    image.classList.add("img20");
+    image.classList.add("img9");
     if(currCaseSelected !== null){
         if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
@@ -326,7 +326,7 @@ buttonredt.addEventListener("click", ()=>{
 buttonwaters.addEventListener("click", ()=>{
     let image = document.createElement("img");
     image.src="pictures/eau_droit.png";
-    image.classList.add("img15");
+    image.classList.add("img7");
     if(currCaseSelected !== null){
         if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
@@ -343,7 +343,7 @@ buttonwaters.addEventListener("click", ()=>{
 buttonwatert.addEventListener("click", ()=>{
     let image = document.createElement("img");
     image.src="pictures/eau_courbe.png";
-    image.classList.add("img15");
+    image.classList.add("img7");
     if(currCaseSelected !== null){
         if(currCaseSelected.children !== null){
             while(currCaseSelected.firstChild){
@@ -379,28 +379,28 @@ buttonrotate.addEventListener("click", ()=>{
 
 buttonclear.addEventListener("click", ()=>{
     if(gridactive){
-        if(activeGrid === grid8){
-            for(let i = 0; i<cases8.length; i++){
+        if(activeGrid === grid5){
+            for(let i = 0; i<cases5.length; i++){
                 if(cases8[i].children !== null){
-                    while(cases8[i].firstChild){
-                        cases8[i].removeChild(cases8[i].firstChild);
+                    while(cases5[i].firstChild){
+                        cases5[i].removeChild(cases5[i].firstChild);
                     }
-                    if(cases8[i] === currCaseSelected){
-                        cases8[i].classList.remove("selected");
+                    if(cases5[i] === currCaseSelected){
+                        cases5[i].classList.remove("selected");
                         currCaseSelected = null;
                         prevCaseSelected = null;
                     }
                 }
             }
         }
-        else if(activeGrid === grid15){
-            for(let i = 0; i<cases15.length; i++){
-                if(cases15[i].children !== null){
-                    while(cases15[i].firstChild){
-                        cases15[i].removeChild(cases15[i].firstChild);
+        else if(activeGrid === grid7){
+            for(let i = 0; i<cases7.length; i++){
+                if(cases7[i].children !== null){
+                    while(cases7[i].firstChild){
+                        cases7[i].removeChild(cases7[i].firstChild);
                     }
-                    if(cases15[i] === currCaseSelected){
-                        cases15[i].classList.remove("selected");
+                    if(cases7[i] === currCaseSelected){
+                        cases7[i].classList.remove("selected");
                         currCaseSelected = null;
                         prevCaseSelected = null;
                     }
@@ -408,13 +408,13 @@ buttonclear.addEventListener("click", ()=>{
             }
         }
         else{
-            for(let i = 0; i<cases20.length; i++){
-                if(cases20[i].children !== null){
-                    while(cases20[i].firstChild){
-                        cases20[i].removeChild(cases20[i].firstChild);
+            for(let i = 0; i<cases9.length; i++){
+                if(cases9[i].children !== null){
+                    while(cases9[i].firstChild){
+                        cases9[i].removeChild(cases9[i].firstChild);
                     }
-                    if(cases20[i] === currCaseSelected){
-                        cases20[i].classList.remove("selected");
+                    if(cases9[i] === currCaseSelected){
+                        cases9[i].classList.remove("selected");
                         currCaseSelected = null;
                         prevCaseSelected = null;
                     }
@@ -432,14 +432,14 @@ buttonsubmit.addEventListener("click", ()=>{
             //sauvegarde du niveau dans la bdd
         }
         else{
-            if(activeGrid === grid8){
-                if(tileCount >= 8){
+            if(activeGrid === grid5){
+                if(tileCount >= 5){
                     currCaseSelected.classList.remove("selected");
                     submitting = true;
                     let text = document.createElement("div");
                     text.innerText = "Select an entry and an exit for your level";
                     gridContainer.appendChild(text);
-                    button8.setAttribute("disabled", true);
+                    button5.setAttribute("disabled", true);
                     buttonrails.setAttribute("disabled", true);
                     buttonrailt.setAttribute("disabled", true);
                     buttonclear.setAttribute("diabled", true);
@@ -447,14 +447,14 @@ buttonsubmit.addEventListener("click", ()=>{
                     buttonsubmit.setAttribute("disabled", true);
                 }
             }
-            else if(activeGrid === grid15){
-                if(tileCount >= 15){
+            else if(activeGrid === grid7){
+                if(tileCount >= 7){
                     currCaseSelected.classList.remove("selected");
                     submitting = true;
                     let text = document.createElement("div");
                     text.innerText = "Select an entry and an exit for your level";
                     gridContainer.appendChild(text);
-                    button15.setAttribute("disabled", true);
+                    button7.setAttribute("disabled", true);
                     buttonwaters.setAttribute("disabled", true);
                     buttonwatert.setAttribute("disabled", true);
                     buttonclear.setAttribute("diabled", true);
@@ -463,13 +463,13 @@ buttonsubmit.addEventListener("click", ()=>{
                 }
             }
             else{
-                if(tileCount >= 20){
+                if(tileCount >= 9){
                     currCaseSelected.classList.remove("selected");
                     submitting = true;
                     let text = document.createElement("div");
                     text.innerText = "Select an entry and an exit for your level";
                     gridContainer.appendChild(text);
-                    button20.setAttribute("disabled", true);
+                    button9.setAttribute("disabled", true);
                     buttonreds.setAttribute("disabled", true);
                     buttonredt.setAttribute("disabled", true);
                     buttonclear.setAttribute("diabled", true);

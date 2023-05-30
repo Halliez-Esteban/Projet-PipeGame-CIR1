@@ -1,4 +1,4 @@
-.grid8, .grid15, .grid20{
+.grid5, .grid7, .grid9{
     display: grid;
 }
 
@@ -7,23 +7,23 @@
     cursor: pointer;
 }
 
-.grid8{
-    grid-template-columns: repeat(8,100px);
-    grid-template-rows: repeat(8,100px);
-    margin-left: 25px;
-    margin-top: 25px;
+.grid5{
+    grid-template-columns: repeat(5,150px);
+    grid-template-rows: repeat(5,150px);
+    margin-left: 20px;
+    margin-top: 20px;
 }
 
-.grid15{
-    grid-template-columns: repeat(15,57.5px);
-    grid-template-rows: repeat(15,57.5px);
+.grid7{
+    grid-template-columns: repeat(7,120px);
+    grid-template-rows: repeat(7,120px);
     margin-left: 10px;
     margin-top: 15px;
 }
 
-.grid20{
-    grid-template-columns: repeat(20,42.5px);
-    grid-template-rows: repeat(20,42.5px);
+.grid9{
+    grid-template-columns: repeat(9,85px);
+    grid-template-rows: repeat(9,85px);
     margin-left: 15px;
     margin-top: 15px;
 }
@@ -40,19 +40,19 @@
     background-color: darkred;
 }
 
-.img8{
-    width: 100px;
-    height: 100px;
+.img5{
+    width: 150px;
+    height: 150px;
 }
 
-.img15{
-    width: 57.5px;
-    height: 57.5px;
+.img7{
+    width: 120px;
+    height: 120px;
 }
 
-.img20{
-    width: 42.5px;
-    height: 42.5px;
+.img9{
+    width: 85px;
+    height: 85px;
 }
 
 .rotate1{
@@ -190,7 +190,7 @@ button img{
     color: white;
 }
 
-#b8x8, #b15x15, #b20x20, #rotate, #clear, #submit{
+#b5x5, #b7x7, #b9x9, #rotate, #clear, #submit{
     display:block;
     margin:auto;
     height:30px;
