@@ -24,7 +24,7 @@
         <main >
         <h1> Le scooby gang </h1>
         <dl class="box"> les membres de ce groupe fantastique:</dl> 
-        <li><div><img src="pictures/Robin.jpeg"  class="pic1"> </div> Robin </li>
+        <li><div><img src="pictures/Robin.jpeg"  class="pic"> </div> Robin </li>
         <h3> blablabla</h3>
         <li> <img src="pictures/Yesi.jpeg"  class="pic"> Yesi </li>
         <h3> aka le goat <h3>
@@ -35,9 +35,10 @@
         <li> <img src="pictures/Anthony.jpeg" class="pic"> Anthony </li>
         <h3></h3>
         <li> 
-            <div> 
-            <img src="pictures/Cyriaque.jpeg" class="pic">  
-            <img src="pictures" > Cyriaque
+            <div class="image-swap"> 
+                <img src="pictures/Cyriaque.jpeg" class="pic">  
+                <img src="pictures/Daphne.jpeg" class="pic2"> 
+            </div>Cyriaque
         </li>
         <h3></h3>    
 

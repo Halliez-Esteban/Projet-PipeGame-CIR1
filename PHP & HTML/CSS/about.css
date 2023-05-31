@@ -1,30 +1,156 @@
 *{
     margin: 0;
     padding: 0;
-}
-  
-body {
-      background-color:#40798C;
-      font-family: "Exo 2", sans-serif;
-      font-size: 10px;
-      overflow-x: hidden;
-      display:grid;
-      grid-template-areas:
-        "header"
-        "accueil"
-        "footer";
-      grid-template-columns: 100%;
-      grid-template-rows: 30px 100vh 250px;
-      background-image: url(../pictures/Mystery\ background.jpg) ;
-}
-  
-main {
-    position:relative;
-    background-image: url(../pictures/Mystery\ background.jpg);
-    margin-top:30px;
-    border-bottom:2px solid white;
   }
   
+  @font-face {
+    font-family: 'Minecraft';
+    src: url('../fonts/Minecraft.otf') format('truetype');
+  }
+  
+  body {
+      background-color:white;
+      font-family: 'Minecraft',sans-serif;
+      font-size: 10px;
+  }
+  
+  main {
+    position:relative;
+    background-image:url(../pictures/Mystery\ background.jpg);
+    grid-area: about;
+  }
+  
+  header {
+    text-align:center;
+    position: sticky;
+    display: inline;
+    height: 100%;
+    width: calc(100% - 30px);
+    top: 0;
+    z-index: 1000;
+    grid-area: header;
+    background-image: url(../pictures/grass.png);
+    padding: 15px;
+    opacity: 1;
+    border-bottom: 2px solid black;
+  }
+  
+  header>#Titre{
+    position:absolute;
+  }
+  main>.hello{
+    position:absolute; 
+    font-size: 40px;
+    color: red;
+    top:30%;
+    left: 40%; /* à 50%/50% du parent référent */
+  }
+  main>#Titre{
+    position:absolute;
+    left: 20%; /* à 50%/50% du parent référent */
+    
+  }
+  
+  #Titre>img{
+    height:100%;
+    width:100%;
+  }
+  
+  header nav{
+    display: block;
+    text-align:center;
+    position: relative;
+    bottom: -8px;
+  }
+  
+  .accueil,
+  .score,
+  .theme,
+  .login,
+  .who {
+    color: white;
+    border-radius: 20px 20px 20px 20px;
+    text-decoration: none;
+    transition-property: background-color, border-radius,box-shadow;
+    transition-duration: 0.3s;
+    transition-timing-function: linear;
+  }
+  
+  header ul {
+    display: inline;
+    list-style-type: none;
+    margin: auto;
+  }
+    
+  header ul li {
+    display: inline;
+    padding-left: 4%;
+  }
+  
+  .accueil:hover,
+  .score:hover,
+  .theme:hover,
+  .who:hover,
+  .login:hover {
+    cursor: pointer;
+    color:black;
+    background-color: white;
+    border-radius: 2px 2px 2px 2px;
+    box-shadow: 4px 2px 1px #393939;
+  }
+  
+  
+
+  
+  .log, .signin, .guest:visited{
+    background-image: url(../pictures/stone.png);
+  }
+  
+  .log:hover, .signin:hover, .guest:hover{
+    background-image: url(../pictures/stone2.png);
+  }
+  
+  footer {
+      background-image: url(../pictures/charbon.png);
+      grid-area: footer;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-evenly;
+      border-top:1px solid black;
+  }
+    
+  footer div h2 {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+  }
+    
+  footer img {
+      margin-left: 18px;
+  }
+    
+  footer a,
+  footer .contacter p {
+      color: white;
+      text-decoration: None;
+      font-family: sans-serif;
+      font-style: italic;
+  }
+    
+  .reseaux ul,
+  .contacter ul,
+  .legal ul {
+      list-style-type: none;
+  }
+    
+  .insta:hover,
+  .youtube:hover,
+  .twitter:hover {
+      cursor: pointer;
+      text-decoration: underline;
+  }
 
 h1 {
     position: relative;
@@ -37,114 +163,10 @@ h1 {
     font-size: 19px;
 }
   
-#logo {
-    position: absolute;
-    left: 10px;
-    top: 4px;
-    height: 50px;
-    width: 50px;
-}
-  
-header {
-    text-align:center;
-    position: sticky;
-    display: inline;
-    height: 100%;
-    width: calc(100% - 30px);
-    top: 0;
-    z-index: 1000;
-    grid-area: header;
-    background-image: url(../pictures/grass.jpg);
-    padding: 15px;
-    opacity: 1;
-    border-bottom: 2px solid white;
-  }
-  
-header>a{
-    position:absolute;
-    height:25px;
-    width:200px;
-    left:20px;
-    top:20px;
-    color:white;
-    z-index:1000;
-}
-  
-  #Titre{
-    height:100%;
-    width:100%;
-}
-  
-header nav{
-    display: block;
-    text-align:center;
-    position: relative;
-    bottom: -8px;
-}
-  
-nav{
-    position: relative;
-    display: inline;
-    bottom: -5px;
-}
-  
-.accueil,
-   
-.score,
-   
-.theme,
-   
-.login,
-   
-.who {
-    color: white;
-    font-family: sans-serif;
-    text-decoration: none;
-    padding: 7px;
-    border-radius: 20px 20px 20px 20px;
-    transition-property: background-color, border-radius;
-    transition-duration: 0.3s;
-    transition-timing-function: linear;
-    font-size: 13px;
-    }
-  
-ul {
-    display: inline;
-    list-style-type: none;
-
-    padding:auto;
-}
-  
-ul li {
-    display: inline;
-
-}
-  
-.accueil:hover,
-.score:hover,
-.theme:hover,
-.who:hover,
-.login:hover {
-    cursor: pointer;
-    color:black;
-    background-color: white;
-    border-radius: 2px 20px 2px 20px;
-}
-  
-    
-
-    
-    
-.reseaux ul,
-.contacter ul,
-.legal ul {
-      list-style-type: none;
-}
 
 
-ul{
-    position: center;
-}
+
+
 .box {
     display: grid;
     grid-template-columns: repeat(2, 1fr); /* Deux colonnes de largeur égale */
@@ -157,8 +179,22 @@ ul{
     border:solid purple;
     position: relative;
 }
-
-.R{
-    left: 250px;
-    top: 50px;
+.pic2{
+    display:none;
+    width: 300px; 
+    height: 400px;
 }
+.image-swap {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .image-swap .pic:hover {
+    display: none;
+  }
+  
+  .image-swap .pic:hover + .pic2 {
+    display:none;
+    display: block;
+  }
+  
