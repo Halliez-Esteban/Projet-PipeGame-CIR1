@@ -2,6 +2,8 @@ let grid = document.getElementById("demogrid");
 
 let cases = grid.children;
 
+let buttonrotate = document.getElementById("rotate");
+
 let currCaseSelected = null, prevCaseSelected = null;
 
 buttonrotate.addEventListener("click", ()=>{
@@ -25,17 +27,19 @@ buttonrotate.addEventListener("click", ()=>{
 });
 
 for(let i = 0; i<cases.length;i++){
-    if(currCaseSelected === cases[i]){
-        currCaseSelected.classList.remove("selected");
-        currCaseSelected = null;
-        prevCaseSelected = currCaseSelected;
-    }
-    else{
-        currCaseSelected = cases[i];
-        if(prevCaseSelected !== null){
-            prevCaseSelected.classList.remove("selected");
+    cases[i].addEventListener("click", ()=>{
+        if(currCaseSelected === cases[i]){
+            currCaseSelected.classList.remove("selected");
+            currCaseSelected = null;
+            prevCaseSelected = currCaseSelected;
         }
-        currCaseSelected.classList.add("selected");
-        prevCaseSelected = currCaseSelected;
-    }
+        else{
+            currCaseSelected = cases[i];
+            if(prevCaseSelected !== null){
+                prevCaseSelected.classList.remove("selected");
+            }
+            currCaseSelected.classList.add("selected");
+            prevCaseSelected = currCaseSelected;
+        }
+    })
 }
