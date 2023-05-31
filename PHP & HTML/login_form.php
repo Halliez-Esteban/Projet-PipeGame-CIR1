@@ -36,7 +36,7 @@
                 <label>Password :</label>
                 <input type="password" name="passwd" required>
                 <br><br>
-                <input type="submit" name="submit" value="login" class="Bouton1">
+                <input type="submit" name="submit" value="login" class="bouton">
         </form>
         <p class="Signin">Don't have an account? <a href="form.php" class="link">Sign in</a></p>
         </div>
