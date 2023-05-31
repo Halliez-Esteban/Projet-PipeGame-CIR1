@@ -27,7 +27,10 @@
             <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             <?php
             if (isset($_SESSION["login"])){
-                echo "<a class='hello'> Hello ".$_SESSION["name"]."</a>";
+                echo "<img src='pictures/advancement.png' id='advancement-image'>";
+                echo"<img src='pictures/creeper.jpeg' id='creeper'>";
+                echo "<p class='hello'>You are connected !</p>";
+                echo "<p class='hello1'>Welcome ".$_SESSION["name"]." !</p>";
                 echo "<a href='logout.php' class='log'>Log out here</a>";
             }
 
