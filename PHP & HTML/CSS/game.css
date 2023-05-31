@@ -259,18 +259,6 @@ footer .contacter p {
   height: 97.5px;
 }
 
-#labelexit{
-  color: white;
-  font-size: 16px;
-  text-align: center;
-}
-
-#labelenter{
-  color: white;
-  font-size: 16px;
-  text-align: center;
-}
-
 .rotate1{
   rotate: 90deg;
 }
@@ -281,4 +269,10 @@ footer .contacter p {
 
 .rotate3{
   rotate: 270deg;
+}
+
+.entry, .exit{
+  color: white;
+  display: inline;
+  font-size: 16px;
 }
