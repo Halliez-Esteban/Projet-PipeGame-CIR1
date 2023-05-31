@@ -138,7 +138,7 @@ header ul li {
   width:100%;
 }
 
-.log, .signin, .guest{
+.log, .signin, .guest,.play{
  position:absolute;
  display:block;
  left: 50%; /* à 50%/50% du parent référent */
@@ -153,11 +153,7 @@ header ul li {
  z-index:100;
 }
 
-.log, .signin, .guest:visited{
-  background-image: url(../pictures/stone.png);
-}
-
-.log:hover, .signin:hover, .guest:hover{
+.log:hover, .signin:hover, .guest:hover,.play:hover{
   background-image: url(../pictures/stone2.png);
 }
 
@@ -245,7 +241,7 @@ footer .contacter p {
     padding: 6px;
   }
 
-  .log, .signin, .guest {
+  .log, .signin, .guest,.play {
     width: 390px;
     min-height: 25px;
     font-size: 23px;
@@ -255,13 +251,14 @@ footer .contacter p {
     margin-top:300px;
   }
   
-  .signin{
+  .signin,.play{
     margin-top:375px;
   }
   
   .guest{
     margin-top:450px;
   }
+
   footer div h2 {
     margin-top:30px;
     font-size: 15px;
