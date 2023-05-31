@@ -253,3 +253,32 @@ footer .contacter p {
   border: solid 0.5px white;
   cursor: pointer;
 }
+
+.case img{
+  width: 97.5px;
+  height: 97.5px;
+}
+
+#labelexit{
+  color: white;
+  font-size: 16px;
+  text-align: center;
+}
+
+#labelenter{
+  color: white;
+  font-size: 16px;
+  text-align: center;
+}
+
+.rotate1{
+  rotate: 90deg;
+}
+
+.rotate2{
+  rotate:180deg;
+}
+
+.rotate3{
+  rotate: 270deg;
+}

@@ -34,7 +34,7 @@
                     <div class="case"></div>
                     <div class="case"></div>
                     <div class="case"></div>
-                    <div class="case"></div>
+                    <div class="case"><img src="pictures/rail_courbe.png"></div>
                     <div class="case"></div>
                     <div class="case"></div>
                     <div class="case"></div>
