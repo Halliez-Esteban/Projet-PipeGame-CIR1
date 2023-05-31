@@ -24,17 +24,17 @@
         <main>
         <h1> Le scooby gang </h1>
         <h2> les membres de ce groupe fantastique:</h2> 
-        <h2> Robin </h2>
+        <h2><img src="pictures/Robin.jpeg" width="300" height="200" alt="R"> Robin </h2>
         <h3> blablabla</h3>
-        <h2> Yesi </h3>
+        <h2> <img src="pictures/Yesi.jpeg" width="300" height="200" alt="Y"> Yesi </h3>
         <h3> aka le goat <h3>
-        <h2> Sacha <h2>
+        <h2> <img src="pictures/Sacha.jpeg" width="300" height="200" alt="S"> Sasha <h2>
         <h3> balblanla </h3>
-        <h2> Esteban </h2>
+        <h2> <img src="pictures/Esteban.jpeg" width="300" height="200" alt="E"> Esteban </h2>
         <h3></h3>
-        <h2> Anthony <h2>
+        <h2> <img src="pictures/Anthony.jpeg" width="300" height="200" alt="A"> Anthony <h2>
         <h3></h3>
-        <h2> Cyriaque <h2>
+        <h2> <img src="pictures/Cyriaque.jpeg" width="300" height="200" alt="A"> Cyriaque <h2>
         <h3></h3>    
 
         </main>

@@ -20,5 +20,7 @@
         else{
             echo"Name or password incorrect, please try again.";
         }
+    }else{
+        header("Location:login_form.php");
     }
 ?>
