@@ -9,6 +9,8 @@ Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
 		Debug|x86 = Debug|x86
+		Niveau Test|x64 = Niveau Test|x64
+		Niveau Test|x86 = Niveau Test|x86
 		Release|x64 = Release|x64
 		Release|x86 = Release|x86
 	EndGlobalSection
@@ -17,6 +19,10 @@ Global
 		{7640B036-27F7-4771-8EE8-D75392E54369}.Debug|x64.Build.0 = Debug|x64
 		{7640B036-27F7-4771-8EE8-D75392E54369}.Debug|x86.ActiveCfg = Debug|Win32
 		{7640B036-27F7-4771-8EE8-D75392E54369}.Debug|x86.Build.0 = Debug|Win32
+		{7640B036-27F7-4771-8EE8-D75392E54369}.Niveau Test|x64.ActiveCfg = Niveau Test|x64
+		{7640B036-27F7-4771-8EE8-D75392E54369}.Niveau Test|x64.Build.0 = Niveau Test|x64
+		{7640B036-27F7-4771-8EE8-D75392E54369}.Niveau Test|x86.ActiveCfg = Niveau Test|Win32
+		{7640B036-27F7-4771-8EE8-D75392E54369}.Niveau Test|x86.Build.0 = Niveau Test|Win32
 		{7640B036-27F7-4771-8EE8-D75392E54369}.Release|x64.ActiveCfg = Release|x64
 		{7640B036-27F7-4771-8EE8-D75392E54369}.Release|x64.Build.0 = Release|x64
 		{7640B036-27F7-4771-8EE8-D75392E54369}.Release|x86.ActiveCfg = Release|Win32
