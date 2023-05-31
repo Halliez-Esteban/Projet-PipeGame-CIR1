@@ -4,6 +4,7 @@
         <meta charset="utf-8">
         <link href="CSS/game.css" rel="stylesheet">
         <title>MayneKraft 2.0</title>
+        <script src="demo.js" defer></script>
     </head>
     <body>
         <header>
@@ -23,11 +24,38 @@
         </header>
         <main>
             <div class="game">
-            <?php
-                $output=NULL;
-                $output=exec('Jeu.exe');
-                echo $output;
-            ?>
+                <?php
+                    //$output=NULL;
+                    //$output=exec('Jeu.exe');
+                    //echo $output;
+                ?>
+                <div class="demogrid">
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                    <div class="case"></div>
+                </div>
             </div>
             <div class="menu">
                 <form method="post" action="">
