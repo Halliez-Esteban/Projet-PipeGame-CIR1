@@ -27,6 +27,9 @@
             </div>
         </header>
     <main>
+        <?php
+        if(!isset($_SESSION["login"])){
+        ?>
         <div class="boite">
             <h1 id="title">Log in to continue</h1>
             <form method="post" action="login.php" class="form">
@@ -36,10 +39,23 @@
                 <label>Password :</label>
                 <input type="password" name="passwd" required>
                 <br><br>
-                <input type="submit" name="submit" value="login" class="bouton">
+                <input type="submit" name="submit" value="Log in" class="bouton">
         </form>
         <p class="Signin">Don't have an account? <a href="form.php" class="link">Sign in</a></p>
         </div>
+        <?php
+        }
+        else{
+        ?>
+        <div class="boite">
+        <h1 id="title">You are already logged in</h1>
+        <form method="post" action="logout.php" class="form">
+            <input type="submit" name="submit" value="Log out" class="bouton1">
+        </form>
+        </div>
+        <?php
+        }
+        ?>
         <video id="background-video" autoplay loop muted>
            <source src="pictures/Background_video.mp4" type="video/mp4">
         </video>
