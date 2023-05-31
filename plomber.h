@@ -1,4 +1,7 @@
 #pragma once
+//***********************************************//
+//******************Tuyaux***********************//
+//***********************************************//
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,7 +10,6 @@
 #include <locale.h>
 #include <stdbool.h>
 #include <math.h> 
-#include"piles.h"
 #define RIGHT 1
 #define UP 0
 #define LEFT 3
@@ -40,6 +42,7 @@ typedef struct pipe {
     int x; //Coordonnées du Pipe dans le niveau
     int y;
     int nbr_sorties;
+	int previous[4];
 }Pipe;
 
 
@@ -47,13 +50,13 @@ typedef struct pipe {
 typedef struct game {
 	int size; //Taille de la grille de niveau
 #ifdef easy
-	struct pipe* tab[8][8];
+	struct pipe* tab[5][5];
 #endif
 #ifdef intermediate
-	struct pipe* tab[15][15];
+	struct pipe* tab[7][7];
 #endif
 #ifdef hard
-	struct pipe* tab[20][20];
+	struct pipe* tab[9][9];
 #endif
 #ifdef test
 	struct pipe* tab[2][2];
@@ -89,4 +92,35 @@ Game InitGame();
 bool ConnectedPipe(Pipe* currentPipe, Pipe* previousPipe);
 bool isCorner(Pipe* pipe);
 void TakeNextPipe(Pipe* currentPipe, Pipe* previousPipe, Game* game);
-void SolveGame(Game* game);
+bool SolveGame(Game* game);
+int IsGameSolved(Game* game);
+
+
+//***********************************************//
+//******************Piles************************//
+//***********************************************//
+
+
+#include<stdlib.h>
+#include<stdio.h>
+#include<time.h>
+#include<locale.h>
+#include<stdbool.h>
+#include <math.h> 
+#include "plomber.h"
+// définition du symbole de dépassement de pile
+#define STACKOVERFLOW -1
+// définition d'une pile à l'aide d'une structure
+typedef struct Stack {
+	struct pipe* tab; // le tableau de données qu'il faut allouer
+	int stackMaxSize;  // taille max
+	int stackNbElemts; // nb d'éléments actuellement dans la pile
+} Stack;
+// implémentation des Piles avec des tableaux dynamiques
+// création d'un pile
+void NewStack(Stack** stack, int initialStackSize);
+bool isStackFull(Stack* stack);
+bool isStackEmpty(Stack* stack);
+int push(Stack* stack, struct pipe* pipe);
+int pull(Stack* stack, struct pipe* pipe);
+int peek(Stack* stack, struct pipe* pipe);

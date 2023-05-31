@@ -23,18 +23,11 @@ let prevCaseSelected = null, currCaseSelected = null;
 let gridactive = false;
 let activeGrid = null;
 let gridCleared = true;
-let submitting = false;
-let entryPlaced = false;
-let exitPlaced = false;
+let rotationMode = false;
 
 let cases5 = grid5.children;
 let cases7 = grid7.children;
 let cases9 = grid9.children;
-
-let entry = null;
-let exit = null;
-
-let tileCount = 0;
 
 button5.addEventListener("click", ()=>{
     if(!gridactive){
@@ -174,17 +167,23 @@ button9.addEventListener("click", ()=>{
 for(let i = 0; i < cases5.length; i++){
     cases5[i].addEventListener("click", ()=>{
         if(activeGrid === grid5){
-            if(submitting){
-                if(!entryPlaced){
-                    cases5[i].classList.add("entry");
-                    entryPlaced = true;
-                    entry = cases5[i];
-                }
-                else if(entryPlaced && !exitPlaced && entry !== cases8[i]){
-                    cases5[i].classList.add("exit");
-                    exitPlaced = true;
-                    exit = cases5[i];
-                    buttonsubmit.removeAttribute("disabled");
+            if(rotationMode){
+                if(cases5[i].children !== null){
+                    let image = cases5[i].firstChild;
+                    if(image.classList.contains("rotate1")){
+                        image.classList.remove("rotate1");
+                        image.classList.add("rotate2");
+                    }
+                    else if(image.classList.contains("rotate2")){
+                        image.classList.remove("rotate2");
+                        image.classList.add("rotate3");
+                    }
+                    else if(image.classList.contains("rotate3")){
+                        image.classList.remove("rotate3");
+                    }
+                    else{
+                        image.classList.add("rotate1");
+                    }
                 }
             }
             else{
@@ -202,17 +201,23 @@ for(let i = 0; i < cases5.length; i++){
 for(let i = 0; i < cases7.length; i++){
     cases7[i].addEventListener("click", ()=>{
         if(activeGrid === grid7){
-            if(submitting){
-                if(!entryPlaced){
-                    cases7[i].classList.add("entry");
-                    entryPlaced = true;
-                    entry = cases7[i];
-                }
-                else if(entryPlaced && !exitPlaced && entry !== cases15[i]){
-                    cases7[i].classList.add("exit");
-                    exitPlaced = true;
-                    exit = cases7[i];
-                    buttonsubmit.removeAttribute("disabled");
+            if(rotationMode){
+                if(cases7[i].children !== null){
+                    let image = cases7[i].firstChild;
+                    if(image.classList.contains("rotate1")){
+                        image.classList.remove("rotate1");
+                        image.classList.add("rotate2");
+                    }
+                    else if(image.classList.contains("rotate2")){
+                        image.classList.remove("rotate2");
+                        image.classList.add("rotate3");
+                    }
+                    else if(image.classList.contains("rotate3")){
+                        image.classList.remove("rotate3");
+                    }
+                    else{
+                        image.classList.add("rotate1");
+                    }
                 }
             }
             else{
@@ -230,17 +235,23 @@ for(let i = 0; i < cases7.length; i++){
 for(let i = 0; i < cases9.length; i++){
     cases9[i].addEventListener("click", ()=>{
         if(activeGrid === grid9){
-            if(submitting){
-                if(!entryPlaced){
-                    cases9[i].classList.add("entry");
-                    entryPlaced = true;
-                    entry = cases9[i];
-                }
-                else if(entryPlaced && !exitPlaced && entry !== cases20[i]){
-                    cases9[i].classList.add("exit");
-                    exitPlaced = true;
-                    exit = cases9[i];
-                    buttonsubmit.removeAttribute("disabled");
+            if(rotationMode){
+                if(cases9[i].children !== null){
+                    let image = cases9[i].firstChild;
+                    if(image.classList.contains("rotate1")){
+                        image.classList.remove("rotate1");
+                        image.classList.add("rotate2");
+                    }
+                    else if(image.classList.contains("rotate2")){
+                        image.classList.remove("rotate2");
+                        image.classList.add("rotate3");
+                    }
+                    else if(image.classList.contains("rotate3")){
+                        image.classList.remove("rotate3");
+                    }
+                    else{
+                        image.classList.add("rotate1");
+                    }
                 }
             }
             else{
@@ -253,7 +264,7 @@ for(let i = 0; i < cases9.length; i++){
             }
         }
     });
-};
+}
 
 buttonrails.addEventListener("click", ()=>{
     let image = document.createElement("img");
@@ -264,10 +275,8 @@ buttonrails.addEventListener("click", ()=>{
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
-            tileCount-=1;
         }
         currCaseSelected.appendChild(image);
-        tileCount+=1;
     }
     gridCleared = false;
 });
@@ -281,10 +290,8 @@ buttonrailt.addEventListener("click", () => {
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
-            tileCount-=1;
         }
         currCaseSelected.appendChild(image);
-        tileCount+=1;
     }
     gridCleared = false;
 });
@@ -298,10 +305,8 @@ buttonreds.addEventListener("click", ()=>{
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
-            tileCount-=1;
         }
         currCaseSelected.appendChild(image);
-        tileCount+=1;
     }
     gridCleared = false;
 });
@@ -315,10 +320,8 @@ buttonredt.addEventListener("click", ()=>{
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
-            tileCount-=1;
         }
         currCaseSelected.appendChild(image);
-        tileCount+=1;
     }
     gridCleared = false;
 });
@@ -332,10 +335,8 @@ buttonwaters.addEventListener("click", ()=>{
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
-            tileCount-=1;
         }
         currCaseSelected.appendChild(image);
-        tileCount+=1;
     }
     gridCleared = false;
 });
@@ -349,30 +350,45 @@ buttonwatert.addEventListener("click", ()=>{
             while(currCaseSelected.firstChild){
                 currCaseSelected.removeChild(currCaseSelected.firstChild);
             };
-            tileCount-=1;
         }
         currCaseSelected.appendChild(image);
-        tileCount+=1;
     }
     gridCleared = false;
 });
 
 buttonrotate.addEventListener("click", ()=>{
-    if(gridactive && currCaseSelected !== null && currCaseSelected.children !== null){
-        let image = currCaseSelected.firstChild;
-        if(image.classList.contains("rotate1")){
-            image.classList.remove("rotate1");
-            image.classList.add("rotate2");
-        }
-        else if(image.classList.contains("rotate2")){
-            image.classList.remove("rotate2");
-            image.classList.add("rotate3");
-        }
-        else if(image.classList.contains("rotate3")){
-            image.classList.remove("rotate3");
+    if(gridactive){
+        if(!rotationMode){
+            rotationMode = true;
+            buttonrotate.innerHTML = "Change from 'Rotating' to 'Placing'";
+            if(activeGrid === grid5){
+                buttonrails.setAttribute("disabled","true");
+                buttonrailt.setAttribute("disabled","true");
+            }
+            else if(activeGrid === grid7){
+                buttonwaters.setAttribute("disabled","true");
+                buttonwatert.setAttribute("disabled","true");
+            }
+            else{
+                buttonreds.setAttribute("disabled","true");
+                buttonredt.setAttribute("disabled","true");
+            }
         }
         else{
-            image.classList.add("rotate1");
+            rotationMode = false;
+            buttonrotate.innerHTML = "Change from 'Placing' to 'Rotating' ";
+            if(activeGrid === grid5){
+                buttonrails.removeAttribute("disabled");
+                buttonrailt.removeAttribute("disabled");
+            }
+            else if(activeGrid === grid7){
+                buttonwaters.removeAttribute("disabled");
+                buttonwatert.removeAttribute("disabled");
+            }
+            else{
+                buttonreds.removeAttribute("disabled");
+                buttonredt.removeAttribute("disabled");
+            }
         }
     }
 });
@@ -425,58 +441,3 @@ buttonclear.addEventListener("click", ()=>{
         tileCount = 0;
     }
 });
-
-buttonsubmit.addEventListener("click", ()=>{
-    if(gridactive && !gridCleared){
-        if(entryPlaced && exitPlaced){
-            //sauvegarde du niveau dans la bdd
-        }
-        else{
-            if(activeGrid === grid5){
-                if(tileCount >= 5){
-                    currCaseSelected.classList.remove("selected");
-                    submitting = true;
-                    let text = document.createElement("div");
-                    text.innerText = "Select an entry and an exit for your level";
-                    gridContainer.appendChild(text);
-                    button5.setAttribute("disabled", true);
-                    buttonrails.setAttribute("disabled", true);
-                    buttonrailt.setAttribute("disabled", true);
-                    buttonclear.setAttribute("diabled", true);
-                    buttonrotate.setAttribute("disabled", true);
-                    buttonsubmit.setAttribute("disabled", true);
-                }
-            }
-            else if(activeGrid === grid7){
-                if(tileCount >= 7){
-                    currCaseSelected.classList.remove("selected");
-                    submitting = true;
-                    let text = document.createElement("div");
-                    text.innerText = "Select an entry and an exit for your level";
-                    gridContainer.appendChild(text);
-                    button7.setAttribute("disabled", true);
-                    buttonwaters.setAttribute("disabled", true);
-                    buttonwatert.setAttribute("disabled", true);
-                    buttonclear.setAttribute("diabled", true);
-                    buttonrotate.setAttribute("disabled", true);
-                    buttonsubmit.setAttribute("disabled", true);
-                }
-            }
-            else{
-                if(tileCount >= 9){
-                    currCaseSelected.classList.remove("selected");
-                    submitting = true;
-                    let text = document.createElement("div");
-                    text.innerText = "Select an entry and an exit for your level";
-                    gridContainer.appendChild(text);
-                    button9.setAttribute("disabled", true);
-                    buttonreds.setAttribute("disabled", true);
-                    buttonredt.setAttribute("disabled", true);
-                    buttonclear.setAttribute("diabled", true);
-                    buttonrotate.setAttribute("disabled", true);
-                    buttonsubmit.setAttribute("disabled", true);
-                }
-            }
-        }
-    }
-})

@@ -1,6 +1,5 @@
 #include "plomber.h"
 
-#include"piles.h"
 #include<stdbool.h>
 #define STACKOVERFLOW -1
 // création d'une pile 
@@ -43,11 +42,22 @@ int push(Stack* stack, Pipe *pipe) {
 }
 // récupère la valeur au sommet de la pile
 int pull(Stack*stack, Pipe* pipe) { //Corriger fonction pull
-	Pipe* ptr = NULL;
 	*pipe = stack->tab[stack->stackNbElemts];
-	stack->tab[stack->stackNbElemts] = *ptr;
+	Pipe* tmp = InitPipe();
+	tmp->direction[0] = -1;
+	tmp->direction[1] = -1;
+	tmp->direction[2] = -1;
+	tmp->direction[3] = -1;
+	tmp->nbr_sorties = -1;
+	tmp->previous[0] = -1;
+	tmp->previous[1] = -1;
+	tmp->previous[2] = -1;
+	tmp->previous[3] = -1;
+	tmp->x = -1;
+	tmp->y = -1;
+	stack->tab[stack->stackNbElemts]=*tmp;
 	stack->stackNbElemts--;
-	if (stack->tab[stack->stackNbElemts + 1] == ptr) {
+	if (&stack->tab[stack->stackNbElemts+1] == tmp) {
 		return(EXIT_SUCCESS);
 	}
 	return(EXIT_FAILURE);
