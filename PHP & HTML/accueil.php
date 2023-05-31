@@ -7,7 +7,6 @@
     <head>
         <meta charset="UTF-8">
         <link href = "CSS/accueil.css" rel="stylesheet">  
-        <link href = "CSS/Style_global.css" rel="stylesheet">
         <title>MayneKraft 2.0</title>
     </head>
     <body>
@@ -28,6 +27,7 @@
             <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             <?php
             if (isset($_SESSION["login"])){
+                echo "<a class='hello'> Hello ".$_SESSION["name"]."</a>";
                 echo "<a href='logout.php' class='log'>Log out here</a>";
             }
 
