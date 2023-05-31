@@ -22,45 +22,24 @@ main {
     position:relative;
     background-image: url(../pictures/Mystery\ background.jpg);
     margin-top:30px;
-    grid-area: accueil;
     border-bottom:2px solid white;
   }
   
-footer {
-    background-image: url(../pictures/stone.jpg);
-    grid-area: footer;
-    color: white;
-    border-bottom: 0px;
-    border-left: 0px;
-    border-right: 0px;
-    border-top: 0.5px;
-    border-style: solid;
-    grid-area: footer;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-}
-  
+
 h1 {
     position: relative;
     display: inline;
-    top: 4px;
+    top: 10px;
     font-family: georgia;
     font-weight: bold;
     color: white;
+    left: 500px;
+    font-size: 19px;
 }
   
 #logo {
     position: absolute;
     left: 10px;
-}
-  
-h1 {
-    left: 50px;
-    font-size: 19px;
-}
-  
-#logo {
     top: 4px;
     height: 50px;
     width: 50px;
@@ -132,13 +111,13 @@ nav{
 ul {
     display: inline;
     list-style-type: none;
-    margin: auto;
+
     padding:auto;
 }
   
 ul li {
     display: inline;
-    padding-left: 5%;
+
 }
   
 .accueil:hover,
@@ -153,57 +132,33 @@ ul li {
 }
   
     
-footer div h2 {
-      margin-top:30px;
-      position: relative;
-      font-size: 15px;
-      display: flex;
-      flex-direction: column;
-      flex-wrap: wrap;
-      align-items: center;
-      top: 5%;
-}
+
     
-footer img {
-      margin-left: 18px;
-}
-    
-footer a,
-footer .contacter p {
-      color: #f7f2f3;
-      text-decoration: None;
-      font-family: sans-serif;
-      font-style: italic;
-}
     
 .reseaux ul,
 .contacter ul,
 .legal ul {
       list-style-type: none;
 }
-    
-#logo2,
-#logo3,
-#logo4 {
-      height: 15px;
-      width: 15px;
-      border-radius: 5px;
+
+
+ul{
+    position: center;
 }
-    
-.insta:hover,
-.youtube:hover,
-.twitter:hover {
-      cursor: pointer;
-      text-decoration: underline;
+.box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Deux colonnes de largeur égale */
+    grid-gap: 30px; /* Marge entre les images */
+  }
+  
+.pic{
+    width: 300px; 
+    height: 400px;
+    border:solid purple;
+    position: relative;
 }
-    
-footer div h2 {
-      font-size: 16px;
-      margin-bottom: 40px;
-}
-    
-footer a,
-footer .contacter p {
-      font-size: 12px;
-      line-height: 40px;
+
+.R{
+    left: 250px;
+    top: 50px;
 }

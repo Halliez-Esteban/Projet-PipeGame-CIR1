@@ -21,20 +21,24 @@
             </nav>  
             </div>
         </header>
-        <main>
+        <main >
         <h1> Le scooby gang </h1>
-        <h2> les membres de ce groupe fantastique:</h2> 
-        <h2><img src="pictures/Robin.jpeg" width="300" height="200" alt="R"> Robin </h2>
+        <dl class="box"> les membres de ce groupe fantastique:</dl> 
+        <li><div><img src="pictures/Robin.jpeg"  class="pic1"> </div> Robin </li>
         <h3> blablabla</h3>
-        <h2> <img src="pictures/Yesi.jpeg" width="300" height="200" alt="Y"> Yesi </h3>
+        <li> <img src="pictures/Yesi.jpeg"  class="pic"> Yesi </li>
         <h3> aka le goat <h3>
-        <h2> <img src="pictures/Sacha.jpeg" width="300" height="200" alt="S"> Sasha <h2>
+        <li> <img src="pictures/Sacha.jpeg"  class="pic"> Sasha </li>
         <h3> balblanla </h3>
-        <h2> <img src="pictures/Esteban.jpeg" width="300" height="200" alt="E"> Esteban </h2>
+        <li> <img src="pictures/Esteban.jpeg" class="pic"> Esteban </li>
         <h3></h3>
-        <h2> <img src="pictures/Anthony.jpeg" width="300" height="200" alt="A"> Anthony <h2>
+        <li> <img src="pictures/Anthony.jpeg" class="pic"> Anthony </li>
         <h3></h3>
-        <h2> <img src="pictures/Cyriaque.jpeg" width="300" height="200" alt="A"> Cyriaque <h2>
+        <li> 
+            <div> 
+            <img src="pictures/Cyriaque.jpeg" class="pic">  
+            <img src="pictures" > Cyriaque
+        </li>
         <h3></h3>    
 
         </main>
