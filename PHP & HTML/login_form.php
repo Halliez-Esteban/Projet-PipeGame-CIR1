@@ -36,8 +36,8 @@
                 <label>Password :</label>
                 <input type="password" name="passwd" required>
                 <br><br>
-                <input type="submit" name="submit" value="Log in" class="bouton">
-            </form>
+                <input type="submit" name="submit" value="login" class="Bouton1">
+        </form>
         <p class="Signin">Don't have an account? <a href="form.php" class="link">Sign in</a></p>
         </div>
         <video id="background-video" autoplay loop muted>
