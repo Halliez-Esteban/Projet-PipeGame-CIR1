@@ -31,7 +31,7 @@
                 ?>
                 <img src="pictures/redrail.png" class="railentry" alt="railentry">
                 <img src="pictures/redrail.png" class="railentry" alt="railentry">
-                <div class="demogrid">
+                <div class="demogrid" id="demogrid">
 
                     <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
                     <a class="case"><img src="pictures/rail_droit.png"></a>
