@@ -30,31 +30,31 @@
                     //echo $output;
                 ?>
                 <div class="demogrid">
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
+                    <div class="case"><img src="pictures/rail_courbe.png" class="rotate2"></div>
+                    <div class="case"><img src="pictures/rail_droit.png"></div>
+                    <div class="case"><img src="pictures/rail_courbe.png" class="rotate3"></div>
+                    <div class="case"><img src="pictures/rail_courbe.png" class="rotate1"></div>
+                    <div class="case"><img src="pictures/rail_courbe.png" class="rotate2"></div>
+                    <div class="case"><img src="pictures/rail_droit.png" class="rotate1"></div>
                     <div class="case"><img src="pictures/rail_courbe.png"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
-                    <div class="case"></div>
+                    <div class="case"><img src="pictures/rail_droit.png"></div>
+                    <div class="case"><img src="pictures/rail_droit.png" class="rotate1"></div>
+                    <div class="case"><img src="pictures/rail_droit.png"></div>
+                    <div class="case"><img src="pictures/rail_droit.png"></div>
+                    <div class="case"><img src="pictures/rail_courbe.png" class="rotate3"></div>
+                    <div class="case"><img src="pictures/rail_courbe.png"class="rotate2"></div>
+                    <div class="case"><img src="pictures/rail_droit.png"></div>
+                    <div class="case"><img src="pictures/rail_droit.png"></div>
+                    <div class="case"><img src="pictures/rail_droit.png"class="rotate1"></div>
+                    <div class="case"><img src="pictures/rail_courbe.png" class="rotate3"></div>
+                    <div class="case"><img src="pictures/rail_droit.png" class="rotate1"></div>
+                    <div class="case"><img src="pictures/rail_courbe.png" class="rotate2"></div>
+                    <div class="case"><img src="pictures/rail_courbe.png"></div>
+                    <div class="case"><img src="pictures/rail_droit.png" class="rotate1"></div>
+                    <div class="case"><img src="pictures/rail_courbe.png"></div>
+                    <div class="case"><img src="pictures/rail_droit.png"></div>
+                    <div class="case"><img src="pictures/rail_courbe.png"></div>
+                    <div class="case"><img src="pictures/rail_droit.png"></div>
                 </div>
             </div>
             <div class="menu">
