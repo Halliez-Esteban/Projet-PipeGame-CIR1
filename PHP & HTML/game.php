@@ -73,6 +73,7 @@
                     <input type="submit" name="newgame" id="newgame" value="NEW GAME"/>
                     <input type="submit" name="solve" id="solve" value="SOLVE"/>
                 </form>
+                <button id="rotate">Rotate the selected tile</button>
             </div>
         </main>
 

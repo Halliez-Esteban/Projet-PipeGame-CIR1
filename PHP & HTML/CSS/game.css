@@ -276,3 +276,7 @@ footer .contacter p {
   display: inline;
   font-size: 16px;
 }
+
+.selected{
+  background-color: red;
+}
