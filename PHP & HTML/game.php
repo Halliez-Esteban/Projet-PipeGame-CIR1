@@ -23,13 +23,15 @@
             </div>
         </header>
         <main>
-            <div class="game">
+            <section class="game">
                 <?php
                     //$output=NULL;
                     //$output=exec('Jeu.exe');
                     //echo $output;
                 ?>
-                <div class="entry">Begin here</div>
+
+                <img src="pictures/redrail.png" class="railentry" alt="railentry">
+                <img src="pictures/redrail.png" class="railentry" alt="railentry">
                 <div class="demogrid">
                     <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
                     <a class="case"><img src="pictures/rail_droit.png"></a>
@@ -57,9 +59,10 @@
                     <a class="case"><img src="pictures/rail_droit.png"></a>
                     <a class="case"><img src="pictures/rail_droit.png"></a>
                 </div>
-                <div class="exit">Exit here</div>
-            </div>
-            <div class="menu">
+                <img src="pictures/portail.png" class="exit" alt="entry">
+            </section>
+
+            <section class="menu">
                 <form method="post" action="">
                     <legend>Chronometer</legend>
                     <div id="nbrecoup">
@@ -73,7 +76,7 @@
                     <input type="submit" name="newgame" id="newgame" value="NEW GAME"/>
                     <input type="submit" name="solve" id="solve" value="SOLVE"/>
                 </form>
-            </div>
+            </section>
         </main>
 
 
