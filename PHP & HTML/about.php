@@ -22,28 +22,36 @@
             </div>
         </header>
         <main >
-        <h1> Le scooby gang </h1>
-        <dl class="box"> les membres de ce groupe fantastique:</dl> 
-        <li><div><img src="pictures/Robin.jpeg"  class="pic"> </div> Robin </li>
-        <h3> blablabla</h3>
-        <li> <img src="pictures/Yesi.jpeg"  class="pic"> Yesi </li>
-        <h3> aka le goat <h3>
-        <li> <img src="pictures/Sacha.jpeg"  class="pic"> Sasha </li>
-        <h3> balblanla </h3>
-        <li> <img src="pictures/Esteban.jpeg" class="pic"> Esteban </li>
-        <h3></h3>
-        <li> <img src="pictures/Anthony.jpeg" class="pic"> Anthony </li>
-        <h3></h3>
-        <li> 
-            <div class="image-swap"> 
-                <img src="pictures/Cyriaque.jpeg" class="pic">  
-                <img src="pictures/Daphne.jpeg" class="pic2"> 
-            </div>Cyriaque
-        </li>
-        <h3></h3>    
+            <h1> Le scooby gang </h1>
+        <div class="box">
+            <div>
+                <img src="pictures/Robin.jpeg" class="pic R">
+                <h3>Robin Dev C de génie</h3>
+            </div>
+            <div>
+                <img src="pictures/Yesi.jpeg" class="pic Y">
+                <h3>Yesi aka le goat il est la hein </h3>
+            </div>
+            <div>
+                <img src="pictures/Sacha.jpeg" class="pic S">
+                <h3>Sacha l'homme a tout faire</h3>
+            </div>
+            <div>
+                <img src="pictures/Esteban.jpeg" class="pic E">
+                <h3>Esteban deuxieme dev C de génie</h3>
+            </div>
+            <div>
+                <img src="pictures/Anthony.jpeg" class="pic A">
+                <h3>Anthony Tres sourillant</h3>
+            </div>
+            <div>
+                <img src="pictures/Cyriaque.jpeg" class="pic">
+                <h3>Cyraque alias Notch 2</h3>
+            </div>
+        </div>
 
         </main>
-        </div>
+        
         <div class="contacter">
             <h2>Contact us</h2>
             <ul>
