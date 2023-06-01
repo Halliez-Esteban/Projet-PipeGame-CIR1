@@ -294,13 +294,3 @@ footer .contacter p {
 .rotate3{
   rotate: 270deg;
 }
-
-.entry, .exit{
-  color: white;
-  display: inline;
-  font-size: 16px;
-}
-
-.selected{
-  background-color: red;
-}
