@@ -73,9 +73,8 @@
 
                     <input type="submit" name="reset" id="reset" value="RESET"/>
                     <input type="submit" name="newgame" id="newgame" value="NEW GAME"/>
-                    <input type="submit" name="solve" id="solve" value="SOLVE"/>
+                    <button id="demoverif">SOLVE</button>
                 </form>
-                <button id="demoverif">Think you're done ? Let's see.</button>
             </section>
         </main>
 

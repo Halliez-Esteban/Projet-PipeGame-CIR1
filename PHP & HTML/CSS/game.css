@@ -182,7 +182,8 @@ header ul li {
   border:2px solid black;
 }
 
-#reset,#newgame,#solve{
+#reset,#newgame,#demoverif{
+  display:block;
   border:none;
   font-family: 'Minecraft',sans-serif;
   margin:auto;
@@ -193,6 +194,11 @@ header ul li {
   color:white;
   border-radius:3px;
   border: 1px solid black;
+}
+
+#reset:hover,#newgame:hover,#demoverif:hover{
+  background-image: url(../pictures/stone2.png);
+  cursor:pointer;
 }
 
 #reset{
