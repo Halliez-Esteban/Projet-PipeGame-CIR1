@@ -27,56 +27,88 @@ for(let i = 0; i<cases.length; i++){
 }
 
 verifDemo.addEventListener("click", ()=>{
-    if(cases[0].classList.contains("rotate1")){
-        if(cases[5].classList.contains("rotate3")){
-            if(cases[6].classList.contains("rotate1") || cases[6].classList.contains("rotate3")){
-                if(cases[7].classList.contains("rotate1") || cases[7].classList.contains("rotate3")){
-                    if(cases[8].classList.contains("rotate1")){
-                        if(!cases[13].classList.contains("rotate1") && !cases[13].classList.contains("rotate3")){
-                            if(cases[18].classList.contains("rotate2")){
-                                if(cases[17].classList.contains("rotate3")){
-                                    if(cases[12].classList.contains("rotate1")){
-                                        if(cases[11].classList.contains("rotate1") || cases[11].classList.contains("rotate3")){
-                                            if(!cases[10].classList.contains("rotate1") && !cases[10].classList.contains("rotate2") && !cases[10].classList.contains("rotate3")){
-                                                if(!cases[15].classList.contains("rotate1") && !cases[15].classList.contains("rotate3")){
-                                                    if(cases[20].classList.contains("rotate3")){
-                                                        if(cases[21].classList.contains("rotate1") || cases[21].classList.contains("rotate3")){
-                                                            if(cases[22].classList.contains("rotate1") || cases[22].classList.contains("rotate3")){
-                                                                if(cases[23].classList.contains("rotate1") || cases[23].classList.contains("rotate3")){
-                                                                    if(cases[24].classList.contains("rotate1") || cases[24].classList.contains("rotate3")){
+    if(cases[0].firstChild.classList.contains("rotate1")){
+        if(cases[5].firstChild.classList.contains("rotate3")){
+            if(cases[6].firstChild.classList.contains("rotate1") || cases[6].firstChild.classList.contains("rotate3")){
+                if(cases[7].firstChild.classList.contains("rotate1") || cases[7].firstChild.classList.contains("rotate3")){
+                    if(cases[8].firstChild.classList.contains("rotate1")){
+                        if(!cases[13].firstChild.classList.contains("rotate1") && !cases[13].firstChild.classList.contains("rotate3")){
+                            if(cases[18].firstChild.classList.contains("rotate2")){
+                                if(cases[17].firstChild.classList.contains("rotate3")){
+                                    if(cases[12].firstChild.classList.contains("rotate1")){
+                                        if(cases[11].firstChild.classList.contains("rotate1") || cases[11].firstChild.classList.contains("rotate3")){
+                                            if(!cases[10].firstChild.classList.contains("rotate1") && !cases[10].firstChild.classList.contains("rotate2") && !cases[10].firstChild.classList.contains("rotate3")){
+                                                if(!cases[15].firstChild.classList.contains("rotate1") && !cases[15].firstChild.classList.contains("rotate3")){
+                                                    if(cases[20].firstChild.classList.contains("rotate3")){
+                                                        if(cases[21].firstChild.classList.contains("rotate1") || cases[21].firstChild.classList.contains("rotate3")){
+                                                            if(cases[22].firstChild.classList.contains("rotate1") || cases[22].firstChild.classList.contains("rotate3")){
+                                                                if(cases[23].firstChild.classList.contains("rotate1") || cases[23].firstChild.classList.contains("rotate3")){
+                                                                    if(cases[24].firstChild.classList.contains("rotate1") || cases[24].firstChild.classList.contains("rotate3")){
                                                                         alert("Congrats, you completed the level !");
                                                                     }
+                                                                    else{
+                                                                        alert("Something isn't right, try again");
+                                                                    }
+                                                                }
+                                                                else{
                                                                     alert("Something isn't right, try again");
                                                                 }
+                                                            }
+                                                            else{
                                                                 alert("Something isn't right, try again");
                                                             }
+                                                        }
+                                                        else{
                                                             alert("Something isn't right, try again");
                                                         }
+                                                    }
+                                                    else{
                                                         alert("Something isn't right, try again");
                                                     }
+                                                }
+                                                else{
                                                     alert("Something isn't right, try again");
                                                 }
+                                            }
+                                            else{
                                                 alert("Something isn't right, try again");
                                             }
+                                        }
+                                        else{
                                             alert("Something isn't right, try again");
                                         }
+                                    }
+                                    else{
                                         alert("Something isn't right, try again");
                                     }
+                                }
+                                else{
                                     alert("Something isn't right, try again");
                                 }
+                            }
+                            else{
                                 alert("Something isn't right, try again");
                             }
+                        }
+                        else{
                             alert("Something isn't right, try again");
                         }
+                    }
+                    else{
                         alert("Something isn't right, try again");
                     }
+                }
+                else{
                     alert("Something isn't right, try again");
                 }
+            }
+            else{
                 alert("Something isn't right, try again");
             }
+        }
+        else{
             alert("Something isn't right, try again");
         }
-        alert("Something isn't right, try again");
     }
     else{
         alert("Something isn't right, try again");
