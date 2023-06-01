@@ -20,7 +20,7 @@ body {
       "accueil"
       "footer";
     grid-template-columns: 100%;
-    grid-template-rows: 30px 100vh 250px;
+    grid-template-rows: 30px auto 250px;
   }
 
 header {
@@ -105,8 +105,31 @@ header ul li {
   box-shadow: 4px 2px 1px #393939;
 }
 
+.railentry{
+  position:relative;
+  height:97.5px;
+  width:97.5px;
+  margin-top:40px;
+  float:left;
+}
+
+.entry{
+  position:relative;
+  height:110px;
+  width:100px;
+  margin:10px;
+  float:left;
+}
+
+.exit{
+  position:relative;
+  height:97.5px;
+  width:97.5px;
+  top:400px;
+}
+
 .game{
-  background-color:black;
+  background-image: url(../pictures/charbon.jpg);
   width:70%;
   height:100%;
   float:left;
@@ -159,7 +182,8 @@ header ul li {
   border:2px solid black;
 }
 
-#reset,#newgame,#solve{
+#reset,#newgame,#demoverif{
+  display:block;
   border:none;
   font-family: 'Minecraft',sans-serif;
   margin:auto;
@@ -170,6 +194,11 @@ header ul li {
   color:white;
   border-radius:3px;
   border: 1px solid black;
+}
+
+#reset:hover,#newgame:hover,#demoverif:hover{
+  background-image: url(../pictures/stone2.png);
+  cursor:pointer;
 }
 
 #reset{
@@ -242,11 +271,12 @@ footer .contacter p {
 }
 
 .demogrid{
-  display: grid;
+  display: inline-grid;
   grid-template-columns: repeat(5,100px);
   grid-template-rows: repeat(5,100px);
-  margin-left: 150px;
-  margin-top: 20px;
+  margin-top: 40px;
+  background-image: url(../pictures/dirt.jpg);
+  margin-bottom:40px;
 }
 
 .case{
@@ -269,14 +299,4 @@ footer .contacter p {
 
 .rotate3{
   rotate: 270deg;
-}
-
-.entry, .exit{
-  color: white;
-  display: inline;
-  font-size: 16px;
-}
-
-.selected{
-  background-color: red;
 }

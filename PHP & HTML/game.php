@@ -15,7 +15,7 @@
                 <ul>
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
                     <li><a class="score" href="score.php">SCORE</a></li>
-                    <li><a class="theme" href="theme.php">THEME</a> </li>
+                    <li><a class="theme" href="editor.php">EDITOR</a> </li>
                     <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
                     <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
@@ -23,13 +23,14 @@
             </div>
         </header>
         <main>
-            <div class="game">
+            <section class="game">
                 <?php
                     //$output=NULL;
                     //$output=exec('Jeu.exe');
                     //echo $output;
                 ?>
-                <div class="entry">Begin here</div>
+                <img src="pictures/redrail.png" class="railentry" alt="railentry">
+                <img src="pictures/redrail.png" class="railentry" alt="railentry">
                 <div class="demogrid" id="demogrid">
                     <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
                     <a class="case"><img src="pictures/rail_droit.png"></a>
@@ -49,7 +50,7 @@
                     <a class="case"><img src="pictures/rail_droit.png" class="rotate1"></a>
                     <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
                     <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate2"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
                     <a class="case"><img src="pictures/rail_courbe.png"></a>
                     <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
                     <a class="case"><img src="pictures/rail_droit.png"></a>
@@ -57,9 +58,10 @@
                     <a class="case"><img src="pictures/rail_droit.png"></a>
                     <a class="case"><img src="pictures/rail_droit.png"></a>
                 </div>
-                <div class="exit">Exit here</div>
-            </div>
-            <div class="menu">
+                <img src="pictures/portail.png" class="exit" alt="entry">
+            </section>
+
+            <section class="menu">
                 <form method="post" action="">
                     <legend>Chronometer</legend>
                     <div id="nbrecoup">
@@ -71,9 +73,9 @@
 
                     <input type="submit" name="reset" id="reset" value="RESET"/>
                     <input type="submit" name="newgame" id="newgame" value="NEW GAME"/>
-                    <input type="submit" name="solve" id="solve" value="SOLVE"/>
+                    <button id="demoverif">SOLVE</button>
                 </form>
-            </div>
+            </section>
         </main>
 
 
