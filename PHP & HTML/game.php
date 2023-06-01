@@ -32,7 +32,6 @@
                 <img src="pictures/redrail.png" class="railentry" alt="railentry">
                 <img src="pictures/redrail.png" class="railentry" alt="railentry">
                 <div class="demogrid" id="demogrid">
-
                     <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
                     <a class="case"><img src="pictures/rail_droit.png"></a>
                     <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
@@ -51,7 +50,7 @@
                     <a class="case"><img src="pictures/rail_droit.png" class="rotate1"></a>
                     <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
                     <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate2"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
                     <a class="case"><img src="pictures/rail_courbe.png"></a>
                     <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
                     <a class="case"><img src="pictures/rail_droit.png"></a>
@@ -76,6 +75,7 @@
                     <input type="submit" name="newgame" id="newgame" value="NEW GAME"/>
                     <input type="submit" name="solve" id="solve" value="SOLVE"/>
                 </form>
+                <button id="demoverif">Think you're done ? Let's see.</button>
             </section>
         </main>
 
