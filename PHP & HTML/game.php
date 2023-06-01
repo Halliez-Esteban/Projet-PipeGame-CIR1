@@ -15,7 +15,7 @@
                 <ul>
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
                     <li><a class="score" href="score.php">SCORE</a></li>
-                    <li><a class="theme" href="theme.php">THEME</a> </li>
+                    <li><a class="theme" href="editor.php">EDITOR</a> </li>
                     <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
                     <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
