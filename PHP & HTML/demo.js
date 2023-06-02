@@ -56,7 +56,6 @@ for(let i = 0; i<cases.length; i++){
 }
 
 verifDemo.addEventListener("click", ()=>{
-    stopTimer();
     if(cases[0].firstChild.classList.contains("rotate1")){
         if(cases[5].firstChild.classList.contains("rotate3")){
             if(cases[6].firstChild.classList.contains("rotate1") || cases[6].firstChild.classList.contains("rotate3")){
@@ -75,89 +74,73 @@ verifDemo.addEventListener("click", ()=>{
                                                                 if(cases[23].firstChild.classList.contains("rotate1") || cases[23].firstChild.classList.contains("rotate3")){
                                                                     if(cases[24].firstChild.classList.contains("rotate1") || cases[24].firstChild.classList.contains("rotate3")){
                                                                         alert("Congrats, you completed the level !");
+                                                                        stopTimer();
                                                                     }
                                                                     else{
                                                                         alert("Something isn't right, try again");
-                                                                        startTimer();
                                                                     }
                                                                 }
                                                                 else{
                                                                     alert("Something isn't right, try again");
-                                                                    startTimer();
                                                                 }
                                                             }
                                                             else{
                                                                 alert("Something isn't right, try again");
-                                                                startTimer();
                                                             }
                                                         }
                                                         else{
                                                             alert("Something isn't right, try again");
-                                                            startTimer();
                                                         }
                                                     }
                                                     else{
                                                         alert("Something isn't right, try again");
-                                                        startTimer();
                                                     }
                                                 }
                                                 else{
                                                     alert("Something isn't right, try again");
-                                                    startTimer();
                                                 }
                                             }
                                             else{
                                                 alert("Something isn't right, try again");
-                                                startTimer();
                                             }
                                         }
                                         else{
                                             alert("Something isn't right, try again");
-                                            startTimer();
                                         }
                                     }
                                     else{
                                         alert("Something isn't right, try again");
-                                        startTimer();
                                     }
                                 }
                                 else{
                                     alert("Something isn't right, try again");
-                                    startTimer();
                                 }
                             }
                             else{
                                 alert("Something isn't right, try again");
-                                startTimer();
                             }
                         }
                         else{
                             alert("Something isn't right, try again");
-                            startTimer();
                         }
                     }
                     else{
                         alert("Something isn't right, try again");
-                        startTimer();
                     }
                 }
                 else{
                     alert("Something isn't right, try again");
-                    startTimer();
                 }
             }
             else{
                 alert("Something isn't right, try again");
-                startTimer();
             }
         }
         else{
             alert("Something isn't right, try again");
-            startTimer();
         }
     }
     else{
         alert("Something isn't right, try again");
-        startTimer();
     }
 });
