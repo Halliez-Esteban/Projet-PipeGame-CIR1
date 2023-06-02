@@ -201,7 +201,8 @@ session_start();
                 <button id="b5x5">5x5</button>
                 <button id="b7x7">7x7</button>
                 <button id="b9x9">9x9</button>
-                <button id="rotate">Change from 'Placing' to 'Rotating'</button>
+                <button id="rotate">Change to 'Rotating'</button>
+                <button id="cancel">Stop placing</button>
                 <br><br>
                 <div>Add a tile</div>
                 <br>
@@ -219,7 +220,6 @@ session_start();
                 <br><br>
                 <button id="clear">Delete all tiles placed</button>
                 <br><br>
-                <button id="submit">Submit your level</button>
             </div>
         </main>
         <footer>
