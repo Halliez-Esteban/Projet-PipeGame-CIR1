@@ -84,6 +84,7 @@ body {
 }
 
 header {
+    font-family: "Minecraft", sans-serif;
     position: sticky;
     display: inline;
     height: 100%;
@@ -104,6 +105,7 @@ main {
 }
 
 header>a{
+  font-family: "Minecraft", sans-serif;
   position:absolute;
   height:25px;
   width:200px;
@@ -119,6 +121,7 @@ header>a{
 }
   
 header nav{
+  font-family: "Minecraft", sans-serif;
   display: block;
   text-align:center;
   position: relative;
@@ -127,7 +130,7 @@ header nav{
  
 .accueil, .score, .theme, .login, .who {
     color: white;
-    font-family: sans-serif;
+    font-family: "Minecraft", sans-serif;
     text-decoration: none;
     padding: 7px;
     border-radius: 20px 20px 20px 20px;
