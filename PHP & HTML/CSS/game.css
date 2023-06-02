@@ -185,7 +185,8 @@ header ul li {
 }
 
 .menu #timer{
-  font-size:15px;
+  font-size:20px;
+  padding-left: 70px;
 }
 
 #reset,#newgame,#demoverif{
