@@ -184,6 +184,10 @@ header ul li {
   border:2px solid black;
 }
 
+.menu #timer{
+  font-size:15px;
+}
+
 #reset,#newgame,#demoverif{
   display:block;
   border:none;

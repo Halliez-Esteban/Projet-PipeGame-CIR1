@@ -5,6 +5,32 @@
         <link href="CSS/game.css" rel="stylesheet">
         <title>MayneKraft 2.0</title>
         <script src="demo.js" defer></script>
+        <!DOCTYPE html>
+    <script>
+        var timer; // variable pour stocker l'ID de l'intervalle
+        function startTimer() {
+            var startTime = Date.now(); // temps de départ en millisecondes
+
+            timer = setInterval(function() {
+                var currentTime = Date.now(); // temps actuel en millisecondes
+                var elapsedTime = currentTime - startTime; // temps écoulé en millisecondes
+
+                // Conversion du temps en heures, minutes, secondes et millisecondes
+                var hours = Math.floor(elapsedTime / (1000 * 60 * 60));
+                var minutes = Math.floor((elapsedTime % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((elapsedTime % (1000 * 60)) / 1000);
+                var milliseconds = elapsedTime % 1000;
+
+                // Affichage du temps sur la page
+                document.getElementById("timer").textContent = hours + ":" + minutes + ":" + seconds + ":" + milliseconds;
+            }, 10); // Mettre à jour l'affichage toutes les 10 millisecondes
+        }
+
+        function stopTimer() {
+            clearInterval(timer); // Arrêter l'intervalle
+        }
+    </script>
+
     </head>
     <body>
         <header>
@@ -72,6 +98,9 @@
                 <form method="post" action="">
                     <legend>Chronometer</legend>
                     <div id="chrono">
+                        <span id="timer">0:0:0:0</span>
+                        <button type="button" onclick="startTimer()">Démarrer</button>
+                        <button type="button" onclick="stopTimer()">Arrêter</button>
                     </div>
 
                     <legend>Number of tiles rotated</legend>
