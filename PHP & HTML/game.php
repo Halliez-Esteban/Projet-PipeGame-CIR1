@@ -4,6 +4,7 @@
         <meta charset="utf-8">
         <link href="CSS/game.css" rel="stylesheet">
         <title>MayneKraft 2.0</title>
+        <script src="demo.js" defer></script>
     </head>
     <body>
         <header>
@@ -14,36 +15,74 @@
                 <ul>
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
                     <li><a class="score" href="score.php">SCORE</a></li>
-                    <li><a class="theme" href="theme.php">THEME</a> </li>
-                    <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
+                    <li><a class="theme" href="editor.php">EDITOR</a> </li>
+                    <?php
+                    if(isset($_SESSION["login"])){
+                        echo'<li><a class="login" href="logout.php">LOGOUT</a></li>';
+                    }
+                    else{
+                        echo'<li><a class="login" href="login_form.php">LOGIN</a></li>';
+                    }
+                    ?>
                     <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
             </nav>  
             </div>
         </header>
         <main>
-            <div class="game">
-            <?php
-                $output=NULL;
-                $output=exec('Jeu.exe');
-                echo $output;
-            ?>
-            </div>
-            <div class="menu">
+            <section class="game">
+                <?php
+                    //$output=NULL;
+                    //$output=exec('Jeu.exe');
+                    //echo $output;
+                ?>
+                <img src="pictures/redrail.png" class="railentry" alt="railentry">
+                <img src="pictures/redrail.png" class="railentry" alt="railentry">
+                <div class="demogrid" id="demogrid">
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate2"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png"></a>
+                    <a class="case"><img src="pictures/rail_droit.png" class="rotate3"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png"class="rotate2"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_droit.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_droit.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                </div>
+                <img src="pictures/portail.png" class="exit" alt="entry">
+            </section>
+
+            <section class="menu">
                 <form method="post" action="">
                     <legend>Chronometer</legend>
-                    <div id="nbrecoup">
+                    <div id="chrono">
                     </div>
 
-                    <legend>Number of attempts</legend>
-                    <div id="chrono">
+                    <legend>Number of tiles rotated</legend>
+                    <div id="nbrota">
                     </div>
 
                     <input type="submit" name="reset" id="reset" value="RESET"/>
                     <input type="submit" name="newgame" id="newgame" value="NEW GAME"/>
-                    <input type="submit" name="solve" id="solve" value="SOLVE"/>
+                    <button id="demoverif">SOLVE</button>
                 </form>
-            </div>
+            </section>
         </main>
 
 
@@ -59,9 +98,9 @@
         <div class="contacter">
             <h2>Contact us</h2>
             <ul>
-                <li><p>E-mail :  MayneKrafte.corp@gmail.com</p></li>
+                <li><p>E-mail :  MayneKraft.corp@gmail.com</p></li>
                 <li><p>phone number : 0652184050</p></li>
-                <li><a href="contact.html">Contact form</a></li>
+                <li><a href="">Contact form</a></li>
             </ul>
         </div>
         <div class="legal">

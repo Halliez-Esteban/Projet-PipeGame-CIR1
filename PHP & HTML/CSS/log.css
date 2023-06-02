@@ -222,6 +222,24 @@ footer .contacter p {
 .bouton:hover{
   background-image: url(../pictures/stone2.png);
 }
+.bouton1{
+  border-radius: 10px;
+  border:none;
+  font-family: 'Minecraft',sans-serif;
+  margin:auto;
+  margin-top:40px;
+  width: 400px;
+  min-height: 39px;
+  background-image: url(../pictures/stone.png);
+  color:white;
+  border-radius:3px;
+  border: 1px solid black;
+  font-size:20px;
+}
+
+.bouton1:hover{
+  background-image: url(../pictures/stone2.png);
+}
 
 .form{
   display:block;

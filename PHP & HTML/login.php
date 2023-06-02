@@ -1,17 +1,9 @@
 <?php
     session_start();
-    function valider_donnees($data){
-        $data = trim($data);
-        $data = stripslashes($data);
-        $data = htmlspecialchars($data);
-        return $data;
-    }
+    require("conn_bdd.php");
     if(isset($_POST["submit"])){
         $name = valider_donnees($_POST["name"]);
         $passwd = valider_donnees($_POST["passwd"]);
-        
-        require("conn_bdd.php");
-
         $reqSQL = "SELECT * FROM users where name = ? AND passwd = ?";
         $req = $conn->prepare($reqSQL);
         $req->execute(array($name, $passwd));
@@ -28,5 +20,7 @@
         else{
             echo"Name or password incorrect, please try again.";
         }
+    }else{
+        header("Location:login_form.php");
     }
 ?>
