@@ -4,10 +4,5 @@ int main() {
     int k = 0;
     Game testgame=InitGame();
 
-    while (SolveGame(&testgame) != true) {
-        free(&testgame);
-        testgame = InitGame();
-    }
-    //IsGameSolved(&testgame);
     return EXIT_SUCCESS;
 }

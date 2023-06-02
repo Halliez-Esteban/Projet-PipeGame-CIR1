@@ -25,9 +25,9 @@
         <main>
             <div class="game">
                 <?php
-                    //$output=NULL;
-                    //$output=exec('Jeu.exe');
-                    //echo $output;
+                    $output=NULL;
+                    $output=exec('C:\Users\Admin\source\repos\projet-final-CIR1\x64\Niveau Test\projet final CIR1.exe');
+                    echo $output;
                 ?>
                 <div class="entry">Begin here</div>
                 <div class="demogrid">
