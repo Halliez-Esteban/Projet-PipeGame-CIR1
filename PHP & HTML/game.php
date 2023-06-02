@@ -16,7 +16,14 @@
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
                     <li><a class="score" href="score.php">SCORE</a></li>
                     <li><a class="theme" href="editor.php">EDITOR</a> </li>
-                    <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
+                    <?php
+                    if(isset($_SESSION["login"])){
+                        echo'<li><a class="login" href="logout.php">LOGOUT</a></li>';
+                    }
+                    else{
+                        echo'<li><a class="login" href="login_form.php">LOGIN</a></li>';
+                    }
+                    ?>
                     <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
             </nav>  
@@ -64,11 +71,11 @@
             <section class="menu">
                 <form method="post" action="">
                     <legend>Chronometer</legend>
-                    <div id="nbrecoup">
+                    <div id="chrono">
                     </div>
 
-                    <legend>Number of attempts</legend>
-                    <div id="chrono">
+                    <legend>Number of tiles rotated</legend>
+                    <div id="nbrota">
                     </div>
 
                     <input type="submit" name="reset" id="reset" value="RESET"/>
@@ -91,9 +98,9 @@
         <div class="contacter">
             <h2>Contact us</h2>
             <ul>
-                <li><p>E-mail :  MayneKrafte.corp@gmail.com</p></li>
+                <li><p>E-mail :  MayneKraft.corp@gmail.com</p></li>
                 <li><p>phone number : 0652184050</p></li>
-                <li><a href="contact.html">Contact form</a></li>
+                <li><a href="">Contact form</a></li>
             </ul>
         </div>
         <div class="legal">

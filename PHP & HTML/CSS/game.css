@@ -164,13 +164,15 @@ header ul li {
   border-radius:10px;
 }
 
-.menu #nbrecoup{
+.menu #nbrota{
   display:block;
   margin:auto;
   height:50px;
   width:200px;
   background-color:white;
   border:2px solid black;
+  font-size: 32px;
+  text-align: center;
 }
 
 .menu #chrono{

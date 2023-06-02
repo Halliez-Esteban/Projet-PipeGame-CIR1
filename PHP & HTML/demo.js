@@ -3,6 +3,9 @@ let grid = document.getElementById("demogrid");
 let cases = grid.children;
 
 let verifDemo = document.getElementById("demoverif");
+let showRot = document.getElementById("nbrota");
+
+let rotAmount = 0;
 
 for(let i = 0; i<cases.length; i++){
     cases[i].addEventListener("click", ()=>{
@@ -22,6 +25,8 @@ for(let i = 0; i<cases.length; i++){
             else{
                 image.classList.add("rotate1");
             }
+            rotAmount++;
+            showRot.innerHTML = rotAmount;
         }
     })
 }

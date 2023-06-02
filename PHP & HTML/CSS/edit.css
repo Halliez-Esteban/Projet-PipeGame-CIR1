@@ -72,9 +72,14 @@
     padding: 0;
 }
 
+@font-face {
+    font-family: 'Minecraft';
+    src: url('../fonts/Minecraft.otf') format('truetype');
+}
+
 body {
     background-color:white;
-    font-family: "Exo 2", sans-serif;
+    font-family: "Minecraft", sans-serif;
     font-size: 10px;
     overflow-x: hidden;
     display:grid;
@@ -94,7 +99,7 @@ header {
     top: 0;
     z-index: 100;
     grid-area: header;
-    background-image: url(../pictures/grass.jpg);
+    background-image: url(../pictures/grass.png);
     padding: 15px;
     opacity: 1;
     border-bottom: 2px solid white;
@@ -200,7 +205,7 @@ button img{
 }
 
 footer {
-    background-image: url(../pictures/stone.jpg);
+    background-image: url(../pictures/charbon.png);
     grid-area: footer;
     color: white;
     border-bottom: 0px;
