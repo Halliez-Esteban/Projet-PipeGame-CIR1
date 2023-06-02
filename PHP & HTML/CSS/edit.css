@@ -32,14 +32,6 @@
     background-color: red;
 }
 
-.entry{
-    background-color: greenyellow;
-}
-
-.exit{
-    background-color: darkred;
-}
-
 .img5{
     width: 150px;
     height: 150px;
@@ -72,9 +64,14 @@
     padding: 0;
 }
 
+@font-face {
+    font-family: 'Minecraft';
+    src: url('../fonts/Minecraft.otf') format('truetype');
+}
+
 body {
     background-color:white;
-    font-family: "Exo 2", sans-serif;
+    font-family: "Minecraft", sans-serif;
     font-size: 10px;
     overflow-x: hidden;
     display:grid;
@@ -87,6 +84,7 @@ body {
 }
 
 header {
+    font-family: "Minecraft", sans-serif;
     position: sticky;
     display: inline;
     height: 100%;
@@ -94,7 +92,7 @@ header {
     top: 0;
     z-index: 100;
     grid-area: header;
-    background-image: url(../pictures/grass.jpg);
+    background-image: url(../pictures/grass.png);
     padding: 15px;
     opacity: 1;
     border-bottom: 2px solid white;
@@ -107,6 +105,7 @@ main {
 }
 
 header>a{
+  font-family: "Minecraft", sans-serif;
   position:absolute;
   height:25px;
   width:200px;
@@ -122,6 +121,7 @@ header>a{
 }
   
 header nav{
+  font-family: "Minecraft", sans-serif;
   display: block;
   text-align:center;
   position: relative;
@@ -130,7 +130,7 @@ header nav{
  
 .accueil, .score, .theme, .login, .who {
     color: white;
-    font-family: sans-serif;
+    font-family: "Minecraft", sans-serif;
     text-decoration: none;
     padding: 7px;
     border-radius: 20px 20px 20px 20px;
@@ -190,7 +190,7 @@ button img{
     color: white;
 }
 
-#b5x5, #b7x7, #b9x9, #rotate, #clear, #submit{
+#b5x5, #b7x7, #b9x9, #rotate, #clear, #cancel{
     display:block;
     margin:auto;
     height:30px;
@@ -200,7 +200,7 @@ button img{
 }
 
 footer {
-    background-image: url(../pictures/stone.jpg);
+    background-image: url(../pictures/charbon.png);
     grid-area: footer;
     color: white;
     border-bottom: 0px;

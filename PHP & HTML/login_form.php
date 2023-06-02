@@ -19,17 +19,21 @@
                 <ul>
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
                     <li><a class="score" href="score.php">SCORE</a></li>
-                    <li><a class="theme" href="theme.php">THEME</a> </li>
-                    <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
+                    <li><a class="theme" href="editor.php">EDITOR</a> </li>
+                    <?php
+                    if(isset($_SESSION["login"])){
+                        echo'<li><a class="login" href="logout.php">LOGOUT</a></li>';
+                    }
+                    else{
+                        echo'<li><a class="login" href="login_form.php">LOGIN</a></li>';
+                    }
+                    ?>
                     <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
             </nav>  
             </div>
         </header>
     <main>
-        <?php
-        if(!isset($_SESSION["login"])){
-        ?>
         <div class="boite">
             <h1 id="title">Log in to continue</h1>
             <form method="post" action="login.php" class="form">
@@ -43,19 +47,6 @@
         </form>
         <p class="Signin">Don't have an account? <a href="form.php" class="link">Sign in</a></p>
         </div>
-        <?php
-        }
-        else{
-        ?>
-        <div class="boite">
-        <h1 id="title">You are already logged in</h1>
-        <form method="post" action="logout.php" class="form">
-            <input type="submit" name="submit" value="Log out" class="bouton1">
-        </form>
-        </div>
-        <?php
-        }
-        ?>
         <video id="background-video" autoplay loop muted>
            <source src="pictures/Background_video.mp4" type="video/mp4">
         </video>
@@ -73,9 +64,9 @@
         <div class="contacter">
             <h2>Contact us</h2>
             <ul>
-                <li><p>E-mail :  Ferrari.corp@gmail.com</p></li>
+                <li><p>E-mail :  MayneKraft.corp@gmail.com</p></li>
                 <li><p>phone number : 0695966447    </p></li>
-                <li><a href="contact.html">Contact form</a></li>
+                <li><a href="">Contact form</a></li>
             </ul>
         </div>
         <div class="legal">

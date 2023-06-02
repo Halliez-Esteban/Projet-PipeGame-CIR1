@@ -17,8 +17,15 @@
             <ul>
                 <li><a class="accueil" href="accueil.php">HOME</a></li>
                 <li><a class="score" href="score.php">SCORE</a></li>
-                <li><a class="theme" href="theme.php">THEME</a> </li>
-                <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
+                <li><a class="theme" href="editor.php">EDITOR</a> </li>
+                <?php
+                if(isset($_SESSION["login"])){
+                    echo'<li><a class="login" href="logout.php">LOGOUT</a></li>';
+                }
+                else{
+                    echo'<li><a class="login" href="login_form.php">LOGIN</a></li>';
+                }
+                ?>
                 <li><a class="who" href="about.php">ABOUT US</a></li>
             </ul>
         </nav>  
@@ -27,16 +34,20 @@
             <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             <?php
             if (isset($_SESSION["login"])){
-                echo "<a class='hello'> Hello ".$_SESSION["name"]."</a>";
+                echo "<img src='pictures/advancement.png' id='advancement-image'>";
+                echo"<img src='pictures/creeper.jpeg' id='creeper'>";
+                echo "<p class='hello'>You are connected !</p>";
+                echo "<p class='hello1'>Welcome ".$_SESSION["name"]." !</p>";
+                echo "<a href='game.php' class='play'>Play</a>";
                 echo "<a href='logout.php' class='log'>Log out here</a>";
             }
 
             else{
                 echo "<a href='login_form.php' class='log'>Login</a>";
+                echo "<a href='form.php' id='signin' class='signin'>Sign in</a>";
+                echo "<a href='game.php' class='guest'>Play as a guest</a>";
             }
             ?>
-            <a href="form.php" id="signin" class="signin">Sign in</a>
-            <a href="game.php" class="guest">Play as a guest</a>
 
             <img src="pictures/bg-image.jpg" id="background-image" alt="bg-image">
             <video id="background-video" autoplay loop muted>
@@ -59,7 +70,7 @@
             <ul>
                 <li><p>E-mail :  MayneKraft.corp@gmail.com</p></li>
                 <li><p>phone number : 0652184050</p></li>
-                <li><a href="contact.html">Contact form</a></li>
+                <li><a href="">Contact form</a></li>
             </ul>
         </div>
         <div class="legal">

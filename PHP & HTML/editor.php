@@ -18,8 +18,15 @@ session_start();
                 <ul>
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
                     <li><a class="score" href="score.php">SCORE</a></li>
-                    <li><a class="theme" href="theme.php">THEME</a> </li>
-                    <li><a class="login" href="login_form.php">MY ACCOUNT</a></li>
+                    <li><a class="theme" href="editor.php">EDITOR</a> </li>
+                    <?php
+                    if(isset($_SESSION["login"])){
+                        echo'<li><a class="login" href="logout.php">LOGOUT</a></li>';
+                    }
+                    else{
+                        echo'<li><a class="login" href="login_form.php">LOGIN</a></li>';
+                    }
+                    ?>
                     <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
             </nav>  
@@ -28,165 +35,165 @@ session_start();
         <main>
             <div class="grids" id="gridcontain">
             <div id="grid5" hidden>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
             </div>
             <div id="grid7" hidden>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
             </div>
             <div id="grid9" hidden>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
-                <div class="case" hidden></div>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
+                <a class="case" hidden></a>
             </div>
             </div>
             <div class="tools">
@@ -194,7 +201,8 @@ session_start();
                 <button id="b5x5">5x5</button>
                 <button id="b7x7">7x7</button>
                 <button id="b9x9">9x9</button>
-                <button id="rotate">Rotate the current tile</button>
+                <button id="rotate">Change to 'Rotating'</button>
+                <button id="cancel">Stop placing</button>
                 <br><br>
                 <div>Add a tile</div>
                 <br>
@@ -212,7 +220,6 @@ session_start();
                 <br><br>
                 <button id="clear">Delete all tiles placed</button>
                 <br><br>
-                <button id="submit">Submit your level</button>
             </div>
         </main>
         <footer>
@@ -229,7 +236,7 @@ session_start();
                 <ul>
                     <li><p>E-mail :  MayneKraft.corp@gmail.com</p></li>
                     <li><p>phone number : 0650184350</p></li>
-                    <li><a href="contact.html">Contact form</a></li>
+                    <li><a href="">Contact form</a></li>
                 </ul>
             </div>
             <div class="legal">
