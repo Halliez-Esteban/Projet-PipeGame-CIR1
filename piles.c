@@ -10,7 +10,7 @@ void NewStack(Stack**stack, int initialStackSize) {
 	*stack= (Stack*) malloc(sizeof(Stack));
 	if(*stack!= NULL) {
 		// allocation du tableau de données
-		(*stack)->tab = (Pipe*)malloc(sizeof(Pipe*)*initialStackSize);
+		(*stack)->tab = (Pipe*)malloc(sizeof(Pipe)*initialStackSize);
 		if(((*stack)->tab) != NULL) {
 			// initialisation des paramètres de la pile
 			(*stack)->stackMaxSize = initialStackSize;
