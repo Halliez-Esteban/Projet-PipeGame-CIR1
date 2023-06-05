@@ -32,6 +32,14 @@
     background-color: red;
 }
 
+.entry{
+    background-color: lightgreen;
+}
+
+.exit{
+    background-color: crimson;
+}
+
 .img5{
     width: 150px;
     height: 150px;
@@ -190,7 +198,7 @@ button img{
     color: white;
 }
 
-#b5x5, #b7x7, #b9x9, #rotate, #clear, #cancel{
+#b5x5, #b7x7, #b9x9, #rotate, #clear, #cancel, #submit{
     display:block;
     margin:auto;
     height:30px;
