@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
     <head>
-        <meta charset="utf-8">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
         <link href="CSS/score.css" rel="stylesheet">
         <title>MayneKraft 2.0</title>
     </head>
     <body>
         <header>
-            <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
+            <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             
             <div id="nav">
             <nav>
@@ -42,6 +43,8 @@
                     </table>
                 </div>
             </center>
+
+            <img src="pictures/bg-image.jpg" id="background-image" alt="bg-image">
             <video id="background-video" autoplay loop muted>
                 <source src="pictures/Background_video.mp4" type="video/mp4">
             </video>

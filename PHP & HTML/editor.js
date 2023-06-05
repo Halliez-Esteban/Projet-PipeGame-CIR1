@@ -17,18 +17,23 @@ let buttonwatert = document.getElementById("wturn");
 let buttonrotate = document.getElementById("rotate");
 let buttonclear = document.getElementById("clear");
 let buttonsubmit = document.getElementById("submit");
-let buttonCancel = document.getElementById("cancel")
+let buttonCancel = document.getElementById("cancel");
 
 let gridactive = false;
 let activeGrid = null;
 let gridCleared = true;
 let rotationMode = false;
+let submitting = false;
+
+let entrySelected = false;
+let exitSelected = false;
 
 let cases5 = grid5.children;
 let cases7 = grid7.children;
 let cases9 = grid9.children;
 
 let selectedTile = null;
+let tileCount = 0;
 
 button5.addEventListener("click", ()=>{
     if(!gridactive){
@@ -72,6 +77,9 @@ button5.addEventListener("click", ()=>{
             gridactive = false;
             activeGrid = null;
         }
+        else{
+            alert("Clear your grid before closing it");
+        }
     }
 });
 
@@ -94,10 +102,10 @@ button7.addEventListener("click", ()=>{
         }
         button5.setAttribute("disabled", "true");
         button9.setAttribute("disabled", "true");
-        buttonreds.setAttribute("disabled","true")
-        buttonredt.setAttribute("disabled","true")
-        buttonrails.setAttribute("disabled","true")
-        buttonrailt.setAttribute("disabled","true")
+        buttonreds.setAttribute("disabled","true");
+        buttonredt.setAttribute("disabled","true");
+        buttonrails.setAttribute("disabled","true");
+        buttonrailt.setAttribute("disabled","true");
         gridactive = true;
         activeGrid = grid7;
     }
@@ -116,6 +124,9 @@ button7.addEventListener("click", ()=>{
             buttonrailt.removeAttribute("disabled");
             gridactive = false;
             activeGrid = null;
+        }
+        else{
+            alert("Clear your grid before closing it");
         }
     }
 });
@@ -140,10 +151,10 @@ button9.addEventListener("click", ()=>{
         gridactive = true;
         button7.setAttribute("disabled", "true");
         button5.setAttribute("disabled", "true");
-        buttonrails.setAttribute("disabled","true")
-        buttonrailt.setAttribute("disabled","true")
-        buttonwaters.setAttribute("disabled","true")
-        buttonwatert.setAttribute("disabled","true")
+        buttonrails.setAttribute("disabled","true");
+        buttonrailt.setAttribute("disabled","true");
+        buttonwaters.setAttribute("disabled","true");
+        buttonwatert.setAttribute("disabled","true");
         activeGrid = grid9;
     }
     else{
@@ -162,13 +173,30 @@ button9.addEventListener("click", ()=>{
             gridactive = false;
             activeGrid = null;
         }
+        else{
+            alert("Clear your grid before closing it");
+        }
     }
 });
 
 for(let i = 0; i < cases5.length; i++){
     cases5[i].addEventListener("click", ()=>{
         if(activeGrid === grid5){
-            if(rotationMode){
+            if(submitting){
+                if(!entrySelected && !exitSelected){
+                    cases5[i].classList.add("entry");
+                    entrySelected = true;
+                    alert("Now choose an exit");
+                    cases5[i].setAttribute("disabled");
+                }
+                else if(entrySelected && !exitSelected){
+                    cases5[i].classList.add("exit");
+                    exitSelected = true;
+                    buttonsubmit.removeAttribute("disabled");
+                    cases5.setAttribute("disabled");
+                }
+            }
+            else if(rotationMode){
                 if(cases5[i].children !== null){
                     let image = cases5[i].firstChild;
                     if(image.classList.contains("rotate1")){
@@ -194,10 +222,15 @@ for(let i = 0; i < cases5.length; i++){
                 if(cases5[i].children !== null){
                     while(cases5[i].firstChild){
                         cases5[i].removeChild(cases5[i].firstChild);
+                        tileCount--;
                     }
                 }
                 cases5[i].appendChild(image);
+                tileCount++;
                 gridCleared = false;
+                if(tileCount === 25){
+                    buttonsubmit.removeAttribute("disabled");
+                }
             }
             else if(selectedTile === "railt"){
                 let image = document.createElement("img");
@@ -206,10 +239,15 @@ for(let i = 0; i < cases5.length; i++){
                 if(cases5[i].children !== null){
                     while(cases5[i].firstChild){
                         cases5[i].removeChild(cases5[i].firstChild);
+                        tileCount--;
                     }
                 }
                 cases5[i].appendChild(image);
+                tileCount++;
                 gridCleared = false;
+                if(tileCount === 25){
+                    buttonsubmit.removeAttribute("disabled");
+                }
             }
         }
     });
@@ -218,7 +256,21 @@ for(let i = 0; i < cases5.length; i++){
 for(let i = 0; i < cases7.length; i++){
     cases7[i].addEventListener("click", ()=>{
         if(activeGrid === grid7){
-            if(rotationMode){
+            if(submitting){
+                if(!entrySelected && !exitSelected){
+                    cases7[i].classList.add("entry");
+                    entrySelected = true;
+                    alert("Now choose an exit");
+                    cases7[i].setAttribute("disabled");
+                }
+                else if(entrySelected && !exitSelected){
+                    cases5[i].classList.add("exit");
+                    exitSelected = true;
+                    buttonsubmit.removeAttribute("disabled");
+                    cases7.setAttribute("disabled");
+                }
+            }
+            else if(rotationMode){
                 if(cases7[i].children !== null){
                     let image = cases7[i].firstChild;
                     if(image.classList.contains("rotate1")){
@@ -244,10 +296,15 @@ for(let i = 0; i < cases7.length; i++){
                 if(cases7[i].children !== null){
                     while(cases7[i].firstChild){
                         cases7[i].removeChild(cases7[i].firstChild);
+                        tileCount--;
                     }
                 }
                 cases7[i].appendChild(image);
+                tileCount++;
                 gridCleared = false;
+                if(tileCount === 49){
+                    buttonsubmit.removeAttribute("disabled");
+                }
             }
             else if(selectedTile === "watert"){
                 let image = document.createElement("img");
@@ -256,10 +313,15 @@ for(let i = 0; i < cases7.length; i++){
                 if(cases7[i].children !== null){
                     while(cases7[i].firstChild){
                         cases7[i].removeChild(cases7[i].firstChild);
+                        tileCount--;
                     }
                 }
                 cases7[i].appendChild(image);
+                tileCount++;
                 gridCleared = false;
+                if(tileCount === 49){
+                    buttonsubmit.removeAttribute("disabled");
+                }
             }
         }
     });
@@ -268,6 +330,20 @@ for(let i = 0; i < cases7.length; i++){
 for(let i = 0; i < cases9.length; i++){
     cases9[i].addEventListener("click", ()=>{
         if(activeGrid === grid9){
+            if(submitting){
+                if(!entrySelected && !exitSelected){
+                    cases9[i].classList.add("entry");
+                    entrySelected = true;
+                    alert("Now choose an exit");
+                    cases9[i].setAttribute("disabled");
+                }
+                else if(entrySelected && !exitSelected){
+                    cases9[i].classList.add("exit");
+                    exitSelected = true;
+                    buttonsubmit.removeAttribute("disabled");
+                    cases9.setAttribute("disabled");
+                }
+            }
             if(rotationMode){
                 if(cases9[i].children !== null){
                     let image = cases9[i].firstChild;
@@ -294,10 +370,15 @@ for(let i = 0; i < cases9.length; i++){
                 if(cases9[i].children !== null){
                     while(cases9[i].firstChild){
                         cases9[i].removeChild(cases9[i].firstChild);
+                        tileCount--;
                     }
                 }
                 cases9[i].appendChild(image);
+                tileCount++;
                 gridCleared = false;
+                if(tileCount === 81){
+                    buttonsubmit.removeAttribute("disabled");
+                }
             }
             else if(selectedTile === "redt"){
                 let image = document.createElement("img");
@@ -306,10 +387,15 @@ for(let i = 0; i < cases9.length; i++){
                 if(cases9[i].children !== null){
                     while(cases9[i].firstChild){
                         cases9[i].removeChild(cases9[i].firstChild);
+                        tileCount--;
                     }
                 }
                 cases9[i].appendChild(image);
+                tileCount++;
                 gridCleared = false;
+                if(tileCount === 81){
+                    buttonsubmit.removeAttribute("disabled");
+                }
             }
         }
     });
@@ -446,6 +532,9 @@ buttonclear.addEventListener("click", ()=>{
                     }
                 }
             }
+            if(tileCount === 25){
+                buttonsubmit.setAttribute("disabled", "true");
+            }
         }
         else if(activeGrid === grid7){
             for(let i = 0; i<cases7.length; i++){
@@ -454,6 +543,9 @@ buttonclear.addEventListener("click", ()=>{
                         cases7[i].removeChild(cases7[i].firstChild);
                     }
                 }
+            }
+            if(tileCount === 49){
+                buttonsubmit.setAttribute("disabled", "true");
             }
         }
         else{
@@ -464,8 +556,12 @@ buttonclear.addEventListener("click", ()=>{
                     }
                 }
             }
+            if(tileCount === 81){
+                buttonsubmit.setAttribute("disabled", "true");
+            }
         }
         gridCleared = true;
+        tileCount = 0;
     }
 });
 
@@ -491,5 +587,44 @@ buttonCancel.addEventListener("click", ()=>{
         }
         selectedTile = null;
         buttonCancel.setAttribute("disabled", "true");
+    }
+})
+
+buttonsubmit.addEventListener("click", ()=>{
+    if(!submitting){
+        submitting = true;
+        buttonCancel.setAttribute("disabled", "true");
+        buttonclear.setAttribute("disabled", "true");
+        buttonrotate.setAttribute("disabled", "true");
+        if(activeGrid === grid5){
+            button5.setAttribute("disabled", "true");
+            buttonrails.classList.remove("selected");
+            buttonrailt.classList.remove("selected");
+            buttonrails.setAttribute("disabled", "true");
+            buttonrailt.setAttribute("disabled", "true");
+            alert("Choose an entry for your level");
+            buttonsubmit.setAttribute("disabled", "true");
+        }
+        else if(activeGrid === grid7){
+            button7.setAttribute("disabled", "true");
+            buttonwaters.classList.remove("selected");
+            buttonwatert.classList.remove("selected");
+            buttonwaters.setAttribute("disabled", "true");
+            buttonwatert.setAttribute("disabled", "true");
+            alert("Choose an entry for your level");
+            buttonsubmit.setAttribute("disabled", "true");
+        }
+        else if(activeGrid === grid9){
+            button9.setAttribute("disabled", "true");
+            buttonreds.classList.remove("selected");
+            buttonredt.classList.remove("selected");
+            buttonreds.setAttribute("disabled", "true");
+            buttonredt.setAttribute("disabled", "true");
+            alert("Choose an entry for your level");
+            buttonsubmit.setAttribute("disabled", "true");
+        }
+    }
+    else{
+        alert("Your level will be submitted soon");
     }
 })

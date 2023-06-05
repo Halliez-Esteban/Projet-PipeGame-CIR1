@@ -220,6 +220,7 @@ session_start();
                 <br><br>
                 <button id="clear">Delete all tiles placed</button>
                 <br><br>
+                <button id="submit" disabled>Submit your level</button>
             </div>
         </main>
         <footer>
