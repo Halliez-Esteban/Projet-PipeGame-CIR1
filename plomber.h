@@ -15,9 +15,9 @@
 #define LEFT 3
 #define DOWN 2
 #define test 2
-//#define easy 8
-// #define intermediate 15
-// #define hard 20
+//#define easy 5
+//#define intermediate 7
+//#define hard 9
 #ifdef test
 #define SIZE 2
 #endif
@@ -94,6 +94,7 @@ bool isCorner(Pipe* pipe);
 void TakeNextPipe(Pipe* currentPipe, Pipe* previousPipe, Game* game);
 bool SolveGame(Game* game);
 int IsGameSolved(Game* game);
+Game InitValidGame();
 
 
 //***********************************************//
