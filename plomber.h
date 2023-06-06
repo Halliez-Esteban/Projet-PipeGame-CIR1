@@ -14,21 +14,21 @@
 #define UP 0
 #define LEFT 3
 #define DOWN 2
-#define test 2
+//#define test 2
 //#define easy 5
-//#define intermediate 7
+#define intermediate 7
 //#define hard 9
 #ifdef test
 #define SIZE 2
 #endif
 #ifdef easy
-#define SIZE 8
+#define SIZE 5
 #endif
 #ifdef intermediate
-#define SIZE 15
+#define SIZE 7
 #endif
 #ifdef hard
-#define SIZE 20
+#define SIZE 9
 #endif
 
 
@@ -45,21 +45,30 @@ typedef struct pipe {
 	int previous[4];
 }Pipe;
 
+typedef struct doublereturn2 {
+	struct game* game;
+	bool valretour;
+}DoubleReturn2;
+
+typedef struct doublereturn {
+	Pipe* previousPipe;
+	Pipe* currentPipe;
+}DoubleReturn;
 
 //Création de la structure jeu
 typedef struct game {
 	int size; //Taille de la grille de niveau
 #ifdef easy
-	struct pipe* tab[5][5];
+	Pipe* tab[5][5];
 #endif
 #ifdef intermediate
-	struct pipe* tab[7][7];
+	Pipe* tab[7][7];
 #endif
 #ifdef hard
-	struct pipe* tab[9][9];
+	Pipe* tab[9][9];
 #endif
 #ifdef test
-	struct pipe* tab[2][2];
+	Pipe* tab[2][2];
 #endif
 	struct pipe* begin; //Coordonnées du premier tuyau
 	struct pipe* end; //Coordonnées du dernier tuyau
@@ -77,7 +86,6 @@ typedef struct game {
 void turn(Pipe* t);
 //void solution(Pipe* tab[], Pipe first);
 Pipe* InitPipe();
-Game InitGame();
 /*
 bool isConnected(int side, Pipe* tuyau, Pipe* tab[]);
 bool isAtValidPlace(Pipe tuyau, Pipe* tab[]);
@@ -91,8 +99,8 @@ Pipe* InitBeginEnd();
 Game InitGame();
 bool ConnectedPipe(Pipe* currentPipe, Pipe* previousPipe);
 bool isCorner(Pipe* pipe);
-void TakeNextPipe(Pipe* currentPipe, Pipe* previousPipe, Game* game);
-bool SolveGame(Game* game);
+DoubleReturn*TakeNextPipe(Pipe* currentPipe, Pipe* previousPipe, Game* game);
+DoubleReturn2* SolveGame(Game* game);
 int IsGameSolved(Game* game);
 Game InitValidGame();
 
@@ -113,9 +121,9 @@ Game InitValidGame();
 #define STACKOVERFLOW -1
 // définition d'une pile à l'aide d'une structure
 typedef struct Stack {
-	struct pipe* tab; // le tableau de données qu'il faut allouer
 	int stackMaxSize;  // taille max
 	int stackNbElemts; // nb d'éléments actuellement dans la pile
+	Pipe* tab[400];// le tableau de données qu'il faut allouer
 } Stack;
 // implémentation des Piles avec des tableaux dynamiques
 // création d'un pile
