@@ -463,36 +463,215 @@ for(let i = 0; i < cases5.length; i++){
 for(let i = 0; i < cases7.length; i++){
     cases7[i].addEventListener("click", ()=>{
         if(activeGrid === grid7){
+            let coordX = Math.trunc(i/7);
+            let coordY = i%7;
             if(submitting){
                 if(!entrySelected && !exitSelected){
+                    if(cases7[i].firstChild.src === "pictures/eau_droit.png"){
+                        if(cases7[i].firstChild.classList.contains("rotate1") || cases7[i].firstChild.classList.contains("rotate3")){
+                            if(coordY === 0){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordY === 6){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else{
+                            if(coordX === 0){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else if(coordX === 6){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                    }
+                    else if(cases7[i].firstChild.src === "pictures/eau_courbe.png"){
+                        if(cases7[i].firstChild.classList.contains("rotate1")){
+                            if(coordY === 6 && coordX !== 6){
+                                submittedGrid[coordX][coordY] = "B"
+                            }
+                            else if(coordX === 6 && coordY !== 6){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return
+                            }
+                        }
+                        else if(cases7[i].firstChild.classList.contains("rotate2")){
+                            if(coordY === 0 && coordX !== 6){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordX === 6 && coordY !== 0){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else if(cases7[i].firstChild.classList.contains("rotate3")){
+                            if(coordY === 0 && coordX !== 0){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordX === 0 && coordY !== 0){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else{
+                            if(coordY === 6 && coordX !== 0){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else if(coordX === 0 && coordY !== 6){
+                                submittedGrid[coordX][coordY] ="A";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return
+                            }
+                        }
+                    }
                     cases7[i].classList.add("entry");
                     entrySelected = true;
-                    alert("Now choose an exit");
                     cases7[i].setAttribute("disabled");
+                    alert("Now choose an exit");
                 }
                 else if(entrySelected && !exitSelected){
-                    cases5[i].classList.add("exit");
+                    if(cases7[i].firstChild.src === "pictures/eau_droit.png"){
+                        if(cases7[i].firstChild.classList.contains("rotate1") || cases7[i].firstChild.classList.contains("rotate3")){
+                            if(coordY === 0){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordY === 6){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else{
+                            if(coordX === 0){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else if(coordX === 6){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                    }
+                    else if(cases7[i].firstChild.src === "pictures/eau_courbe.png"){
+                        if(cases7[i].firstChild.classList.contains("rotate1")){
+                            if(coordY === 6 && coordX !== 6){
+                                submittedGrid[coordX][coordY] = "B"
+                            }
+                            else if(coordX === 6 && coordY !== 6){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return
+                            }
+                        }
+                        else if(cases7[i].firstChild.classList.contains("rotate2")){
+                            if(coordY === 0 && coordX !== 6){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordX === 6 && coordY !== 0){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else if(cases7[i].firstChild.classList.contains("rotate3")){
+                            if(coordY === 0 && coordX !== 0){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordX === 0 && coordY !== 0){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else{
+                            if(coordY === 6 && coordX !== 0){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else if(coordX === 0 && coordY !== 6){
+                                submittedGrid[coordX][coordY] ="A";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return
+                            }
+                        }
+                    }
+                    cases7[i].classList.add("exit");
                     exitSelected = true;
-                    buttonsubmit.removeAttribute("disabled");
                     cases7.setAttribute("disabled");
+                    buttonsubmit.removeAttribute("disabled");
                 }
             }
             else if(rotationMode){
                 if(cases7[i].children !== null){
                     let image = cases7[i].firstChild;
+                    let src = image.src;
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
+                        if(src === "pictures/eau_droit.png"){
+                            submittedGrid[coordX][coordY] = "F";
+                        }
+                        else{
+                            submittedGrid[coordX][coordY] = "I";
+                        }
                     }
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
+                        if(src === "pictures/eau_droit.png"){
+                            submittedGrid[coordX][coordY] = "E";
+                        }
+                        else{
+                            submittedGrid[coordX][coordY] = "J";
+                        }
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
+                        if(src === "pictures/eau_droit.png"){
+                            submittedGrid[coordX][coordY] = "F";
+                        }
+                        else{
+                            submittedGrid[coordX][coordY] = "G";
+                        }
                     }
                     else{
                         image.classList.add("rotate1");
+                        if(src === "pictures/eau_droit.png"){
+                            submittedGrid[coordX][coordY] = "E";
+                        }
+                        else{
+                            submittedGrid[coordX][coordY] = "H";
+                        }
                     }
                 }
             }
@@ -507,6 +686,7 @@ for(let i = 0; i < cases7.length; i++){
                     }
                 }
                 cases7[i].appendChild(image);
+                submittedGrid[coordX][coordY] = "F";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 49){
@@ -524,6 +704,7 @@ for(let i = 0; i < cases7.length; i++){
                     }
                 }
                 cases7[i].appendChild(image);
+                submittedGrid[coordX][coordY] = "G";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 49){
@@ -537,36 +718,215 @@ for(let i = 0; i < cases7.length; i++){
 for(let i = 0; i < cases9.length; i++){
     cases9[i].addEventListener("click", ()=>{
         if(activeGrid === grid9){
+            let coordX = Math.trunc(i/9);
+            let coordY = i%9;
             if(submitting){
                 if(!entrySelected && !exitSelected){
+                    if(cases9[i].firstChild.src === "pictures/redstone_droit.png"){
+                        if(cases9[i].firstChild.classList.contains("rotate1") || cases9[i].firstChild.classList.contains("rotate3")){
+                            if(coordY === 0){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordY === 8){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else{
+                            if(coordX === 0){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else if(coordX === 8){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                    }
+                    else if(cases9[i].firstChild.src === "pictures/redstone_courbe.png"){
+                        if(cases9[i].firstChild.classList.contains("rotate1")){
+                            if(coordY === 8 && coordX !== 8){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else if(coordX === 8 && coordY !== 8){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else if(cases9[i].firstChild.classList.contains("rotate2")){
+                            if(coordY === 0 && coordX !== 8){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordX === 8 && coordY !== 0){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else if(cases9[i].firstChild.classList.contains("rotate3")){
+                            if(coordY === 0 && coordX !== 0){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordX === 0 && coordY !== 0){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else{
+                            if(coordY === 8 && coordX !== 0){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else if(coordX === 0 && coordY !== 8){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                    }
                     cases9[i].classList.add("entry");
+                    cases9[i].setAttribute("disabled");
                     entrySelected = true;
                     alert("Now choose an exit");
-                    cases9[i].setAttribute("disabled");
                 }
                 else if(entrySelected && !exitSelected){
+                    if(cases9[i].firstChild.src === "pictures/redstone_droit.png"){
+                        if(cases9[i].firstChild.classList.contains("rotate1") || cases9[i].firstChild.classList.contains("rotate3")){
+                            if(coordY === 0){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordY === 8){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else{
+                            if(coordX === 0){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else if(coordX === 8){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                    }
+                    else if(cases9[i].firstChild.src === "pictures/redstone_courbe.png"){
+                        if(cases9[i].firstChild.classList.contains("rotate1")){
+                            if(coordY === 8 && coordX !== 8){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else if(coordX === 8 && coordY !== 8){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else if(cases9[i].firstChild.classList.contains("rotate2")){
+                            if(coordY === 0 && coordX !== 8){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordX === 8 && coordY !== 0){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else if(cases9[i].firstChild.classList.contains("rotate3")){
+                            if(coordY === 0 && coordX !== 0){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordX === 0 && coordY !== 0){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else{
+                            if(coordY === 8 && coordX !== 0){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else if(coordX === 0 && coordY !== 8){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                    }
                     cases9[i].classList.add("exit");
+                    cases9.setAttribute("disabled");
                     exitSelected = true;
                     buttonsubmit.removeAttribute("disabled");
-                    cases9.setAttribute("disabled");
                 }
             }
             if(rotationMode){
                 if(cases9[i].children !== null){
                     let image = cases9[i].firstChild;
+                    let src = image.src;
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
+                        if(src === "pictures/redstone_droit.png"){
+                            submittedGrid[coordX][coordY] = "F";
+                        }
+                        else{
+                            submittedGrid[coordX][coordY] = "I";
+                        }
                     }
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
+                        if(src === "pictures/redstone_droit.png"){
+                            submittedGrid[coordX][coordY] = "E";
+                        }
+                        else{
+                            submittedGrid[coordX][coordY] = "J";
+                        }
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
+                        if(src === "pictures/redstone_droit.png"){
+                            submittedGrid[coordX][coordY] = "F";
+                        }
+                        else{
+                            submittedGrid[coordX][coordY] = "G";
+                        }
                     }
                     else{
                         image.classList.add("rotate1");
+                        if(src === "pictures/redstone_droit.png"){
+                            submittedGrid[coordX][coordY] = "E";
+                        }
+                        else{
+                            submittedGrid[coordX][coordY] = "H";
+                        }
                     }
                 }
             }
@@ -581,6 +941,7 @@ for(let i = 0; i < cases9.length; i++){
                     }
                 }
                 cases9[i].appendChild(image);
+                submittedGrid[coordX][coordY] = "F";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 81){
@@ -598,6 +959,7 @@ for(let i = 0; i < cases9.length; i++){
                     }
                 }
                 cases9[i].appendChild(image);
+                submittedGrid[coordX][coordY] = "G";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 81){
