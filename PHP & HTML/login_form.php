@@ -11,10 +11,8 @@
     <title>Connect</title>
 </head>
 <body>
-<header>
-            <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
-            
-            <div id="nav">
+    <header>
+            <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             <nav>
                 <ul>
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
@@ -31,8 +29,7 @@
                     <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
             </nav>  
-            </div>
-        </header>
+    </header>
     <main>
         <div class="boite">
             <h1 id="title">Log in to continue</h1>
@@ -47,6 +44,7 @@
         </form>
         <p class="Signin">Don't have an account? <a href="form.php" class="link">Sign in</a></p>
         </div>
+        <img src="pictures/bg-image.jpg" id="background-image" alt="bg-image">
         <video id="background-video" autoplay loop muted>
            <source src="pictures/Background_video.mp4" type="video/mp4">
         </video>

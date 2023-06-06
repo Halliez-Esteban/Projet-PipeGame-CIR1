@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
     <head>
-        <meta charset="utf-8">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
         <link href="CSS/score.css" rel="stylesheet">
         <title>MayneKraft 2.0</title>
     </head>
     <body>
         <header>
-            <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
+            <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             
             <div id="nav">
             <nav>
@@ -29,12 +30,41 @@
             </div>
         </header>
         <main>
+        <?php
+// Connexion à la base de données
+            $servername = "localhost";
+            $username = ;
+            $password = ;
+            $dbname = "bdd_projet_final";
+
+            $conn = new mysqli($servername, $username, $password, $dbname);
+
+// Vérifier la connexion
+            if ($conn->connect_error) {
+                die("Échec de la connexion : " . $conn->connect_error);
+            }
+        ?>
+
             <center>
                 <div id="table">
                     <h3>scoreboard</h3>
                     <table>
                         <tr>
                             <th>Level</th>
+                                <?php
+                                $sql = "SELECT lvl_name FROM levels";
+                                $result = $conn->query($sql);
+                                
+                                // Vérifier si des résultats ont été trouvés
+                                if ($result->num_rows > 0) {
+                                    // Parcourir les résultats et afficher les noms des niveaux
+                                    while ($row = $result->fetch_assoc()) {
+                                        echo $row["lvl_name"] . "<br>";
+                                    }
+                                } else {
+                                    echo "Aucun niveau trouvé.";
+                                }
+                                ?>
                             <th>Highscore</th>
                             <th>User Name</th>
                             <th>Id</th>
@@ -42,6 +72,8 @@
                     </table>
                 </div>
             </center>
+
+            <img src="pictures/bg-image.jpg" id="background-image" alt="bg-image">
             <video id="background-video" autoplay loop muted>
                 <source src="pictures/Background_video.mp4" type="video/mp4">
             </video>

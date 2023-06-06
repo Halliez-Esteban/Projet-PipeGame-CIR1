@@ -9,9 +9,8 @@
     </head>
     <body>
         <header>
-            <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
+            <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             
-            <div id="nav">
             <nav>
                 <ul>
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
@@ -28,7 +27,6 @@
                     <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
             </nav>  
-            </div>
         </header>
         <main>
             <section class="game">
