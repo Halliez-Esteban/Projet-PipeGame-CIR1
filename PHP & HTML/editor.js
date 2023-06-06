@@ -35,6 +35,8 @@ let cases9 = grid9.children;
 let selectedTile = null;
 let tileCount = 0;
 
+let submittedGrid = null;
+
 button5.addEventListener("click", ()=>{
     if(!gridactive){
         grid5.removeAttribute("hidden");
@@ -60,6 +62,11 @@ button5.addEventListener("click", ()=>{
         buttonwatert.setAttribute("disabled","true");
         gridactive = true;
         activeGrid = grid5;
+        submittedGrid = [[0,0,0,0,0],
+                        [0,0,0,0,0],
+                        [0,0,0,0,0],
+                        [0,0,0,0,0],
+                        [0,0,0,0,0]];
     }
     else{
         if(gridCleared){
@@ -76,6 +83,7 @@ button5.addEventListener("click", ()=>{
             buttonwatert.removeAttribute("disabled");
             gridactive = false;
             activeGrid = null;
+            submittedGrid = null;
         }
         else{
             alert("Clear your grid before closing it");
@@ -108,6 +116,13 @@ button7.addEventListener("click", ()=>{
         buttonrailt.setAttribute("disabled","true");
         gridactive = true;
         activeGrid = grid7;
+        submittedGrid = [[0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0]];
     }
     else{
         if(gridCleared){
@@ -124,6 +139,7 @@ button7.addEventListener("click", ()=>{
             buttonrailt.removeAttribute("disabled");
             gridactive = false;
             activeGrid = null;
+            submittedGrid = null;
         }
         else{
             alert("Clear your grid before closing it");
@@ -156,6 +172,15 @@ button9.addEventListener("click", ()=>{
         buttonwaters.setAttribute("disabled","true");
         buttonwatert.setAttribute("disabled","true");
         activeGrid = grid9;
+        submittedGrid = [[0,0,0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0,0,0],
+                        [0,0,0,0,0,0,0,0,0]] 
     }
     else{
         if(gridCleared){
@@ -172,6 +197,7 @@ button9.addEventListener("click", ()=>{
             buttonwatert.removeAttribute("disabled");
             gridactive = false;
             activeGrid = null;
+            submittedGrid = null;
         }
         else{
             alert("Clear your grid before closing it");
@@ -182,14 +208,168 @@ button9.addEventListener("click", ()=>{
 for(let i = 0; i < cases5.length; i++){
     cases5[i].addEventListener("click", ()=>{
         if(activeGrid === grid5){
+            let coordX = Math.trunc(i/5);
+            let coordY = i%5;
             if(submitting){
                 if(!entrySelected && !exitSelected){
+                    if(cases5[i].firstChild.src === "pictures/rail_droit.png"){
+                        if(cases5[i].firstChild.classList.contains("rotate1") || cases5[i].firstChild.classList.contains("rotate3")){
+                            if(coordY === 0){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordY === 4){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else{
+                            if(coordX === 0){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else if(coordX === 4){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                    }
+                    else if(cases5[i].firstChild.src === "pcitures/rail_courbe.png"){
+                        if(cases5[i].firstChild.classList.contains("rotate1")){
+                            if(coordY === 4 && coordX !== 4){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else if(coordX === 4 && coordY !== 4){
+                                submittedGrid[coordX][coordY] = "C"
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else if(cases5[i].firstChild.classList.contains("rotate2")){
+                            if(coordY === 0 && coordX !== 4){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordX === 4 && coordY !== 0){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else if(cases5[i].firstChild.classList.contains("rotate3")){
+                            if(coordY === 0 && coordX !== 0){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordX === 0 && coordY !== 0){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else{
+                            if(coordY === 4 && coordX !== 0){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else if(coordX === 0 && coordY !== 4){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else{
+                                alert("This entry isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                    }
                     cases5[i].classList.add("entry");
                     entrySelected = true;
-                    alert("Now choose an exit");
                     cases5[i].setAttribute("disabled");
+                    alert("Now choose an exit");
                 }
                 else if(entrySelected && !exitSelected){
+                    if(cases5[i].firstChild.src === "pictures/rail_droit.png"){
+                        if(cases5[i].firstChild.classList.contains("rotate1") || cases5[i].firstChild.classList.contains("rotate3")){
+                            if(coordY === 0){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordY === 4){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else{
+                            if(coordX === 0){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else if(coordX === 4){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                    }
+                    else if(cases5[i].firstChild.src === "pcitures/rail_courbe.png"){
+                        if(cases5[i].firstChild.classList.contains("rotate1")){
+                            if(coordY === 4 && coordX !== 4){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else if(coordX === 4 && coordY !== 4){
+                                submittedGrid[coordX][coordY] = "C"
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else if(cases5[i].firstChild.classList.contains("rotate2")){
+                            if(coordY === 0 && coordX !== 4){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordX === 4 && coordY !== 0){
+                                submittedGrid[coordX][coordY] = "C";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else if(cases5[i].firstChild.classList.contains("rotate3")){
+                            if(coordY === 0 && coordX !== 0){
+                                submittedGrid[coordX][coordY] = "D";
+                            }
+                            else if(coordX === 0 && coordY !== 0){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                        else{
+                            if(coordY === 4 && coordX !== 0){
+                                submittedGrid[coordX][coordY] = "B";
+                            }
+                            else if(coordX === 0 && coordY !== 4){
+                                submittedGrid[coordX][coordY] = "A";
+                            }
+                            else{
+                                alert("This exit isn't valid, please choose another one");
+                                return;
+                            }
+                        }
+                    }
                     cases5[i].classList.add("exit");
                     exitSelected = true;
                     buttonsubmit.removeAttribute("disabled");
@@ -199,19 +379,44 @@ for(let i = 0; i < cases5.length; i++){
             else if(rotationMode){
                 if(cases5[i].children !== null){
                     let image = cases5[i].firstChild;
+                    let src = image.src;
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
+                        if(src === "pictures/rail_droit.png"){
+                            submittedGrid[coordX][coordY] = "F";
+                        }
+                        else{
+                            submittedGrid[coordX][coordY] = "I";
+                        }
                     }
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
+                        if(src === "pictures/rail_droit.png"){
+                            submittedGrid[coordX][coordY] = "E";
+                        }
+                        else{
+                            submittedGrid[coordX][coordY] = "J";
+                        }
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
+                        if(src === "pictures/rail_droit.png"){
+                            submittedGrid[coordX][coordY] = "F";
+                        }
+                        else{
+                            submittedGrid[coordX][coordY] = "G";
+                        }
                     }
                     else{
                         image.classList.add("rotate1");
+                        if(src === "pictures/rail_droit.png"){
+                            submittedGrid[coordX][coordY] = "E";
+                        }
+                        else{
+                            submittedGrid[coordX][coordY] = "H";
+                        }
                     }
                 }
             }
@@ -226,6 +431,7 @@ for(let i = 0; i < cases5.length; i++){
                     }
                 }
                 cases5[i].appendChild(image);
+                submittedGrid[coordX][coordY] = "F";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 25){
@@ -243,6 +449,7 @@ for(let i = 0; i < cases5.length; i++){
                     }
                 }
                 cases5[i].appendChild(image);
+                submittedGrid[coordX][coordY] = "J";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 25){
