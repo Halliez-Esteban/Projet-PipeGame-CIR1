@@ -2,10 +2,10 @@
 -- version 5.1.2
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost:3306
--- Generation Time: May 26, 2023 at 12:54 PM
--- Server version: 5.7.24
--- PHP Version: 8.0.1
+-- Hôte : localhost:3306
+-- Généré le : mar. 06 juin 2023 à 13:17
+-- Version du serveur : 5.7.24
+-- Version de PHP : 8.0.1
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,26 +18,33 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `bdd_projet_final`
+-- Base de données : `bdd_projet_final`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `levels`
+-- Structure de la table `levels`
 --
 
 CREATE TABLE `levels` (
   `lvl_id` int(11) NOT NULL,
   `lvl_name` varchar(50) NOT NULL,
-  `difficulty` varchar(30) NOT NULL,
-  `grid` json NOT NULL
+  `difficulty` enum('test','easy','medium','hard') NOT NULL,
+  `grid` varchar(81) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Déchargement des données de la table `levels`
+--
+
+INSERT INTO `levels` (`lvl_id`, `lvl_name`, `difficulty`, `grid`) VALUES
+(1, 'Test', 'test', 'DAGJ');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `scores`
+-- Structure de la table `scores`
 --
 
 CREATE TABLE `scores` (
@@ -50,7 +57,7 @@ CREATE TABLE `scores` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
+-- Structure de la table `users`
 --
 
 CREATE TABLE `users` (
@@ -63,7 +70,7 @@ CREATE TABLE `users` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `user_made_lvls`
+-- Structure de la table `user_made_lvls`
 --
 
 CREATE TABLE `user_made_lvls` (
@@ -75,17 +82,17 @@ CREATE TABLE `user_made_lvls` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Indexes for dumped tables
+-- Index pour les tables déchargées
 --
 
 --
--- Indexes for table `levels`
+-- Index pour la table `levels`
 --
 ALTER TABLE `levels`
   ADD PRIMARY KEY (`lvl_id`);
 
 --
--- Indexes for table `scores`
+-- Index pour la table `scores`
 --
 ALTER TABLE `scores`
   ADD PRIMARY KEY (`entry`),
@@ -93,59 +100,59 @@ ALTER TABLE `scores`
   ADD KEY `lvl` (`lvl`);
 
 --
--- Indexes for table `users`
+-- Index pour la table `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `user_made_lvls`
+-- Index pour la table `user_made_lvls`
 --
 ALTER TABLE `user_made_lvls`
   ADD PRIMARY KEY (`id`),
   ADD KEY `creator_id` (`creator_id`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT pour les tables déchargées
 --
 
 --
--- AUTO_INCREMENT for table `levels`
+-- AUTO_INCREMENT pour la table `levels`
 --
 ALTER TABLE `levels`
-  MODIFY `lvl_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `lvl_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `scores`
+-- AUTO_INCREMENT pour la table `scores`
 --
 ALTER TABLE `scores`
   MODIFY `entry` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `users`
+-- AUTO_INCREMENT pour la table `users`
 --
 ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `user_made_lvls`
+-- AUTO_INCREMENT pour la table `user_made_lvls`
 --
 ALTER TABLE `user_made_lvls`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- Constraints for dumped tables
+-- Contraintes pour les tables déchargées
 --
 
 --
--- Constraints for table `scores`
+-- Contraintes pour la table `scores`
 --
 ALTER TABLE `scores`
   ADD CONSTRAINT `scores_ibfk_1` FOREIGN KEY (`user`) REFERENCES `users` (`id`),
   ADD CONSTRAINT `scores_ibfk_2` FOREIGN KEY (`lvl`) REFERENCES `levels` (`lvl_id`);
 
 --
--- Constraints for table `user_made_lvls`
+-- Contraintes pour la table `user_made_lvls`
 --
 ALTER TABLE `user_made_lvls`
   ADD CONSTRAINT `user_made_lvls_ibfk_1` FOREIGN KEY (`creator_id`) REFERENCES `users` (`id`);

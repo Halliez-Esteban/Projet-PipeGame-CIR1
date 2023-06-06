@@ -213,7 +213,7 @@ for(let i = 0; i < cases5.length; i++){
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
-                        if(src == "pictures/rail_droit.png"){
+                        if(src === "pictures/rail_droit.png"){
                             submittedGrid[coordX][coordY] = "F";
                         }
                         else{
@@ -223,7 +223,7 @@ for(let i = 0; i < cases5.length; i++){
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
-                        if(src == "pictures/rail_droit.png"){
+                        if(src === "pictures/rail_droit.png"){
                             submittedGrid[coordX][coordY] = "E";
                         }
                         else{
@@ -232,7 +232,7 @@ for(let i = 0; i < cases5.length; i++){
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
-                        if(src == "pictures/rail_droit.png"){
+                        if(src === "pictures/rail_droit.png"){
                             submittedGrid[coordX][coordY] = "F";
                         }
                         else{
@@ -241,7 +241,7 @@ for(let i = 0; i < cases5.length; i++){
                     }
                     else{
                         image.classList.add("rotate1");
-                        if(src == "pictures/rail_droit.png"){
+                        if(src === "pictures/rail_droit.png"){
                             submittedGrid[coordX][coordY] = "E";
                         }
                         else{
@@ -261,8 +261,8 @@ for(let i = 0; i < cases5.length; i++){
                     }
                 }
                 cases5[i].appendChild(image);
-                tileCount++;
                 submittedGrid[coordX][coordY] = "F";
+                tileCount++;
                 gridCleared = false;
                 if(tileCount === 25){
                     buttonsubmit.removeAttribute("disabled");
@@ -279,8 +279,8 @@ for(let i = 0; i < cases5.length; i++){
                     }
                 }
                 cases5[i].appendChild(image);
-                tileCount++;
                 submittedGrid[coordX][coordY] = "J";
+                tileCount++;
                 gridCleared = false;
                 if(tileCount === 25){
                     buttonsubmit.removeAttribute("disabled");
@@ -298,7 +298,7 @@ for(let i = 0; i < cases7.length; i++){
             if(rotationMode){
                 if(cases7[i].children !== null){
                     let image = cases7[i].firstChild;
-                    let src = image.getattribute("src");
+                    let src = image.getAttribute("src");
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
@@ -382,8 +382,8 @@ for(let i = 0; i < cases7.length; i++){
 for(let i = 0; i < cases9.length; i++){
     cases9[i].addEventListener("click", ()=>{
         if(activeGrid === grid9){
-            let coordX = Math.trunc(i/9)
-            let coordY = i%9
+            let coordX = Math.trunc(i/9);
+            let coordY = i%9;
             if(rotationMode){
                 if(cases9[i].children !== null){
                     let image = cases9[i].firstChild;
@@ -661,21 +661,21 @@ buttonsubmit.addEventListener("click", ()=>{
     if(activeGrid === grid5){
         let caseDebut = submittedGrid[0][0];
         let caseFin = submittedGrid[4][4];
-        if(caseDebut == "F" || caseDebut == "G"){
+        if(caseDebut === "F" || caseDebut === "G"){
             submittedGrid[0][0] = "A";
         }
-        else if(caseDebut == "E" || caseDebut == "I"){
+        else if(caseDebut === "I" || caseDebut === "E"){
             submittedGrid[0][0] = "D";
         }
-        if(caseFin == "G" || caseDebut == "E"){
+        if(caseFin === "G" || caseFin === "E"){
             submittedGrid[4][4] = "B";
         }
-        else if(caseFin == "F" || caseFin == "I"){
+        else if(caseFin === "F" || caseFin === "I"){
             submittedGrid[4][4] = "C";
         }
-        alert("Your level will be submitted soon.");
+        alert("Your level will soon be submitted");
     }
     else{
-        alert('Not supported for now.')
+        alert("Not supported for now");
     }
 })

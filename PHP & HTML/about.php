@@ -78,7 +78,7 @@
                 <div class="card">
                     <div class="card-inner">
                         <div class="front">
-                            <img src="pictures/Anthony.jpg" class="pic">
+                            <img src="pictures/Anthony.jpeg" class="pic">
                         </div>
                         <div class="back">
                             <img src="pictures/daphne.png" class="pic">

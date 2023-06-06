@@ -1,6 +1,3 @@
-<?php
-session_start();
-?>
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -8,12 +5,20 @@ session_start();
         <link href="CSS/game.css" rel="stylesheet">
         <title>MayneKraft 2.0</title>
         <script src="demo.js" defer></script>
-        <!DOCTYPE html>
     </head>
+    <?php if (isset($error)): ?>
+        <div class="error"><?php echo $error; ?></div>
+    <?php endif; ?>
+    <?php
+	    require("conn_bdd.php");
+	    session_start();
+    ?>
+
     <body>
         <header>
-            <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
+            <a href="game.php"><img id="Titre" src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             
+            <div id="nav">
             <nav>
                 <ul>
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
@@ -30,45 +35,49 @@ session_start();
                     <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
             </nav>  
+            </div>
         </header>
         <main>
-            <section class="game">
-                <?php
-                    $output=NULL;
-                    $output=exec('C:\Users\Admin\source\repos\projet-final-CIR1\x64\Niveau Test\projet final CIR1.exe');
-                    echo $output;
-                ?>
-                <img src="pictures/redrail.png" class="railentry" alt="railentry">
-                <img src="pictures/redrail.png" class="railentry" alt="railentry">
-                <div class="demogrid" id="demogrid">
-                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
-                    <a class="case"><img src="pictures/rail_droit.png"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate2"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
-                    <a class="case"><img src="pictures/rail_droit.png"></a>
-                    <a class="case"><img src="pictures/rail_droit.png"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
-                    <a class="case"><img src="pictures/rail_droit.png"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png"></a>
-                    <a class="case"><img src="pictures/rail_droit.png" class="rotate3"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png"class="rotate2"></a>
-                    <a class="case"><img src="pictures/rail_droit.png"></a>
-                    <a class="case"><img src="pictures/rail_droit.png"></a>
-                    <a class="case"><img src="pictures/rail_droit.png" class="rotate1"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png"></a>
-                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
-                    <a class="case"><img src="pictures/rail_droit.png"></a>
-                    <a class="case"><img src="pictures/rail_droit.png" class="rotate1"></a>
-                    <a class="case"><img src="pictures/rail_droit.png"></a>
-                    <a class="case"><img src="pictures/rail_droit.png"></a>
-                </div>
-                <img src="pictures/portail.png" class="exit" alt="entry">
-            </section>
+            <div class="gameselect">
+                <form method="post" action="">
+                    <input type="submit" name="levelsAdmin" id="levelA" value="Choose in Game Levels">
+                    <input type="submit" name="levelsCommunity" id="levelC" value="Choose in Community Levels">
+                    <input type="submit" name="levelsRandom" id="levelR" value="Play a random Game">
+                </form>
+            </div>
+            <?php
+            if(isset($_POST["levelsAdmin"])){
+                $requete="SELECT * FROM levels"; //récupération des niveaux admins
+                $resultat   =$conn->query($requete);
+                if(mysqli_num_rows($resultat) > 0){                    
+                echo'<div class="test">';
+                var_dump($resultat);
+                echo '</div>';
+                /*while($ligne = $resultat->mysqli_fetch_assoc($resultat)){
+                    echo'<div id="test"> <form method="post" action="">
+                    <input type="submit" name="level'.$ligne->level_id.'" id="level'.$ligne->level_id.'" value="'.$ligne->level_name.'">
+                    </form> </div>';
+                }*/
+
+            }
+            else{
+                echo "<div id='test'> Erreur de requête ";
+                var_dump($resultat);
+                echo '</div>';
+            }
+        }
+            if(isset($_POST["levelsCommunity"])){
+                echo "test";
+            }
+            if(isset($_POST["levelsRandom"])){
+                echo'<section class="levelsRandom">
+                <form method="post" action="">
+                    <input type="submit" name="easy" id="easy" value="Easy">
+                    <input type="submit" name="medium" id="medium" value="Medium">
+                    <input type="submit" name="hard" id="hard" value="Hard">
+                </form>';
+            }
+            ?>
 
             <section class="menu">
                 <form method="post" action="">
