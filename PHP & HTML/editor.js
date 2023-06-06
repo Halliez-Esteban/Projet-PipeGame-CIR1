@@ -23,10 +23,6 @@ let gridactive = false;
 let activeGrid = null;
 let gridCleared = true;
 let rotationMode = false;
-let submitting = false;
-
-let entrySelected = false;
-let exitSelected = false;
 
 let cases5 = grid5.children;
 let cases7 = grid7.children;
@@ -210,134 +206,14 @@ for(let i = 0; i < cases5.length; i++){
         if(activeGrid === grid5){
             let coordX = Math.trunc(i/5);
             let coordY = i%5;
-            if(submitting){
-                if(!entrySelected && !exitSelected){
-                    let image = cases5[i].firstChild
-                    if(image.src === "pictures/rail_droit.png"){
-                        if(image.classList.contains("rotate1") || image.classList.contains("rotate3")){
-                            if(coordY === 0){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordY === 4){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                        }
-                        else{
-                            if(coordX === 0){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                            else if(coordX === 4){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                        }
-                    }
-                    else if(image.src === "pictures/rail_courbe.png"){
-                        if(image.classList.contains("rotate1")){
-                            if(coordY === 4 && coordX !== 4){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else if(coordX === 4 && coordY !== 4){
-                                submittedGrid[coordX][coordY] = "C"
-                            }
-                        }
-                        else if(image.classList.contains("rotate2")){
-                            if(coordY === 0 && coordX !== 4){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordX === 4 && coordY !== 0){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                        }
-                        else if(image.classList.contains("rotate3")){
-                            if(coordY === 0 && coordX !== 0){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordX === 0 && coordY !== 0){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                        }
-                        else{
-                            if(coordY === 4 && coordX !== 0){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else if(coordX === 0 && coordY !== 4){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                        }
-                    }
-                    cases5[i].classList.add("entry");
-                    entrySelected = true;
-                    cases5[i].setAttribute("disabled");
-                    alert("Now choose an exit");
-                }
-                else if(entrySelected && !exitSelected){
-                    let image = cases5[i].firstChild
-                    if(image.src == "pictures/rail_droit.png"){
-                        if(image.classList.contains("rotate1") || image.classList.contains("rotate3")){
-                            if(coordY === 0){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordY === 4){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                        }
-                        else{
-                            if(coordX === 0){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                            else if(coordX === 4){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                        }
-                    }
-                    else if(image.src == "pcitures/rail_courbe.png"){
-                        if(image.classList.contains("rotate1")){
-                            if(coordY === 4 && coordX !== 4){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else if(coordX === 4 && coordY !== 4){
-                                submittedGrid[coordX][coordY] = "C"
-                            }
-                        }
-                        else if(image.classList.contains("rotate2")){
-                            if(coordY === 0 && coordX !== 4){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordX === 4 && coordY !== 0){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                        }
-                        else if(image.classList.contains("rotate3")){
-                            if(coordY === 0 && coordX !== 0){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordX === 0 && coordY !== 0){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                        }
-                        else{
-                            if(coordY === 4 && coordX !== 0){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else if(coordX === 0 && coordY !== 4){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                        }
-                    }
-                    cases5[i].classList.add("exit");
-                    exitSelected = true;
-                    buttonsubmit.removeAttribute("disabled");
-                    cases5.setAttribute("disabled");
-                }
-            }
-            else if(rotationMode){
+            if(rotationMode){
                 if(cases5[i].children !== null){
                     let image = cases5[i].firstChild;
-                    let src = image.src;
+                    let src = image.getAttribute("src");
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
-                        if(src === "pictures/rail_droit.png"){
+                        if(src == "pictures/rail_droit.png"){
                             submittedGrid[coordX][coordY] = "F";
                         }
                         else{
@@ -347,7 +223,7 @@ for(let i = 0; i < cases5.length; i++){
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
-                        if(src === "pictures/rail_droit.png"){
+                        if(src == "pictures/rail_droit.png"){
                             submittedGrid[coordX][coordY] = "E";
                         }
                         else{
@@ -356,7 +232,7 @@ for(let i = 0; i < cases5.length; i++){
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
-                        if(src === "pictures/rail_droit.png"){
+                        if(src == "pictures/rail_droit.png"){
                             submittedGrid[coordX][coordY] = "F";
                         }
                         else{
@@ -365,7 +241,7 @@ for(let i = 0; i < cases5.length; i++){
                     }
                     else{
                         image.classList.add("rotate1");
-                        if(src === "pictures/rail_droit.png"){
+                        if(src == "pictures/rail_droit.png"){
                             submittedGrid[coordX][coordY] = "E";
                         }
                         else{
@@ -385,8 +261,8 @@ for(let i = 0; i < cases5.length; i++){
                     }
                 }
                 cases5[i].appendChild(image);
-                submittedGrid[coordX][coordY] = "F";
                 tileCount++;
+                submittedGrid[coordX][coordY] = "F";
                 gridCleared = false;
                 if(tileCount === 25){
                     buttonsubmit.removeAttribute("disabled");
@@ -403,8 +279,8 @@ for(let i = 0; i < cases5.length; i++){
                     }
                 }
                 cases5[i].appendChild(image);
-                submittedGrid[coordX][coordY] = "J";
                 tileCount++;
+                submittedGrid[coordX][coordY] = "J";
                 gridCleared = false;
                 if(tileCount === 25){
                     buttonsubmit.removeAttribute("disabled");
@@ -419,176 +295,10 @@ for(let i = 0; i < cases7.length; i++){
         if(activeGrid === grid7){
             let coordX = Math.trunc(i/7);
             let coordY = i%7;
-            if(submitting){
-                if(!entrySelected && !exitSelected){
-                    if(cases7[i].firstChild.src === "pictures/eau_droit.png"){
-                        if(cases7[i].firstChild.classList.contains("rotate1") || cases7[i].firstChild.classList.contains("rotate3")){
-                            if(coordY === 0){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordY === 6){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else{
-                                alert("This entry isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else{
-                            if(coordX === 0){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                            else if(coordX === 6){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                            else{
-                                alert("This entry isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                    }
-                    else if(cases7[i].firstChild.src === "pictures/eau_courbe.png"){
-                        if(cases7[i].firstChild.classList.contains("rotate1")){
-                            if(coordY === 6 && coordX !== 6){
-                                submittedGrid[coordX][coordY] = "B"
-                            }
-                            else if(coordX === 6 && coordY !== 6){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                            else{
-                                alert("This entry isn't valid, please choose another one");
-                                return
-                            }
-                        }
-                        else if(cases7[i].firstChild.classList.contains("rotate2")){
-                            if(coordY === 0 && coordX !== 6){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordX === 6 && coordY !== 0){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                            else{
-                                alert("This entry isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else if(cases7[i].firstChild.classList.contains("rotate3")){
-                            if(coordY === 0 && coordX !== 0){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordX === 0 && coordY !== 0){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                            else{
-                                alert("This entry isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else{
-                            if(coordY === 6 && coordX !== 0){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else if(coordX === 0 && coordY !== 6){
-                                submittedGrid[coordX][coordY] ="A";
-                            }
-                            else{
-                                alert("This entry isn't valid, please choose another one");
-                                return
-                            }
-                        }
-                    }
-                    cases7[i].classList.add("entry");
-                    entrySelected = true;
-                    cases7[i].setAttribute("disabled");
-                    alert("Now choose an exit");
-                }
-                else if(entrySelected && !exitSelected){
-                    if(cases7[i].firstChild.src === "pictures/eau_droit.png"){
-                        if(cases7[i].firstChild.classList.contains("rotate1") || cases7[i].firstChild.classList.contains("rotate3")){
-                            if(coordY === 0){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordY === 6){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else{
-                                alert("This exit isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else{
-                            if(coordX === 0){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                            else if(coordX === 6){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                            else{
-                                alert("This exit isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                    }
-                    else if(cases7[i].firstChild.src === "pictures/eau_courbe.png"){
-                        if(cases7[i].firstChild.classList.contains("rotate1")){
-                            if(coordY === 6 && coordX !== 6){
-                                submittedGrid[coordX][coordY] = "B"
-                            }
-                            else if(coordX === 6 && coordY !== 6){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                            else{
-                                alert("This exit isn't valid, please choose another one");
-                                return
-                            }
-                        }
-                        else if(cases7[i].firstChild.classList.contains("rotate2")){
-                            if(coordY === 0 && coordX !== 6){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordX === 6 && coordY !== 0){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                            else{
-                                alert("This exit isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else if(cases7[i].firstChild.classList.contains("rotate3")){
-                            if(coordY === 0 && coordX !== 0){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordX === 0 && coordY !== 0){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                            else{
-                                alert("This exit isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else{
-                            if(coordY === 6 && coordX !== 0){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else if(coordX === 0 && coordY !== 6){
-                                submittedGrid[coordX][coordY] ="A";
-                            }
-                            else{
-                                alert("This exit isn't valid, please choose another one");
-                                return
-                            }
-                        }
-                    }
-                    cases7[i].classList.add("exit");
-                    exitSelected = true;
-                    cases7.setAttribute("disabled");
-                    buttonsubmit.removeAttribute("disabled");
-                }
-            }
-            else if(rotationMode){
+            if(rotationMode){
                 if(cases7[i].children !== null){
                     let image = cases7[i].firstChild;
-                    let src = image.src;
+                    let src = image.getattribute("src");
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
@@ -672,178 +382,12 @@ for(let i = 0; i < cases7.length; i++){
 for(let i = 0; i < cases9.length; i++){
     cases9[i].addEventListener("click", ()=>{
         if(activeGrid === grid9){
-            let coordX = Math.trunc(i/9);
-            let coordY = i%9;
-            if(submitting){
-                if(!entrySelected && !exitSelected){
-                    if(cases9[i].firstChild.src === "pictures/redstone_droit.png"){
-                        if(cases9[i].firstChild.classList.contains("rotate1") || cases9[i].firstChild.classList.contains("rotate3")){
-                            if(coordY === 0){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordY === 8){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else{
-                                alert("This entry isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else{
-                            if(coordX === 0){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                            else if(coordX === 8){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                            else{
-                                alert("This entry isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                    }
-                    else if(cases9[i].firstChild.src === "pictures/redstone_courbe.png"){
-                        if(cases9[i].firstChild.classList.contains("rotate1")){
-                            if(coordY === 8 && coordX !== 8){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else if(coordX === 8 && coordY !== 8){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                            else{
-                                alert("This entry isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else if(cases9[i].firstChild.classList.contains("rotate2")){
-                            if(coordY === 0 && coordX !== 8){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordX === 8 && coordY !== 0){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                            else{
-                                alert("This entry isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else if(cases9[i].firstChild.classList.contains("rotate3")){
-                            if(coordY === 0 && coordX !== 0){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordX === 0 && coordY !== 0){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                            else{
-                                alert("This entry isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else{
-                            if(coordY === 8 && coordX !== 0){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else if(coordX === 0 && coordY !== 8){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                            else{
-                                alert("This entry isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                    }
-                    cases9[i].classList.add("entry");
-                    cases9[i].setAttribute("disabled");
-                    entrySelected = true;
-                    alert("Now choose an exit");
-                }
-                else if(entrySelected && !exitSelected){
-                    if(cases9[i].firstChild.src === "pictures/redstone_droit.png"){
-                        if(cases9[i].firstChild.classList.contains("rotate1") || cases9[i].firstChild.classList.contains("rotate3")){
-                            if(coordY === 0){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordY === 8){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else{
-                                alert("This exit isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else{
-                            if(coordX === 0){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                            else if(coordX === 8){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                            else{
-                                alert("This exit isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                    }
-                    else if(cases9[i].firstChild.src === "pictures/redstone_courbe.png"){
-                        if(cases9[i].firstChild.classList.contains("rotate1")){
-                            if(coordY === 8 && coordX !== 8){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else if(coordX === 8 && coordY !== 8){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                            else{
-                                alert("This exit isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else if(cases9[i].firstChild.classList.contains("rotate2")){
-                            if(coordY === 0 && coordX !== 8){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordX === 8 && coordY !== 0){
-                                submittedGrid[coordX][coordY] = "C";
-                            }
-                            else{
-                                alert("This exit isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else if(cases9[i].firstChild.classList.contains("rotate3")){
-                            if(coordY === 0 && coordX !== 0){
-                                submittedGrid[coordX][coordY] = "D";
-                            }
-                            else if(coordX === 0 && coordY !== 0){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                            else{
-                                alert("This exit isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                        else{
-                            if(coordY === 8 && coordX !== 0){
-                                submittedGrid[coordX][coordY] = "B";
-                            }
-                            else if(coordX === 0 && coordY !== 8){
-                                submittedGrid[coordX][coordY] = "A";
-                            }
-                            else{
-                                alert("This exit isn't valid, please choose another one");
-                                return;
-                            }
-                        }
-                    }
-                    cases9[i].classList.add("exit");
-                    cases9.setAttribute("disabled");
-                    exitSelected = true;
-                    buttonsubmit.removeAttribute("disabled");
-                }
-            }
+            let coordX = Math.trunc(i/9)
+            let coordY = i%9
             if(rotationMode){
                 if(cases9[i].children !== null){
                     let image = cases9[i].firstChild;
-                    let src = image.src;
+                    let src = image.getAttribute("src");
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
@@ -1114,40 +658,24 @@ buttonCancel.addEventListener("click", ()=>{
 })
 
 buttonsubmit.addEventListener("click", ()=>{
-    if(!submitting){
-        submitting = true;
-        buttonCancel.setAttribute("disabled", "true");
-        buttonclear.setAttribute("disabled", "true");
-        buttonrotate.setAttribute("disabled", "true");
-        if(activeGrid === grid5){
-            button5.setAttribute("disabled", "true");
-            buttonrails.classList.remove("selected");
-            buttonrailt.classList.remove("selected");
-            buttonrails.setAttribute("disabled", "true");
-            buttonrailt.setAttribute("disabled", "true");
-            alert("Choose an entry for your level");
-            buttonsubmit.setAttribute("disabled", "true");
+    if(activeGrid === grid5){
+        let caseDebut = submittedGrid[0][0];
+        let caseFin = submittedGrid[4][4];
+        if(caseDebut == "F" || caseDebut == "G"){
+            submittedGrid[0][0] = "A";
         }
-        else if(activeGrid === grid7){
-            button7.setAttribute("disabled", "true");
-            buttonwaters.classList.remove("selected");
-            buttonwatert.classList.remove("selected");
-            buttonwaters.setAttribute("disabled", "true");
-            buttonwatert.setAttribute("disabled", "true");
-            alert("Choose an entry for your level");
-            buttonsubmit.setAttribute("disabled", "true");
+        else if(caseDebut == "E" || caseDebut == "I"){
+            submittedGrid[0][0] = "D";
         }
-        else if(activeGrid === grid9){
-            button9.setAttribute("disabled", "true");
-            buttonreds.classList.remove("selected");
-            buttonredt.classList.remove("selected");
-            buttonreds.setAttribute("disabled", "true");
-            buttonredt.setAttribute("disabled", "true");
-            alert("Choose an entry for your level");
-            buttonsubmit.setAttribute("disabled", "true");
+        if(caseFin == "G" || caseDebut == "E"){
+            submittedGrid[4][4] = "B";
         }
+        else if(caseFin == "F" || caseFin == "I"){
+            submittedGrid[4][4] = "C";
+        }
+        alert("Your level will be submitted soon.");
     }
     else{
-        alert(submittedGrid);
+        alert('Not supported for now.')
     }
 })

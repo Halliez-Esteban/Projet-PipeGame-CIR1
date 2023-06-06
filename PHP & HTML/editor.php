@@ -35,6 +35,7 @@ session_start();
         <main>
             <div class="grids" id="gridcontain">
             <div id="grid5" hidden>
+                <a class="case entry" hidden></a>
                 <a class="case" hidden></a>
                 <a class="case" hidden></a>
                 <a class="case" hidden></a>
@@ -58,10 +59,10 @@ session_start();
                 <a class="case" hidden></a>
                 <a class="case" hidden></a>
                 <a class="case" hidden></a>
-                <a class="case" hidden></a>
-                <a class="case" hidden></a>
+                <a class="case exit" hidden></a>
             </div>
             <div id="grid7" hidden>
+                <a class="case entry" hidden></a>
                 <a class="case" hidden></a>
                 <a class="case" hidden></a>
                 <a class="case" hidden></a>
@@ -109,10 +110,10 @@ session_start();
                 <a class="case" hidden></a>
                 <a class="case" hidden></a>
                 <a class="case" hidden></a>
-                <a class="case" hidden></a>
-                <a class="case" hidden></a>
+                <a class="case exit" hidden></a>
             </div>
             <div id="grid9" hidden>
+                <a class="case entry" hidden></a>
                 <a class="case" hidden></a>
                 <a class="case" hidden></a>
                 <a class="case" hidden></a>
@@ -192,8 +193,7 @@ session_start();
                 <a class="case" hidden></a>
                 <a class="case" hidden></a>
                 <a class="case" hidden></a>
-                <a class="case" hidden></a>
-                <a class="case" hidden></a>
+                <a class="case exit" hidden></a>
             </div>
             </div>
             <div class="tools">
