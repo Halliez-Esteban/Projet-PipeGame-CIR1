@@ -72,16 +72,9 @@
             if(isset($_POST["levelsRandom"])){
                 echo'<section class="levelsRandom">
                 <form method="post" action="">
-                    <input type="submit" name="level21" id="level21" value="Level 21">
-                    <input type="submit" name="level22" id="level22" value="Level 22">
-                    <input type="submit" name="level23" id="level23" value="Level 23">
-                    <input type="submit" name="level24" id="level24" value="Level 24">
-                    <input type="submit" name="level25" id="level25" value="Level 25">
-                    <input type="submit" name="level26" id="level26" value="Level 26">
-                    <input type="submit" name="level27" id="level27" value="Level 27">
-                    <input type="submit" name="level28" id="level28" value="Level 28">
-                    <input type="submit" name="level29" id="level29" value="Level 29">
-                    <input type="submit" name="level30" id="level30" value="Level 30">
+                    <input type="submit" name="easy" id="easy" value="Easy">
+                    <input type="submit" name="medium" id="medium" value="Medium">
+                    <input type="submit" name="hard" id="hard" value="Hard">
                 </form>';
             }
             ?>

@@ -12,7 +12,7 @@ body {
     background-color:white;
     font-family: 'Minecraft',sans-serif;
     font-size: 10px;
-}
+  }
 
 main {
   position:relative;
@@ -27,6 +27,9 @@ h1 {
   font-family: georgia;
   font-weight: bold;
   color: white;
+}
+
+h1 {
   left: 50px;
   font-size: 19px;
 }
@@ -49,7 +52,6 @@ header {
 header>#Titre{
   position:absolute;
 }
-
 main>#creeper{
   position: absolute;
   top: 31%;
@@ -206,7 +208,7 @@ footer .contacter p {
       "accueil"
       "footer";
     grid-template-columns: 100%;
-    grid-template-rows: 30px auto 290px;
+    grid-template-rows: 30px auto 250px;
   }
 
   #background-image{
@@ -228,8 +230,6 @@ footer .contacter p {
     height:90px;
     width:800px;
     margin-top:90px;
-    left: 50%; /* à 50%/50% du parent référent */
-    transform: translate(-50%);
   }
 
   .accueil,
@@ -310,8 +310,6 @@ footer .contacter p {
     height:50px;
     width:400px;
     margin-top:50px;
-    left: 50%; /* à 50%/50% du parent référent */
-    transform: translate(-50%);
   }
 
   main{
@@ -376,7 +374,7 @@ footer .contacter p {
       "accueil"
       "footer";
     grid-template-columns: 100%;
-    grid-template-rows: auto 250px;
+    grid-template-rows: 400px 250px;
   }
 
   #background-video{
@@ -391,8 +389,8 @@ footer .contacter p {
   header {
     position: fixed;
     background-color: rgb(0, 0, 0, 0.7);
-    width: 290px;
-    height: 30px;
+    width: 90px;
+    height: 140px;
     z-index: 1000;
     left:10px;
     top:10px;
@@ -408,7 +406,9 @@ footer .contacter p {
   }
 
   main>#Titre{
-    display:none;
+    height:50px;
+    width:400px;
+    margin-top:50px;
   }
 
   .accueil,
@@ -416,11 +416,9 @@ footer .contacter p {
   .theme,
   .login,
   .who {
-    display:inline;
+    display:block;
     font-size: 12px;
-    border-bottom:1.5px solid white;
-    line-height:20px;
-    padding: 2px;
+    line-height:13px;
   }
 
   .log, .signin, .guest {
@@ -430,15 +428,15 @@ footer .contacter p {
    }
 
    .log{
-    margin-top:200px;
+    margin-top:150px;
   }
   
   .signin{
-    margin-top:275px;
+    margin-top:200px;
   }
   
   .guest{
-    margin-top:350px;
+    margin-top:250px;
   }
 
   footer div h2 {

@@ -6,7 +6,6 @@
 
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
         <link href = "CSS/accueil.css" rel="stylesheet">  
         <title>MayneKraft 2.0</title>
     </head>

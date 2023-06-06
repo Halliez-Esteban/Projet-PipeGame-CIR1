@@ -14,7 +14,7 @@
                 <ul>
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
                     <li><a class="score" href="score.php">SCORE</a></li>
-                    <li><a class="theme" href="editor.php">EDITOR</a> </li>
+                    <li><a class="theme" href="theme.php">THEME</a> </li>
                     <?php
                     if(isset($_SESSION["login"])){
                         echo'<li><a class="login" href="logout.php">LOGOUT</a></li>';
@@ -78,7 +78,7 @@
                 <div class="card">
                     <div class="card-inner">
                         <div class="front">
-                            <img src="pictures/Anthony.jpg" class="pic">
+                            <img src="pictures/Anthony.jpeg" class="pic">
                         </div>
                         <div class="back">
                             <img src="pictures/daphne.png" class="pic">
