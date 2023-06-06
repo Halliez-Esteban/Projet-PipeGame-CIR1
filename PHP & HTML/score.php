@@ -1,3 +1,7 @@
+<?php
+session_start();
+require("conn_bdd.php");
+?>
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -30,38 +34,22 @@
             </div>
         </header>
         <main>
-        <?php
-// Connexion à la base de données
-            $servername = "localhost";
-            $username = ;
-            $password = ;
-            $dbname = "bdd_projet_final";
-
-            $conn = new mysqli($servername, $username, $password, $dbname);
-
-// Vérifier la connexion
-            if ($conn->connect_error) {
-                die("Échec de la connexion : " . $conn->connect_error);
-            }
-        ?>
-
-            <center>
-                <div id="table">
+         <div id="table">
                     <h3>scoreboard</h3>
                     <table>
                         <tr>
                             <th>Level</th>
                                 <?php
                                 $sql = "SELECT lvl_name FROM levels";
-                                $result = $conn->query($sql);
+                                $result = $mysqli->query($sql);
                                 
                                 // Vérifier si des résultats ont été trouvés
-                                if ($result->num_rows > 0) {
+                                if ("SELECT COUNT(*) FROM levels" > 0) {
                                     // Parcourir les résultats et afficher les noms des niveaux
                                     while ($row = $result->fetch_assoc()) {
                                         echo $row["lvl_name"] . "<br>";
                                     }
-                                } else {
+                                    } else {
                                     echo "Aucun niveau trouvé.";
                                 }
                                 ?>
@@ -71,8 +59,6 @@
                         </tr>
                     </table>
                 </div>
-            </center>
-
             <img src="pictures/bg-image.jpg" id="background-image" alt="bg-image">
             <video id="background-video" autoplay loop muted>
                 <source src="pictures/Background_video.mp4" type="video/mp4">
