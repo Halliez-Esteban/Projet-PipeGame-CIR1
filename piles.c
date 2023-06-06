@@ -10,7 +10,6 @@ void NewStack(Stack**stack, int initialStackSize) {
 	*stack= (Stack*) malloc(sizeof(Stack));
 	if(*stack!= NULL) {
 		// allocation du tableau de données
-		(*stack)->tab = (Pipe*)malloc(sizeof(Pipe)*initialStackSize);
 		if(((*stack)->tab) != NULL) {
 			// initialisation des paramètres de la pile
 			(*stack)->stackMaxSize = initialStackSize;
@@ -32,7 +31,7 @@ bool isStackEmpty(Stack*stack) {
 // pousse une valeur sur la pile
 int push(Stack* stack, Pipe *pipe) {
 	if(!isStackFull(stack)) {
-		stack->tab[stack->stackNbElemts] = *pipe;
+		stack->tab[stack->stackNbElemts] = pipe;
 		stack->stackNbElemts++;
 		return(0);
 	}
@@ -42,7 +41,10 @@ int push(Stack* stack, Pipe *pipe) {
 }
 // récupère la valeur au sommet de la pile
 int pull(Stack*stack, Pipe* pipe) { //Corriger fonction pull
-	*pipe = stack->tab[stack->stackNbElemts];
+	if (stack->stackNbElemts == 0) {
+		return EXIT_FAILURE;
+	}
+	pipe = stack->tab[stack->stackNbElemts];
 	Pipe* tmp = InitPipe();
 	tmp->direction[0] = -1;
 	tmp->direction[1] = -1;
@@ -55,9 +57,9 @@ int pull(Stack*stack, Pipe* pipe) { //Corriger fonction pull
 	tmp->previous[3] = -1;
 	tmp->x = -1;
 	tmp->y = -1;
-	stack->tab[stack->stackNbElemts]=*tmp;
+	stack->tab[stack->stackNbElemts]=tmp;
 	stack->stackNbElemts--;
-	if (&stack->tab[stack->stackNbElemts+1] == tmp) {
+	if (stack->tab[stack->stackNbElemts+1] == tmp) {
 		return(EXIT_SUCCESS);
 	}
 	return(EXIT_FAILURE);
@@ -65,7 +67,7 @@ int pull(Stack*stack, Pipe* pipe) { //Corriger fonction pull
 
 int peek(Stack* stack, Pipe* pipe) {
 	if (!isStackEmpty(stack)) {
-		*pipe = stack->tab[stack->stackNbElemts];
+		*pipe =*stack->tab[stack->stackNbElemts];
 		if (pipe == &stack->tab[stack->stackNbElemts]) {
 			printf("La valeur sortante de la pile est le tuyau en [%d;%d] .", pipe->x,pipe->y);
 			return(EXIT_SUCCESS);
