@@ -2,7 +2,6 @@
 <html lang="fr">
     <head>
         <meta charset="utf-8">
-        <link href="CSS/select.css" rel="stylesheet">
         <title>MayneKraft 2.0</title>
         <script src="demo.js" defer></script>
     </head>
@@ -64,12 +63,13 @@
                     echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
                     echo "</form>";
                     echo "</div>";
+                    setcookie("mode", "admin", time()+3600, "/");
             }
                 if(isset($_POST["easy"])) $difficulty="easy";
                 if(isset($_POST["medium"])) $difficulty="medium";
                 if(isset($_POST["hard"])) $difficulty="hard";
 
-            if(isset($difficulty)){ 
+            if(isset($difficulty) && (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="admin")){
                 $requete="SELECT * FROM levels WHERE difficulty = '$difficulty'"; //récupération des niveaux admins
                 $resultat=$conn->query($requete);
                 if(mysqli_num_rows($resultat) > 0){
@@ -104,12 +104,14 @@
                 echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
                 echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
                 echo "</form>";
+                setcookie("mode", "community", time()+3600, "/");
+
         }
             if(isset($_POST["easy"])) $difficulty="easy";
             if(isset($_POST["medium"])) $difficulty="medium";
             if(isset($_POST["hard"])) $difficulty="hard";
-
-        if(isset($difficulty)){
+            
+        if(isset($difficulty) &&(isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="community")){
             $requete="SELECT * FROM user_made_lvls WHERE difficulty = '$difficulty'"; //récupération des niveaux admins
             $resultat =$conn->query($requete);
             if(mysqli_num_rows($resultat) > 0){
