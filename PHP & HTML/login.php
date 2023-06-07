@@ -23,7 +23,7 @@
             echo"Name or password incorrect, please try again.";
         }
         }
-        header("Location:game.php");
+        header("Location:accueil.php");
     }else{
         header("Location:login_form.php");
     }

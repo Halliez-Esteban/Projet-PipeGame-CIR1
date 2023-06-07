@@ -30,7 +30,10 @@
             $passwd = password_hash($passwd,PASSWORD_DEFAULT);
             $reqSQL="INSERT INTO users(name,passwd,last_lvl_reached) VALUES ('$name','$passwd', 1)";
             $req = $conn->query($reqSQL);
-            header("Location:game.php");
+            $_SESSION["name"]=$_POST['name'];
+            $_SESSION["id"]=$row["id"];
+            $_SESSION["last_lvl_reached"]=$row["last_lvl_reached"];        
+            header("Location:accueil.php");
         }
         else{
             echo"The passwords doesn't match, please try again.";
