@@ -95,7 +95,7 @@
                             <img src="pictures/notch.png" class="pic">
                         </div>
                     </div>
-                    <h2>"Vous êtes des gens mauvais et je suis un gens bon" <br>Cyriaque</h2>
+                    <h2>"Vous êtes des gens mauvais et je suis un jambon" <br>Cyriaque</h2>
                 </div>
             </div>
         </main>
