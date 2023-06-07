@@ -20,7 +20,7 @@ body {
     "accueil"
     "footer";
   grid-template-columns: 100%;
-  grid-template-rows: 30px auto 250px;
+  grid-template-rows: 30px auto 290px;
 }
 
 header {
@@ -126,6 +126,13 @@ position:relative;
 height:97.5px;
 width:97.5px;
 top:400px;
+}
+
+.game{
+  background-image: url(../pictures/charbon.jpg);
+  width:70%;
+  height:100%;
+  float:left;
 }
 
 .gameselect{

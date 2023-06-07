@@ -45,7 +45,7 @@
             else{
                 echo "<a href='login_form.php' class='log'>Login</a>";
                 echo "<a href='form.php' id='signin' class='signin'>Sign in</a>";
-                echo "<a href='game.php' class='guest'>Play as a guest</a>";
+                echo "<a href='selection.php' class='guest'>Play as a guest</a>";
             }
             ?>
 

@@ -1,0 +1,206 @@
+*{
+    margin: 0;
+    padding: 0;
+  }
+  
+  @font-face {
+  font-family: 'Minecraft';
+  src: url('../fonts/Minecraft.otf') format('truetype');
+  }
+  
+  body {
+    background-color:white;
+    font-family: 'Minecraft',sans-serif;
+    font-size: 10px;
+    overflow-x: hidden;
+    display:grid;
+    grid-template-areas:
+      "header"
+      "accueil"
+      "footer";
+    grid-template-columns: 100%;
+    grid-template-rows: 30px auto 290px;
+  }
+  
+  header {
+  position: sticky;
+  display: inline;
+  height: 100%;
+  width: calc(100% - 30px);
+  top: 0;
+  z-index: 100;
+  grid-area: header;
+  background-image: url(../pictures/grass.png);
+  padding: 15px;
+  opacity: 1;
+  border-bottom: 2px solid black;
+  }
+  
+  main {
+  position:relative;
+  background-color:black;
+  margin-top:30px;
+  grid-area: accueil;
+  }
+  
+  header>a{
+  position:absolute;
+  height:25px;
+  width:200px;
+  left:20px;
+  top:20px;
+  color:white;
+  z-index:1000;
+  }
+  
+  #Titre{
+  height:100%;
+  width:100%;
+  }
+  
+  header nav{
+  display: block;
+  text-align:center;
+  position: relative;
+  bottom: -8px;
+  }
+  
+  .accueil,
+  .score,
+  .theme,
+  .login,
+  .who {
+  color: white;
+  font-family: 'Minecraft',sans-serif;
+  text-decoration: none;
+  padding: 6px;
+  border-radius: 20px 20px 20px 20px;
+  transition-property: background-color, border-radius,box-shadow;
+  transition-duration: 0.3s;
+  transition-timing-function: linear;
+  font-size: 15px;
+  } 
+  
+  header ul {
+  display: inline;
+  list-style-type: none;
+  margin: auto;
+  }
+  
+  header ul li {
+  display: inline;
+  padding-left: 4%;
+  }
+  
+  .accueil:hover,
+  .score:hover,
+  .theme:hover,
+  .who:hover,
+  .login:hover {
+  color:black;
+  cursor: pointer;
+  background-color: white;
+  border-radius: 2px 2px 2px 2px;
+  box-shadow: 4px 2px 1px #393939;
+  }
+  
+  .game{
+    background-image: url(../pictures/charbon.jpg);
+    width:70%;
+    height:100%;
+    float:left;
+  }
+  
+  .gameselect{
+  /*background-image: url(../pictures/charbon.jpg);*/
+  background-color: white;
+  width:70%;
+  height:100%;
+  float:left;
+  }
+  
+  #test{
+    background-color: white;
+  }
+  
+  #levelA #levelC #levelR{
+    display:block;
+    border:none;
+    font-family: 'Minecraft',sans-serif;
+    margin:auto;
+    margin-top:20px;
+    width: 200px;
+    background-color: white;
+    min-height: 30px;
+    background-image: url(../pictures/stone.png);
+    color:white;
+    border-radius:3px;
+    border: 1px solid black;
+  }
+  
+  footer {
+  background-image: url(../pictures/charbon.png);
+  grid-area: footer;
+  color: white;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  border-top:1px solid black;
+  }
+  
+  footer div h2 {
+  margin-top:30px;
+  position: relative;
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  top: 5%;
+  }
+  
+  footer img {
+  margin-left: 18px;
+  }
+  
+  footer a,
+  footer .contacter p {
+  color: white;
+  text-decoration: None;
+  font-family: sans-serif;
+  font-style: italic;
+  }
+  
+  .reseaux ul,
+  .contacter ul,
+  .legal ul {
+  list-style-type: none;
+  }
+  
+  #logo2,
+  #logo3,
+  #logo4 {
+  height: 15px;
+  width: 15px;
+  border-radius: 5px;
+  }
+  
+  .insta:hover,
+  .youtube:hover,
+  .twitter:hover {
+  cursor: pointer;
+  text-decoration: underline;
+  }
+  
+  footer div h2 {
+  font-size: 16px;
+  margin-bottom: 40px;
+  }
+  
+  footer a,
+  footer .contacter p {
+  font-size: 12px;
+  line-height: 40px;
+  }
+  
+  

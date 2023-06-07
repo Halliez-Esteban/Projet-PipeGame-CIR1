@@ -46,128 +46,39 @@
             </div>
         </header>
         <main>
-            <div class="gameselect">
-                <form method="post" action="">
-                    <input type="submit" name="levelsAdmin" id="levelA" value="Choose in Game Levels">
-                    <input type="submit" name="levelsCommunity" id="levelC" value="Choose in Community Levels">
-                    <input type="submit" name="levelsRandom" id="levelR" value="Play a random Game">
-                </form>
-            </div>
-            <?php
-
-
-
-/* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux officiels*/
-            if(isset($_POST["levelsAdmin"])){
-                $requete="SELECT * FROM levels"; //récupération des niveaux admins
-                $resultat   =$conn->query($requete);
-                if(mysqli_num_rows($resultat) > 0){                    
-                    echo "<div id='test'>";
-                    while($row = mysqli_fetch_assoc($resultat)){
-                        echo "<form method='post' action=''>";
-                        echo "<input type='submit' name='level' id='level' value='".$row["lvl_name"]."'>";
-                        echo "</form>";
-                        echo "<br>";
-                    }
-                    echo "</div>";
-                    
-                }
-                else{
-                    echo "Aucun niveau n'a été trouvé";
-                }
-            }
-            if(isset($_POST["level"])){
-                $requete="SELECT * FROM levels WHERE lvl_name='".$_POST["level"]."'";
-                $resultat=$conn->query($requete);
-                var_dump($resultat);
-                if(mysqli_num_rows($resultat) > 0){
-                    /* on écrit dans le Plumber.txt la grid du niveau <choisi></choisi>*/
-                    $row = mysqli_fetch_assoc($resultat);
-                    $file=fopen("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\PHP & HTML\\Plomber.txt","w");
-                    if(!$file){
-                        echo "Erreur d'ouverture du fichier";
-                    }
-                    else{
-                        fwrite($file,$row["grid"]);
-                        fclose($file);
-                    }
-            }
-        }
-
-            else if(isset($_POST["levelsAdmin"])&&!isset($_POST["level"])){
-                echo "Veuillez choisir un niveau";
-            }
-
-
-        /* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux de la communauté*/
-
-        if(isset($_POST["levelsCommunity"])){
-            $requete="SELECT * FROM user_made_lvls"; //récupération des niveaux admins
-            $resultat   =$conn->query($requete);
-            if(mysqli_num_rows($resultat) > 0){                    
-                echo "<div id='test'>";
-                while($row = mysqli_fetch_assoc($resultat)){
-                    echo "<form method='post' action=''>";
-                    echo "<input type='submit' name='level' id='level' value='".$row["lvl_name"]."'>";
-                    echo "</form>";
-                    echo "<br>";
-                }
-                echo "</div>";
-                
-            }
-            else{
-                echo "Aucun niveau n'a été trouvé";
-            }
-        }
-        if(isset($_POST["level"])){
-            $requete="SELECT * FROM levels WHERE lvl_name='".$_POST["level"]."'";
-            $resultat=$conn->query($requete);
-            var_dump($resultat);
-            if(mysqli_num_rows($resultat) > 0){
-                /* on écrit dans le Plumber.txt la grid du niveau <choisi></choisi>*/
-                $row = mysqli_fetch_assoc($resultat);
-                $file=fopen("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\PHP & HTML\\Plomber.txt","w");
-                if(!$file){
-                    echo "Erreur d'ouverture du fichier";
-                }
-                else{
-                    fwrite($file,$row["grid"]);
-                    fclose($file);
-                }
-        }
-    }
-
-        else if(isset($_POST["levelsAdmin"])&&!isset($_POST["level"])){
-            echo "Veuillez choisir un niveau";
-        }
-
-
-        /* si l'utilisateur a choisit de prendre un niveau aléatoire*/    
-            if(isset($_POST["levelsRandom"])){
-                exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_hard.exe");
-                echo "<form method='post' action=''>";
-                echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
-                echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
-                echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
-                echo "</form>";
-            }
-                
-                
-
-                if(isset($_POST["easy"])){
-                    $size=5;
-                    exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_easy.exe");
-                    $tab=readPipe(5);
-                }
-                if(isset($_POST["medium"])){
-                    $size=7;
-                    exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_medium.exe");
-                }
-                if(isset($_POST["hard"])){
-                    $size=9;
-                    exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_hard.exe");
-                } 
-
+        <section class="game">
+                <img src="pictures/redrail.png" class="railentry" alt="railentry">
+                <img src="pictures/redrail.png" class="railentry" alt="railentry">
+                <div class="demogrid">
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate2"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png"></a>
+                    <a class="case"><img src="pictures/rail_droit.png" class="rotate3"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png"class="rotate2"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_droit.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate3"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate2"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png"></a>
+                    <a class="case"><img src="pictures/rail_courbe.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_droit.png" class="rotate1"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                    <a class="case"><img src="pictures/rail_droit.png"></a>
+                </div>
+                <img src="pictures/portail.png" class="exit" alt="entry">
+            </section>
+            <?php 
                 if(isset($size)){
                     echo "<div id='test'>";
                     for($i=0;$i<(($size*$size));$i++){
@@ -178,9 +89,8 @@
                         }
                     }
                     echo "</div>";
+                    
                 }
-            
-                
             ?>
 
             <section class="menu">
