@@ -19,7 +19,7 @@
                 <li><a class="score" href="score.php">SCORE</a></li>
                 <li><a class="theme" href="editor.php">EDITOR</a> </li>
                 <?php
-                if(isset($_SESSION["login"])){
+                if(isset($_SESSION["name"])){
                     echo'<li><a class="login" href="logout.php">LOGOUT</a></li>';
                 }
                 else{
@@ -33,7 +33,7 @@
         <main>
             <a href="game.php" id="Titre"><img src="pictures/maynekraft_2.0.png" alt="Titre"></a>
             <?php
-            if (isset($_SESSION["login"])){
+            if (isset($_SESSION["name"])){
                 echo "<img src='pictures/advancement.png' id='advancement-image'>";
                 echo"<img src='pictures/creeper.jpeg' id='creeper'>";
                 echo "<p class='hello'>You are connected !</p>";
