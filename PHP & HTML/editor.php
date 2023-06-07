@@ -202,6 +202,7 @@ session_start();
                 <button id="b7x7">7x7</button>
                 <button id="b9x9">9x9</button>
                 <button id="rotate">Change to 'Rotating'</button>
+                <button id="cancel">Stop placing</button>
                 <br><br>
                 <div>Add a tile</div>
                 <br>
