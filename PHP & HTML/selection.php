@@ -69,6 +69,7 @@
                 if(isset($_POST["medium"])) $difficulty="medium";
                 if(isset($_POST["hard"])) $difficulty="hard";
 
+            if(isset($_POST["levelsAdmin"])){
                 $requete="SELECT * FROM levels WHERE difficulty = '$difficulty'"; //récupération des niveaux admins
                 $resultat=$conn->query($requete);
                 if(mysqli_num_rows($resultat) > 0){
@@ -82,7 +83,6 @@
                         echo "</div>";
                     }
                     echo "</div>";
-                    
                 }
                 else{
                     echo "Aucun niveau n'a été trouvé";
@@ -94,7 +94,7 @@
                         fwrite($file, $row["grid"]);
                 }
             }
-
+        }
 
         /* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux de la communauté*/
 
