@@ -10,8 +10,14 @@
         <div class="error"><?php echo $error; ?></div>
     <?php endif; ?>
     <?php
-	    require("conn_bdd.php");
 	    session_start();
+        require("conn_bdd.php");
+        $conn=mysqli_connect($servername, $username, $password, $database);
+
+        if (!$conn) {
+            echo "Erreur de connexion".mysqli_connect_errno();
+            die();
+        }
     ?>
 
     <body>
