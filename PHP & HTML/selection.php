@@ -2,7 +2,7 @@
 <html lang="fr">
     <head>
         <meta charset="utf-8">
-        <link href="CSS/game.css" rel="stylesheet">
+        <link href="CSS/select.css" rel="stylesheet">
         <title>MayneKraft 2.0</title>
         <script src="demo.js" defer></script>
     </head>
@@ -69,7 +69,7 @@
                 if(isset($_POST["medium"])) $difficulty="medium";
                 if(isset($_POST["hard"])) $difficulty="hard";
 
-            if(isset($_POST["levelsAdmin"])){
+            if(isset($difficulty)){ 
                 $requete="SELECT * FROM levels WHERE difficulty = '$difficulty'"; //récupération des niveaux admins
                 $resultat=$conn->query($requete);
                 if(mysqli_num_rows($resultat) > 0){
@@ -108,7 +108,8 @@
             if(isset($_POST["easy"])) $difficulty="easy";
             if(isset($_POST["medium"])) $difficulty="medium";
             if(isset($_POST["hard"])) $difficulty="hard";
-        if(isset($_POST["levelsCommunity"])){
+
+        if(isset($difficulty)){
             $requete="SELECT * FROM user_made_lvls WHERE difficulty = '$difficulty'"; //récupération des niveaux admins
             $resultat =$conn->query($requete);
             if(mysqli_num_rows($resultat) > 0){
