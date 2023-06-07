@@ -658,49 +658,75 @@ buttonCancel.addEventListener("click", ()=>{
 buttonsubmit.addEventListener("click", ()=>{
     let caseDebut = submittedGrid[0];
     let sentGrid = "";
-    if(caseDebut === "F" || caseDebut === "G"){
-        submittedGrid[0] = "A";
-    }
-    else if(caseDebut === "I" || caseDebut === "E"){
-        submittedGrid[0] = "D";
+    if(1 === 1){
+        if(caseDebut !== "F" || caseDebut !== "G" || caseDebut !== "I" || caseDebut !== "E"){
+            alert("Please rotate the entry tile so the level can be started");
+            return;
+        }
+        else {
+            if(caseDebut === "I" || caseDebut === "E"){
+                submittedGrid[0] = "D";
+            }
+            else{
+                submittedGrid[0] = "A"
+            }
+        }
     }
     if(activeGrid === grid5){
         let caseFin = submittedGrid[24];
-        if(caseFin === "G" || caseFin === "E"){
-            submittedGrid[24] = "B";
+        if(caseFin !== "G" || caseFin !== "E" || caseFin !== "F" || caseFin !== "I"){
+            alert("Please rotate the exit tile so the level can be finished");
+            return;
         }
-        else if(caseFin === "F" || caseFin === "I"){
-            submittedGrid[24] = "C";
+        else{ 
+            if(caseFin === "F" || caseFin === "I"){
+                submittedGrid[24] = "C";
+            }
+            else{
+                submittedGrid[24] = "B"
+            }
+            for(let i = 0; i<submittedGrid.length;i++){
+                sentGrid+=submittedGrid[i];
+            }
+            gridInput.value = sentGrid
         }
-        for(let i = 0; i<submittedGrid.length;i++){
-            sentGrid+=submittedGrid[i];
-        }
-        gridInput.value = sentGrid
     }
     else if(activeGrid === "grid7"){
         let caseFin = submittedGrid[48];
-        if(caseFin === "G" || caseFin === "E"){
-            submittedGrid[48] = "B";
+        if(caseFin !== "G" || caseFin !== "E" || caseFin !== "F" || caseFin !== "I"){
+            alert("Please rotate the exit tile so the level can be finished");
+            return;
         }
-        else if(caseFin === "F" || caseFin === "I"){
-            submittedGrid[48] = "C";
+        else{ 
+            if(caseFin === "F" || caseFin === "I"){
+                submittedGrid[48] = "C";
+            }
+            else{
+                submittedGrid[48] = "B"
+            }
+            for(let i = 0; i<submittedGrid.length;i++){
+                sentGrid+=submittedGrid[i];
+            }
+            gridInput.value = sentGrid
         }
-        for(let i = 0; i<submittedGrid.length;i++){
-            sentGrid+=submittedGrid[i];
-        }
-        gridInput.value = sentGrid
     }
     else{
         let caseFin = submittedGrid[80];
-        if(caseFin === "G" || caseFin === "E"){
-            submittedGrid[80] = "B";
+        if(caseFin !== "G" || caseFin !== "E" || caseFin !== "F" || caseFin !== "I"){
+            alert("Please rotate the exit tile so the level can be finished");
+            return;
         }
-        else if(caseFin === "F" || caseFin === "I"){
-            submittedGrid[80] = "C";
+        else{ 
+            if(caseFin === "F" || caseFin === "I"){
+                submittedGrid[48] = "C";
+            }
+            else{
+                submittedGrid[48] = "B"
+            }
+            for(let i = 0; i<submittedGrid.length;i++){
+                sentGrid+=submittedGrid[i];
+            }
+            gridInput.value = sentGrid
         }
-        for(let i = 0; i<submittedGrid.length;i++){
-            sentGrid+=submittedGrid[i];
-        }
-        gridInput.value = sentGrid
     }
 })

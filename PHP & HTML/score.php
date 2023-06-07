@@ -37,7 +37,12 @@
                             <th>Level</th>
                             <th>Highscore</th>
                             <th>User Name</th>
+                            <th>Id</th>
                         </tr>
+                        <?php
+                        require("conn_bdd.php");
+                        $reqSQL = "SELECT lvl, score FROM scores as s, name FROM users as u WHERE s.user = u.id ORDER BY score";
+                        ?>
                     </table>
                 </div>
             </center>
