@@ -17,6 +17,8 @@
         die("Erreur :".$e->getMessage());
     }
 
+
+
     function readPipe($size){
         $tab=[];
         $j=0;

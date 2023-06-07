@@ -10,14 +10,16 @@
         <div class="error"><?php echo $error; ?></div>
     <?php endif; ?>
     <?php
+	    require("conn_bdd.php");
 	    session_start();
-        require("conn_bdd.php");
         $conn=mysqli_connect($servername, $username, $password, $database);
 
         if (!$conn) {
             echo "Erreur de connexion".mysqli_connect_errno();
             die();
         }
+
+        /* on utilisera ici mysqli car le dévelopeur de cette partie est plus à l'aise avec mysqli qu'avec PDO */
     ?>
 
     <body>
@@ -52,27 +54,95 @@
                 </form>
             </div>
             <?php
+
+
+
+/* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux officiels*/
             if(isset($_POST["levelsAdmin"])){
                 $requete="SELECT * FROM levels"; //récupération des niveaux admins
                 $resultat   =$conn->query($requete);
                 if(mysqli_num_rows($resultat) > 0){                    
-                echo'<div class="test">';
-                echo '</div>';
-                /*while($ligne = $resultat->mysqli_fetch_assoc($resultat)){
-                    echo'<div id="test"> <form method="post" action="">
-                    <input type="submit" name="level'.$ligne->level_id.'" id="level'.$ligne->level_id.'" value="'.$ligne->level_name.'">
-                    </form> </div>';
-                }*/
-
+                    echo "<div id='test'>";
+                    while($row = mysqli_fetch_assoc($resultat)){
+                        echo "<form method='post' action=''>";
+                        echo "<input type='submit' name='level' id='level' value='".$row["lvl_name"]."'>";
+                        echo "</form>";
+                        echo "<br>";
+                    }
+                    echo "</div>";
+                    
+                }
+                else{
+                    echo "Aucun niveau n'a été trouvé";
+                }
             }
-            else{
-                echo "<div id='test'> Erreur de requête ";
-                echo '</div>';
+            if(isset($_POST["level"])){
+                $requete="SELECT * FROM levels WHERE lvl_name='".$_POST["level"]."'";
+                $resultat=$conn->query($requete);
+                var_dump($resultat);
+                if(mysqli_num_rows($resultat) > 0){
+                    /* on écrit dans le Plumber.txt la grid du niveau <choisi></choisi>*/
+                    $row = mysqli_fetch_assoc($resultat);
+                    $file=fopen("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\PHP & HTML\\Plomber.txt","w");
+                    if(!$file){
+                        echo "Erreur d'ouverture du fichier";
+                    }
+                    else{
+                        fwrite($file,$row["grid"]);
+                        fclose($file);
+                    }
             }
         }
-            if(isset($_POST["levelsCommunity"])){
-                echo "test";
+
+            else if(isset($_POST["levelsAdmin"])&&!isset($_POST["level"])){
+                echo "Veuillez choisir un niveau";
             }
+
+
+        /* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux de la communauté*/
+
+        if(isset($_POST["levelsCommunity"])){
+            $requete="SELECT * FROM user_made_lvls"; //récupération des niveaux admins
+            $resultat   =$conn->query($requete);
+            if(mysqli_num_rows($resultat) > 0){                    
+                echo "<div id='test'>";
+                while($row = mysqli_fetch_assoc($resultat)){
+                    echo "<form method='post' action=''>";
+                    echo "<input type='submit' name='level' id='level' value='".$row["lvl_name"]."'>";
+                    echo "</form>";
+                    echo "<br>";
+                }
+                echo "</div>";
+                
+            }
+            else{
+                echo "Aucun niveau n'a été trouvé";
+            }
+        }
+        if(isset($_POST["level"])){
+            $requete="SELECT * FROM levels WHERE lvl_name='".$_POST["level"]."'";
+            $resultat=$conn->query($requete);
+            var_dump($resultat);
+            if(mysqli_num_rows($resultat) > 0){
+                /* on écrit dans le Plumber.txt la grid du niveau <choisi></choisi>*/
+                $row = mysqli_fetch_assoc($resultat);
+                $file=fopen("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\PHP & HTML\\Plomber.txt","w");
+                if(!$file){
+                    echo "Erreur d'ouverture du fichier";
+                }
+                else{
+                    fwrite($file,$row["grid"]);
+                    fclose($file);
+                }
+        }
+    }
+
+        else if(isset($_POST["levelsAdmin"])&&!isset($_POST["level"])){
+            echo "Veuillez choisir un niveau";
+        }
+
+
+        /* si l'utilisateur a choisit de prendre un niveau aléatoire*/    
             if(isset($_POST["levelsRandom"])){
                 exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_hard.exe");
                 echo "<form method='post' action=''>";
