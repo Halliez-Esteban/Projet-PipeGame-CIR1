@@ -37,7 +37,6 @@
                             <th>Level</th>
                             <th>Highscore</th>
                             <th>User Name</th>
-                            <th>Id</th>
                         </tr>
                     </table>
                 </div>

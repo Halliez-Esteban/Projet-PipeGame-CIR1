@@ -14,10 +14,9 @@
             echo"your name is not valid, please try again.";
         }   
         if($passwd === $verif_passwd){
-            $passwd = password_hash($passwd);
-            $reqSQL="INSERT INTO users(name,passwd,last_lvl_reached) VALUES (?,?,?)";
-            $req = $conn->prepare($reqSQL);
-            $req->execute(array($name, $passwd,1));
+            $passwd = password_hash($passwd,PASSWORD_DEFAULT);
+            $reqSQL="INSERT INTO users(name,passwd,last_lvl_reached) VALUES ('$name','$passwd', 1)";
+            $req = $conn->query($reqSQL);
             header("Location:game.php");
         }
         else{

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Jun 07, 2023 at 08:53 AM
+-- Generation Time: Jun 07, 2023 at 04:42 PM
 -- Server version: 5.7.24
 -- PHP Version: 8.0.1
 
@@ -55,9 +55,16 @@ CREATE TABLE `scores` (
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
   `name` varchar(50) NOT NULL,
-  `passwd` varchar(50) NOT NULL,
+  `passwd` varchar(64) NOT NULL,
   `last_lvl_reached` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `name`, `passwd`, `last_lvl_reached`) VALUES
+(1, 'Admin', '$2y$10$1.hyOYc3pHNu9Gz95jOwCu9h4gVIdIdc7Nwt9.qoE0udYthaCFRo6', 1);
 
 -- --------------------------------------------------------
 
@@ -71,6 +78,13 @@ CREATE TABLE `user_made_lvls` (
   `creator_id` int(11) NOT NULL,
   `grid` varchar(81) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `user_made_lvls`
+--
+
+INSERT INTO `user_made_lvls` (`id`, `difficulty`, `creator_id`, `grid`) VALUES
+(1, 'easy', 1, 'BEGIG\r\nEGEFI\r\nJGEGH\r\nEHEHJ\r\nIIGED');
 
 --
 -- Indexes for dumped tables
@@ -123,13 +137,13 @@ ALTER TABLE `scores`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `user_made_lvls`
 --
 ALTER TABLE `user_made_lvls`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
