@@ -17,13 +17,6 @@
         die("Erreur :".$e->getMessage());
     }
 
-    $conn=mysqli_connect($servername, $username, $password, $database);
-
-    if (!$conn) {
-        echo "Erreur de connexion".mysqli_connect_errno();
-        die();
-    }
-
     function readPipe($size){
         $tab=[];
         $j=0;
