@@ -58,11 +58,11 @@ button5.addEventListener("click", ()=>{
         buttonwatert.setAttribute("disabled","true");
         gridactive = true;
         activeGrid = grid5;
-        submittedGrid = [[0,0,0,0,0],
-                        [0,0,0,0,0],
-                        [0,0,0,0,0],
-                        [0,0,0,0,0],
-                        [0,0,0,0,0]];
+        submittedGrid = [0,0,0,0,0,
+                        0,0,0,0,0,
+                        0,0,0,0,0,
+                        0,0,0,0,0,
+                        v0,0,0,0,0];
     }
     else{
         if(gridCleared){
@@ -112,13 +112,13 @@ button7.addEventListener("click", ()=>{
         buttonrailt.setAttribute("disabled","true");
         gridactive = true;
         activeGrid = grid7;
-        submittedGrid = [[0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0]];
+        submittedGrid = [0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0];
     }
     else{
         if(gridCleared){
@@ -168,15 +168,15 @@ button9.addEventListener("click", ()=>{
         buttonwaters.setAttribute("disabled","true");
         buttonwatert.setAttribute("disabled","true");
         activeGrid = grid9;
-        submittedGrid = [[0,0,0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0,0,0],
-                        [0,0,0,0,0,0,0,0,0]] 
+        submittedGrid = [0,0,0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,0,0,
+                        0,0,0,0,0,0,0,0,0] 
     }
     else{
         if(gridCleared){
