@@ -12,6 +12,12 @@
     <?php
 	    require("conn_bdd.php");
 	    session_start();
+        $conn=mysqli_connect($servername, $username, $password, $database);
+
+        if (!$conn) {
+            echo "Erreur de connexion".mysqli_connect_errno();
+            die();
+        }
     ?>
 
     <body>
@@ -47,17 +53,33 @@
             </form>
         </div>
         <?php
+        $gameready=false;
             /* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux officiels*/
+            
             if(isset($_POST["levelsAdmin"])){
-                $requete="SELECT * FROM levels"; //récupération des niveaux admins
-                $resultat   =$conn->query($requete);
-                if(mysqli_num_rows($resultat) > 0){                    
+                    echo "<div id='test'>";
+                    echo "<form method='post' action=''>";
+                    echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
+                    echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
+                    echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
+                    echo "</form>";
+                    echo "</div>";
+            }
+                if(isset($_POST["easy"])) $difficulty="easy";
+                if(isset($_POST["medium"])) $difficulty="medium";
+                if(isset($_POST["hard"])) $difficulty="hard";
+
+                $requete="SELECT * FROM levels WHERE difficulty = '$difficulty'"; //récupération des niveaux admins
+                $resultat=$conn->query($requete);
+                if(mysqli_num_rows($resultat) > 0){
                     echo "<div id='test'>";
                     while($row = mysqli_fetch_assoc($resultat)){
+                        echo "<div id='test'>";
                         echo "<form method='post' action=''>";
                         echo "<input type='submit' name='level' id='level' value='".$row["lvl_id"]."'>";
                         echo "</form>";
                         echo "<br>";
+                        echo "</div>";
                     }
                     echo "</div>";
                     
@@ -65,42 +87,41 @@
                 else{
                     echo "Aucun niveau n'a été trouvé";
                 }
-            }
-            if(isset($_POST["level"])){
-                $requete="SELECT * FROM levels WHERE lvl_id='".$_POST["level"]."'";
-                $resultat=$conn->query($requete);
-                var_dump($resultat);
-                if(mysqli_num_rows($resultat) > 0){
-                    /* on écrit dans le Plumber.txt la grid du niveau <choisi></choisi>*/
-                    $row = mysqli_fetch_assoc($resultat);
-                    $file=fopen("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\PHP & HTML\\Plomber.txt","w");
-                    if(!$file){
-                        echo "Erreur d'ouverture du fichier";
-                    }
-                    else{
-                        fwrite($file,$row["grid"]);
-                        fclose($file);
-                    }
-            }
-        }
 
-            else if(isset($_POST["levelsAdmin"])&&!isset($_POST["level"])){
-                echo "Veuillez choisir un niveau";
+                if(isset($_POST["level"])){
+                    $file=fopen("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\PHP & HTML\\Plomber.txt");
+                    if($file){
+                        fwrite($file, $row["grid"]);
+                }
             }
 
 
         /* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux de la communauté*/
 
         if(isset($_POST["levelsCommunity"])){
-            $requete="SELECT * FROM user_made_lvls"; //récupération des niveaux admins
-            $resultat   =$conn->query($requete);
-            if(mysqli_num_rows($resultat) > 0){                    
+                echo "<form method='post' action=''>";
+                echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
+                echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
+                echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
+                echo "</form>";
+        }
+            if(isset($_POST["easy"])) $difficulty="easy";
+            if(isset($_POST["medium"])) $difficulty="medium";
+            if(isset($_POST["hard"])) $difficulty="hard";
+        if(isset($_POST["levelsCommunity"])){
+            $requete="SELECT * FROM user_made_lvls WHERE difficulty = '$difficulty'"; //récupération des niveaux admins
+            $resultat =$conn->query($requete);
+            if(mysqli_num_rows($resultat) > 0){
                 echo "<div id='test'>";
                 while($row = mysqli_fetch_assoc($resultat)){
+                    echo "<div id='test'>";
                     echo "<form method='post' action=''>";
                     echo "<input type='submit' name='level' id='level' value='".$row["id"]."'>";
                     echo "</form>";
                     echo "<br>";
+                    echo "</div>";
+                    var_dump($_POST["level"]);               
+
                 }
                 echo "</div>";
                 
@@ -112,7 +133,6 @@
         if(isset($_POST["level"])){
             $requete="SELECT * FROM user_made_lvls WHERE id='".$_POST["level"]."'";
             $resultat=$conn->query($requete);
-            var_dump($resultat);
             if(mysqli_num_rows($resultat) > 0){
                 /* on écrit dans le Plumber.txt la grid du niveau <choisi></choisi>*/
                 $row = mysqli_fetch_assoc($resultat);
@@ -123,18 +143,15 @@
                 else{
                     fwrite($file,$row["grid"]);
                     fclose($file);
+                    $gameready=true;
                 }
         }
     }
 
-        else if(isset($_POST["levelsCommunity"])&&!isset($_POST["level"])){
-            echo "Veuillez choisir un niveau";
-        }
 
 
         /* si l'utilisateur a choisit de prendre un niveau aléatoire*/    
             if(isset($_POST["levelsRandom"])){
-                exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_hard.exe");
                 echo "<form method='post' action=''>";
                 echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
                 echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
@@ -144,30 +161,24 @@
                 
                 
 
-                if(isset($_POST["easy"])){
+                if(isset($_POST["easy"]) && isset($_POST["levelsRandom"])){
                     $size=5;
                     exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_easy.exe");
-                    $tab=readPipe(5);
+                    $gameready=true;
                 }
-                if(isset($_POST["medium"])){
+                if(isset($_POST["medium"])&& isset($_POST["levelsRandom"])){
                     $size=7;
                     exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_medium.exe");
+                    $gameready=true;
                 }
-                if(isset($_POST["hard"])){
+                if(isset($_POST["hard"])&& isset($_POST["levelsRandom"])){
                     $size=9;
                     exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_hard.exe");
+                    $gameready=true;
                 } 
 
-                if(isset($size)){
-                    echo "<div id='test'>";
-                    for($i=0;$i<(($size*$size));$i++){
-                        echo $tab[$i];
-                        echo " ";
-                        if(($i+1)%$size==0){
-                            echo "<br>";
-                        }
-                    }
-                    echo "</div>";
+                if($gameready){
+                    echo "<a href='game.php'> Play </a>";
                 }
             
                 
