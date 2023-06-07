@@ -1,6 +1,12 @@
 <?php
     session_start();
     require("conn_bdd.php");
+    function valider_donnees($data){
+        $data = trim($data);
+        $data = stripslashes($data);
+        $data = htmlspecialchars($data);
+        return $data;
+    }
     if(isset($_POST["submit"])){
         $name = valider_donnees($_POST["name"]);
         $passwd = valider_donnees($_POST["passwd"]);
