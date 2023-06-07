@@ -70,13 +70,33 @@
                 echo "test";
             }
             if(isset($_POST["levelsRandom"])){
-                echo'<section class="levelsRandom">
-                <form method="post" action="">
-                    <input type="submit" name="easy" id="easy" value="Easy">
-                    <input type="submit" name="medium" id="medium" value="Medium">
-                    <input type="submit" name="hard" id="hard" value="Hard">
-                </form>';
+                exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_hard.exe");
+                echo "<form method='post' action=''>";
+                echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
+                echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
+                echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
+                echo "</form>";
             }
+                
+                
+
+                if(isset($_POST["easy"])){
+                    exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_easy.exe");
+                    $tab=readPipe(5);
+                    echo '<div id="game"> <p>';
+                    var_dump($tab);
+                    echo '</p></div>';
+                }
+                if(isset($_POST["medium"])){
+                    exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_medium.exe");
+                    $tab=readPipe(7);
+                }
+                if(isset($_POST["hard"])){
+                    exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_hard.exe");
+                    $tab=readPipe(9);
+                }
+            
+                
             ?>
 
             <section class="menu">

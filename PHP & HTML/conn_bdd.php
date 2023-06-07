@@ -23,6 +23,20 @@
         echo "Erreur de connexion".mysqli_connect_errno();
         die();
     }
+
+    function readPipe($size){
+        $tab=[];
+        for($i=0;$i<$size*$size;$i++){
+           $file=fopen("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\PHP & HTML\\Plomber.txt","r");
+           if($file){
+            fseek($file,$i);
+            $char=fgetc($file);
+            $tab[$i]=$char;
+           }
+        fclose($file);
+        }
+        return($tab);
+    }
     
     
     ?>
