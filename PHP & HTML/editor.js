@@ -279,7 +279,7 @@ for(let i = 0; i < cases5.length; i++){
                     }
                 }
                 cases5[i].appendChild(image);
-                submittedGrid[i] = "J";
+                submittedGrid[i] = "G";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 25){

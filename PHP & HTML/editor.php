@@ -223,7 +223,7 @@ if(!isset($_SESSION["login"])){
                 <br><br>
                 <button id="clear">Delete all tiles placed</button>
                 <br><br>
-                <form action="submit_level.php">
+                <form action="submit_level.php" method="post">
                     <input id="gridInput" type="text" name="grid" hidden>
                     <input id="submit" type="submit" name="submit" value="Submit your level" disabled>
                 </form>
