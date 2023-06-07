@@ -22,7 +22,7 @@ body {
 }
 
 main {
-  background-image:url(../pictures/Mystery\ background.jpg);
+  background-image:url(../pictures/stone.jpg);
 }
   
 header {
@@ -203,6 +203,7 @@ h1 {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  justify-self:center;
   align-items: center;
 }
 .card {
@@ -237,6 +238,7 @@ h1 {
 .front {
   z-index: 2;
   transform: rotateY(0deg);
+
 }
 
 .back {
@@ -244,8 +246,12 @@ h1 {
 }
 
 .pic {
+  border-radius: 2px 2px 2px 2px;
   width: 300px;
   height: 400px;
   object-fit: contain;
   position: relative;
+}
+h2{
+  color: white;
 }

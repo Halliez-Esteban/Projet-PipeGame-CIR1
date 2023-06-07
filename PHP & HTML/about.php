@@ -40,18 +40,18 @@
                                 <img src="pictures/velma.png" class="pic">
                             </div>
                         </div>
-                    <h2>Robin Dev C de génie</h2>
+                    <h2>"La moissoneuse bat le blé, l'hélicoptère bat l'avoine"<br> Robin, 2023</h2>
                     </div>
                 <div class="card">
                     <div class="card-inner">
                         <div class="front">
-                            <img src="pictures/Yesi.jpeg" class="pic">
+                            <img src="pictures/Yesi.jpeg" class="pic">  
                         </div>
                         <div class="back">
                             <img src="pictures/scooby.png" class="pic">
                         </div>
                     </div>
-                    <h2>Yesi aka le goat il est là hein</h2>
+                    <h2>"Groupe de racistes"<br>Yesi, 2023 </h2>
                 </div>
                 <div class="card">
                     <div class="card-inner">
@@ -62,7 +62,7 @@
                             <img src="pictures/shaggy.png" class="pic">
                         </div>
                     </div>
-                    <h2>Sacha l'homme à tout faire</h2>
+                    <h2>"Ne jamais croire toutes les citations d'Internet"<br>Jules César</h2>
                 </div>
                 <div class="card">
                     <div class="card-inner">
@@ -73,7 +73,7 @@
                             <img src="pictures/fred.png" class="pic">
                         </div>
                     </div>
-                    <h2>Esteban deuxième dev C de génie</h2>
+                    <h2>"Qui pisse au vent se rince les dents"<br>Esteban</h2>
                 </div>
                 <div class="card">
                     <div class="card-inner">
@@ -84,7 +84,7 @@
                             <img src="pictures/daphne.png" class="pic">
                         </div>
                     </div>
-                    <h2>Anthony Très souriant</h2>
+                    <h2>"Si le chien aboie, alors il n'est pas assez cuit" <br>Anthony, 2023</h2>
                 </div>
                 <div class="card">
                     <div class="card-inner">
@@ -95,7 +95,7 @@
                             <img src="pictures/notch.png" class="pic">
                         </div>
                     </div>
-                    <h2>Cyriaque alias Notch 2</h2>
+                    <h2>"Vous êtes des gens mauvais et je suis un gens bon" <br>Cyriaque</h2>
                 </div>
             </div>
         </main>
