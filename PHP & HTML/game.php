@@ -51,7 +51,6 @@
                 $resultat   =$conn->query($requete);
                 if(mysqli_num_rows($resultat) > 0){                    
                 echo'<div class="test">';
-                var_dump($resultat);
                 echo '</div>';
                 /*while($ligne = $resultat->mysqli_fetch_assoc($resultat)){
                     echo'<div id="test"> <form method="post" action="">
@@ -62,7 +61,6 @@
             }
             else{
                 echo "<div id='test'> Erreur de requête ";
-                var_dump($resultat);
                 echo '</div>';
             }
         }
@@ -81,19 +79,29 @@
                 
 
                 if(isset($_POST["easy"])){
+                    $size=5;
                     exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_easy.exe");
                     $tab=readPipe(5);
-                    echo '<div id="game"> <p>';
-                    var_dump($tab);
-                    echo '</p></div>';
                 }
                 if(isset($_POST["medium"])){
+                    $size=7;
                     exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_medium.exe");
-                    $tab=readPipe(7);
                 }
                 if(isset($_POST["hard"])){
+                    $size=9;
                     exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_hard.exe");
-                    $tab=readPipe(9);
+                } 
+
+                if(isset($size)){
+                    echo "<div id='test'>";
+                    for($i=0;$i<(($size*$size));$i++){
+                        echo $tab[$i];
+                        echo " ";
+                        if(($i+1)%$size==0){
+                            echo "<br>";
+                        }
+                    }
+                    echo "</div>";
                 }
             
                 

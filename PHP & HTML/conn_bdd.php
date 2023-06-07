@@ -26,14 +26,23 @@
 
     function readPipe($size){
         $tab=[];
-        for($i=0;$i<$size*$size;$i++){
-           $file=fopen("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\PHP & HTML\\Plomber.txt","r");
-           if($file){
-            fseek($file,$i);
-            $char=fgetc($file);
-            $tab[$i]=$char;
+        $j=0;
+        $nb_character=($size*$size)+$size+3;
+        for($i=0;$i<$nb_character;$i++){
+            $file=fopen("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\PHP & HTML\\Plomber.txt","r");
+            if($file){
+                fseek($file,$i);
+                $char=fgetc($file);
+                if($char!=="\n" && $char!=="\r" && $char!==" "){
+                    $tab[$j]=$char;
+                    fclose($file);
+                    $j++;
+
+                }
+        }
+           else{
+               echo "Erreur dans l'ouverture du fichier, merci de vérifier que le fichier Plomber.txt est bien présent dans ce chemin";
            }
-        fclose($file);
         }
         return($tab);
     }
