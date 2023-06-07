@@ -123,7 +123,6 @@
                     echo "</form>";
                     echo "<br>";
                     echo "</div>";
-                    var_dump($_POST["level"]);               
 
                 }
                 echo "</div>";
@@ -181,7 +180,7 @@
                 } 
 
                 if($gameready){
-                    echo "<a href='game.php'> Play </a>";
+                    header("Location: game.php");
                 }
             
                 
