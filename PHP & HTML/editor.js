@@ -19,6 +19,8 @@ let buttonclear = document.getElementById("clear");
 let buttonsubmit = document.getElementById("submit");
 let buttonCancel = document.getElementById("cancel");
 
+let gridInput = document.getElementById("gridInput");
+
 let gridactive = false;
 let activeGrid = null;
 let gridCleared = true;
@@ -204,8 +206,6 @@ button9.addEventListener("click", ()=>{
 for(let i = 0; i < cases5.length; i++){
     cases5[i].addEventListener("click", ()=>{
         if(activeGrid === grid5){
-            let coordX = Math.trunc(i/5);
-            let coordY = i%5;
             if(rotationMode){
                 if(cases5[i].children !== null){
                     let image = cases5[i].firstChild;
@@ -214,38 +214,38 @@ for(let i = 0; i < cases5.length; i++){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
                         if(src === "pictures/rail_droit.png"){
-                            submittedGrid[coordX][coordY] = "F";
+                            submittedGrid[i] = "F";
                         }
                         else{
-                            submittedGrid[coordX][coordY] = "I";
+                            submittedGrid[i] = "I";
                         }
                     }
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
                         if(src === "pictures/rail_droit.png"){
-                            submittedGrid[coordX][coordY] = "E";
+                            submittedGrid[i] = "E";
                         }
                         else{
-                            submittedGrid[coordX][coordY] = "J";
+                            submittedGrid[i] = "J";
                         }
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
                         if(src === "pictures/rail_droit.png"){
-                            submittedGrid[coordX][coordY] = "F";
+                            submittedGrid[i] = "F";
                         }
                         else{
-                            submittedGrid[coordX][coordY] = "G";
+                            submittedGrid[i] = "G";
                         }
                     }
                     else{
                         image.classList.add("rotate1");
                         if(src === "pictures/rail_droit.png"){
-                            submittedGrid[coordX][coordY] = "E";
+                            submittedGrid[i] = "E";
                         }
                         else{
-                            submittedGrid[coordX][coordY] = "H";
+                            submittedGrid[i] = "H";
                         }
                     }
                 }
@@ -261,7 +261,7 @@ for(let i = 0; i < cases5.length; i++){
                     }
                 }
                 cases5[i].appendChild(image);
-                submittedGrid[coordX][coordY] = "F";
+                submittedGrid[i] = "F";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 25){
@@ -279,7 +279,7 @@ for(let i = 0; i < cases5.length; i++){
                     }
                 }
                 cases5[i].appendChild(image);
-                submittedGrid[coordX][coordY] = "J";
+                submittedGrid[i] = "J";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 25){
@@ -293,8 +293,6 @@ for(let i = 0; i < cases5.length; i++){
 for(let i = 0; i < cases7.length; i++){
     cases7[i].addEventListener("click", ()=>{
         if(activeGrid === grid7){
-            let coordX = Math.trunc(i/7);
-            let coordY = i%7;
             if(rotationMode){
                 if(cases7[i].children !== null){
                     let image = cases7[i].firstChild;
@@ -303,38 +301,38 @@ for(let i = 0; i < cases7.length; i++){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
                         if(src === "pictures/eau_droit.png"){
-                            submittedGrid[coordX][coordY] = "F";
+                            submittedGrid[i] = "F";
                         }
                         else{
-                            submittedGrid[coordX][coordY] = "I";
+                            submittedGrid[i] = "I";
                         }
                     }
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
                         if(src === "pictures/eau_droit.png"){
-                            submittedGrid[coordX][coordY] = "E";
+                            submittedGrid[i] = "E";
                         }
                         else{
-                            submittedGrid[coordX][coordY] = "J";
+                            submittedGrid[i] = "J";
                         }
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
                         if(src === "pictures/eau_droit.png"){
-                            submittedGrid[coordX][coordY] = "F";
+                            submittedGrid[i]= "F";
                         }
                         else{
-                            submittedGrid[coordX][coordY] = "G";
+                            submittedGrid[i] = "G";
                         }
                     }
                     else{
                         image.classList.add("rotate1");
                         if(src === "pictures/eau_droit.png"){
-                            submittedGrid[coordX][coordY] = "E";
+                            submittedGrid[i] = "E";
                         }
                         else{
-                            submittedGrid[coordX][coordY] = "H";
+                            submittedGrid[i] = "H";
                         }
                     }
                 }
@@ -350,7 +348,7 @@ for(let i = 0; i < cases7.length; i++){
                     }
                 }
                 cases7[i].appendChild(image);
-                submittedGrid[coordX][coordY] = "F";
+                submittedGrid[i] = "F";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 49){
@@ -368,7 +366,7 @@ for(let i = 0; i < cases7.length; i++){
                     }
                 }
                 cases7[i].appendChild(image);
-                submittedGrid[coordX][coordY] = "G";
+                submittedGrid[i] = "G";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 49){
@@ -392,38 +390,38 @@ for(let i = 0; i < cases9.length; i++){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
                         if(src === "pictures/redstone_droit.png"){
-                            submittedGrid[coordX][coordY] = "F";
+                            submittedGrid[i] = "F";
                         }
                         else{
-                            submittedGrid[coordX][coordY] = "I";
+                            submittedGrid[i] = "I";
                         }
                     }
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
                         if(src === "pictures/redstone_droit.png"){
-                            submittedGrid[coordX][coordY] = "E";
+                            submittedGrid[i] = "E";
                         }
                         else{
-                            submittedGrid[coordX][coordY] = "J";
+                            submittedGrid[i] = "J";
                         }
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
                         if(src === "pictures/redstone_droit.png"){
-                            submittedGrid[coordX][coordY] = "F";
+                            submittedGrid[i] = "F";
                         }
                         else{
-                            submittedGrid[coordX][coordY] = "G";
+                            submittedGrid[i] = "G";
                         }
                     }
                     else{
                         image.classList.add("rotate1");
                         if(src === "pictures/redstone_droit.png"){
-                            submittedGrid[coordX][coordY] = "E";
+                            submittedGrid[i] = "E";
                         }
                         else{
-                            submittedGrid[coordX][coordY] = "H";
+                            submittedGrid[i] = "H";
                         }
                     }
                 }
@@ -439,7 +437,7 @@ for(let i = 0; i < cases9.length; i++){
                     }
                 }
                 cases9[i].appendChild(image);
-                submittedGrid[coordX][coordY] = "F";
+                submittedGrid[i] = "F";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 81){
@@ -457,7 +455,7 @@ for(let i = 0; i < cases9.length; i++){
                     }
                 }
                 cases9[i].appendChild(image);
-                submittedGrid[coordX][coordY] = "G";
+                submittedGrid[i] = "G";
                 tileCount++;
                 gridCleared = false;
                 if(tileCount === 81){
@@ -658,55 +656,51 @@ buttonCancel.addEventListener("click", ()=>{
 })
 
 buttonsubmit.addEventListener("click", ()=>{
-    const xhttp = new XMLHttpRequest();
-    let caseDebut = submittedGrid[0][0];
-    let difficulty = "";
+    let caseDebut = submittedGrid[0];
+    let sentGrid = "";
     if(caseDebut === "F" || caseDebut === "G"){
-        submittedGrid[0][0] = "A";
+        submittedGrid[0] = "A";
     }
     else if(caseDebut === "I" || caseDebut === "E"){
-        submittedGrid[0][0] = "D";
+        submittedGrid[0] = "D";
     }
     if(activeGrid === grid5){
-        let caseFin = submittedGrid[4][4];
+        let caseFin = submittedGrid[24];
         if(caseFin === "G" || caseFin === "E"){
-            submittedGrid[4][4] = "B";
+            submittedGrid[24] = "B";
         }
         else if(caseFin === "F" || caseFin === "I"){
-            submittedGrid[4][4] = "C";
+            submittedGrid[24] = "C";
         }
-        difficulty = "easy";
-        let sentGrid = JSON.stringify(submittedGrid);
-        xhttp.open("POST", "submit_level.php");
-        xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-        xhttp.send("grid="+sentGrid+"&difficulty="+difficulty);
+        for(let i = 0; i<submittedGrid.length;i++){
+            sentGrid+=submittedGrid[i];
+        }
+        gridInput.value = sentGrid
     }
     else if(activeGrid === "grid7"){
-        let caseFin = submittedGrid[6][6];
+        let caseFin = submittedGrid[48];
         if(caseFin === "G" || caseFin === "E"){
-            submittedGrid[6][6] = "B";
+            submittedGrid[48] = "B";
         }
         else if(caseFin === "F" || caseFin === "I"){
-            submittedGrid[6][6] = "C";
+            submittedGrid[48] = "C";
         }
-        difficulty = "medium";
-        let sentGrid = JSON.stringify(submittedGrid);
-        xhttp.open("POST", "submit_level.php");
-        xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-        xhttp.send("grid="+sentGrid+"&difficulty="+difficulty);
+        for(let i = 0; i<submittedGrid.length;i++){
+            sentGrid+=submittedGrid[i];
+        }
+        gridInput.value = sentGrid
     }
     else{
-        let caseFin = submittedGrid[8][8];
+        let caseFin = submittedGrid[80];
         if(caseFin === "G" || caseFin === "E"){
-            submittedGrid[8][8] = "B";
+            submittedGrid[80] = "B";
         }
         else if(caseFin === "F" || caseFin === "I"){
-            submittedGrid[8][8] = "C";
+            submittedGrid[80] = "C";
         }
-        difficulty = "hard";
-        let sentGrid = JSON.stringify(submittedGrid);
-        xhttp.open("POST", "submit_level.php");
-        xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-        xhttp.send("grid="+sentGrid+"&difficulty="+difficulty);
+        for(let i = 0; i<submittedGrid.length;i++){
+            sentGrid+=submittedGrid[i];
+        }
+        gridInput.value = sentGrid
     }
 })

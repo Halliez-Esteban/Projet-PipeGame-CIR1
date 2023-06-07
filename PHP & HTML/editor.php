@@ -1,5 +1,8 @@
 <?php
 session_start();
+if(!isset($_SESSION["login"])){
+    header("Location:accueil.php");
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -220,7 +223,10 @@ session_start();
                 <br><br>
                 <button id="clear">Delete all tiles placed</button>
                 <br><br>
-                <button id="submit">Submit your level</button>
+                <form action="submit_level.php">
+                    <input id="gridInput" type="text" name="grid" hidden>
+                    <input id="submit" type="submit" name="submit" value="Submit your level" disabled>
+                </form>
             </div>
         </main>
         <footer>
