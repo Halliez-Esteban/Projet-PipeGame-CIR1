@@ -62,7 +62,7 @@ button5.addEventListener("click", ()=>{
                         0,0,0,0,0,
                         0,0,0,0,0,
                         0,0,0,0,0,
-                        v0,0,0,0,0];
+                        0,0,0,0,0];
     }
     else{
         if(gridCleared){
