@@ -658,24 +658,55 @@ buttonCancel.addEventListener("click", ()=>{
 })
 
 buttonsubmit.addEventListener("click", ()=>{
+    const xhttp = new XMLHttpRequest();
+    let caseDebut = submittedGrid[0][0];
+    let difficulty = "";
+    if(caseDebut === "F" || caseDebut === "G"){
+        submittedGrid[0][0] = "A";
+    }
+    else if(caseDebut === "I" || caseDebut === "E"){
+        submittedGrid[0][0] = "D";
+    }
     if(activeGrid === grid5){
-        let caseDebut = submittedGrid[0][0];
         let caseFin = submittedGrid[4][4];
-        if(caseDebut === "F" || caseDebut === "G"){
-            submittedGrid[0][0] = "A";
-        }
-        else if(caseDebut === "I" || caseDebut === "E"){
-            submittedGrid[0][0] = "D";
-        }
         if(caseFin === "G" || caseFin === "E"){
             submittedGrid[4][4] = "B";
         }
         else if(caseFin === "F" || caseFin === "I"){
             submittedGrid[4][4] = "C";
         }
-        alert("Your level will soon be submitted");
+        difficulty = "easy";
+        let sentGrid = JSON.stringify(submittedGrid);
+        xhttp.open("POST", "submit_level.php");
+        xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xhttp.send("grid="+sentGrid+"&difficulty="+difficulty);
+    }
+    else if(activeGrid === "grid7"){
+        let caseFin = submittedGrid[6][6];
+        if(caseFin === "G" || caseFin === "E"){
+            submittedGrid[6][6] = "B";
+        }
+        else if(caseFin === "F" || caseFin === "I"){
+            submittedGrid[6][6] = "C";
+        }
+        difficulty = "medium";
+        let sentGrid = JSON.stringify(submittedGrid);
+        xhttp.open("POST", "submit_level.php");
+        xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xhttp.send("grid="+sentGrid+"&difficulty="+difficulty);
     }
     else{
-        alert("Not supported for now");
+        let caseFin = submittedGrid[8][8];
+        if(caseFin === "G" || caseFin === "E"){
+            submittedGrid[8][8] = "B";
+        }
+        else if(caseFin === "F" || caseFin === "I"){
+            submittedGrid[8][8] = "C";
+        }
+        difficulty = "hard";
+        let sentGrid = JSON.stringify(submittedGrid);
+        xhttp.open("POST", "submit_level.php");
+        xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xhttp.send("grid="+sentGrid+"&difficulty="+difficulty);
     }
 })

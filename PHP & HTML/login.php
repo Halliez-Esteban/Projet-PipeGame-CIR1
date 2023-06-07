@@ -15,7 +15,7 @@
             $_SESSION["last_lvl"] = $result[0]["last_lvl_reached"];
             $_SESSION["name"] = $result[0]["name"];
             $_SESSION["id"] = $result[0]["id"];
-            header("Location:game.php");
+            header("Location:accueil.php");
         }
         else{
             echo"Name or password incorrect, please try again.";
