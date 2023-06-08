@@ -204,12 +204,12 @@
                     if($_COOKIE["difficulty"]=="medium"){
                         $difficulty="Medium";
                         $size=7;
-                        $decor="redstone";
+                        $decor="eau";
                     }
                     if($_COOKIE["difficulty"]=="hard"){
                         $difficulty="Hard";
                         $size=9;
-                        $decor="eau";
+                        $decor="redstone";
                     }
                     $file=fopen("Plomber.txt","r");
                     if(isset($size)){
