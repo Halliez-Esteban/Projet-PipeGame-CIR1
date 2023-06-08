@@ -3,6 +3,8 @@
     <head>
         <meta charset="utf-8">
         <title>MayneKraft 2.0</title>
+        <link href = "CSS/game.css" rel="stylesheet">
+        <link href = "CSS/selection.css" rel="stylesheet">
         <script src="demo.js" defer></script>
     </head>
     <?php if (isset($error)): ?>
