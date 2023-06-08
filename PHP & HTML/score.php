@@ -1,10 +1,12 @@
 <?php
-session_start();
 require("conn_bdd.php");
-        if (!$conn) {
-            echo "Erreur de connexion".mysqli_connect_errno();
-            die();
-        }
+session_start();
+$conn=mysqli_connect($servername, $username, $password, $database);
+
+if (!$conn) {
+    echo "Erreur de connexion".mysqli_connect_errno();
+    die();
+}
 ?>
 
 <!DOCTYPE html>
@@ -40,23 +42,28 @@ require("conn_bdd.php");
         <main>
             <center>
                 <div id="table">
-                    <h3>scoreboard</h3>
+                    <h3>Scoreboard</h3>
                     <table>
                         <tr>
                             <th>Level</th>
                             <th>Highscore</th>
-                            <th>User Name</th>
-                            <th>Id</th>
+                            <th>Username</th>
                         </tr>
                         <?php
-                        $reqSQL = "SELECT lvl, score FROM scores AS s, name FROM users AS u WHERE s.users = u.id ORDER BY score";
+                    $reqSQL = "SELECT score,lvl,user FROM scores ORDER BY score";
                         $resultat=$conn->query($reqSQL);
+                        if(!$resultat){
+                            echo"Erreur de requête SQL";
+                            die();}
                         if(mysqli_num_rows($resultat) > 0){
                             while($row = mysqli_fetch_assoc($resultat)){
                                 echo"<tr>";
                                 echo"<td>".$row["lvl"]."</td>";
                                 echo"<td>".$row["score"]."</td>";
-                                echo"<td>".$row["name"]."</td>";
+                                $reqSQL2 = "SELECT name FROM users WHERE id = ".$row["user"];
+                                $resultat2=$conn->query($reqSQL2);
+                                $row2 = $resultat2->fetch_assoc();
+                                echo "<td>".$row2["name"]."</td>";
                                 echo"</tr>";
                             }
                         }
