@@ -38,14 +38,14 @@
                 echo"<img src='pictures/creeper.jpeg' id='creeper'>";
                 echo "<p class='hello'>You are connected !</p>";
                 echo "<p class='hello1'>Welcome ".$_SESSION["name"]." !</p>";
-                echo "<a href='selection.php' class='play'>Play</a>";
+                echo "<a href='game.php' class='play'>Play</a>";
                 echo "<a href='logout.php' class='log'>Log out here</a>";
             }
 
             else{
                 echo "<a href='login_form.php' class='log'>Login</a>";
                 echo "<a href='form.php' id='signin' class='signin'>Sign in</a>";
-                echo "<a href='selection.php' class='guest'>Play as a guest</a>";
+                echo "<a href='game.php' class='guest'>Play as a guest</a>";
             }
             ?>
 
