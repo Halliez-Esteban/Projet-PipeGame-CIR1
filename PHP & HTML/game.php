@@ -241,34 +241,31 @@
                         echo "</form>";
 
                         if(isset($_POST['button'])){
-                            echo "DEBOGAGE";
                             $case=$_POST['button'];
                             $file=fopen("Coord.txt","w");
                             if(!$file){
                                 echo "Erreur d'ouverture du fichier";
                             }
                             else{
-                            var_dump($case);
-                            var_dump($file);
                             $y=($case)%($size);
                             $x=floor($case/$size);
                             $coord=$x." ".$y;
-                            var_dump($coord);
                             fwrite($file,$coord);
                             fclose($file);
                             exec("exe_files\\Turn_".$difficulty.".exe");
                             header("Refresh:0");
+                            if(exec("exe_files\\IsGameEnd.exe")=="1"){
+                                setcookie("mode","",time()-3600);
+                                setcookie("difficulty","",time()-3600);
+                                echo "<script>alert('You won !');</script>";
+                                
                             }
                             }
                         }
                     }
-                
+                }
             
-            else if(isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="win"){
-                var_dump($_COOKIE["mode"]);
-                echo "<h1>Vous avez gagné !</h1>";
-                setcookie("difficulty","",time()-1);
-            }
+
         
                 ?>
             </form>
