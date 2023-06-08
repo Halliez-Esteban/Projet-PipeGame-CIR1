@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -31,17 +32,31 @@
         <main>
             <center>
                 <div id="table">
-                    <h3>scoreboard</h3>
+                    <h3>Scoreboard</h3>
                     <table>
                         <tr>
                             <th>Level</th>
                             <th>Highscore</th>
-                            <th>User Name</th>
-                            <th>Id</th>
+                            <th>Username</th>
                         </tr>
                         <?php
-                        require("conn_bdd.php");
-                        $reqSQL = "SELECT lvl, score FROM scores as s, name FROM users as u WHERE s.user = u.id ORDER BY score";
+                    $reqSQL = "SELECT score,lvl,user FROM scores ORDER BY lvl ASC, score DESC";
+                        $resultat=$conn->query($reqSQL);
+                        if(!$resultat){
+                            echo"Erreur de requête SQL";
+                            die();}
+                        if(mysqli_num_rows($resultat) > 0){
+                            while($row = mysqli_fetch_assoc($resultat)){
+                                echo"<tr>";
+                                echo"<td class='case'>".$row["lvl"]."</td>";
+                                echo"<td class='case'>".$row["score"]."</td>";
+                                $reqSQL2 = "SELECT name FROM users WHERE id = ".$row["user"];
+                                $resultat2=$conn->query($reqSQL2);
+                                $row2 = $resultat2->fetch_assoc();
+                                echo "<td class='case'>".$row2["name"]."</td>";
+                                echo"</tr>";
+                            }
+                        }
                         ?>
                     </table>
                 </div>
