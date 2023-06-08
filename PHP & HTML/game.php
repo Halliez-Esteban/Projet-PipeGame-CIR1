@@ -4,7 +4,6 @@
         <meta charset="utf-8">
         <title>MayneKraft 2.0</title>
         <link href = "CSS/game.css" rel="stylesheet">
-        <link href = "CSS/selection.css" rel="stylesheet">
         <script src="demo.js" defer></script>
     </head>
     <?php if (isset($error)): ?>
@@ -52,7 +51,6 @@
                 <input type="submit" name="levelsCommunity" id="levelC" value="Choose in Community Levels">
                 <input type="submit" name="levelsRandom" id="levelR" value="Play a random Game">
             </form>
-        </div>
         <?php
         $gameready=false;
             /* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux officiels*/
@@ -101,11 +99,13 @@
         /* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux de la communauté*/
 
         if(isset($_POST["levelsCommunity"])){
+                echo "<div id='test'>";
                 echo "<form method='post' action=''>";
                 echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
                 echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
                 echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
                 echo "</form>";
+                echo "</div>";
                 setcookie("mode", "community", time()+3600, "/");
 
         }
@@ -156,13 +156,14 @@
 
         /* si l'utilisateur a choisit de prendre un niveau aléatoire*/    
             if(isset($_POST["levelsRandom"])){
+                echo "<div id='test'>";
                 echo "<form method='post' action=''>";
                 echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
                 echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
                 echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
                 echo "</form>";
+                echo "</div>";
                 setcookie("mode", "random", time()+3600, "/");
-
             }
                 
                 
@@ -187,9 +188,11 @@
                 if($gameready){
                     header("Location: game.php");
                 }
-            
-                
             ?>
+            <video id="background-video" autoplay loop muted>
+                <source src="pictures/Background_video.mp4" type="video/mp4">
+            </video>
+            </div>
         </main>
 
 
