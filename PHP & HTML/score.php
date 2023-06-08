@@ -50,7 +50,7 @@ if (!$conn) {
                             <th>Username</th>
                         </tr>
                         <?php
-                    $reqSQL = "SELECT score,lvl,user FROM scores ORDER BY score";
+                    $reqSQL = "SELECT score,lvl,user FROM scores ORDER BY lvl ASC, score DESC";
                         $resultat=$conn->query($reqSQL);
                         if(!$resultat){
                             echo"Erreur de requête SQL";
@@ -58,12 +58,12 @@ if (!$conn) {
                         if(mysqli_num_rows($resultat) > 0){
                             while($row = mysqli_fetch_assoc($resultat)){
                                 echo"<tr>";
-                                echo"<td>".$row["lvl"]."</td>";
-                                echo"<td>".$row["score"]."</td>";
+                                echo"<td class='case'>".$row["lvl"]."</td>";
+                                echo"<td class='case'>".$row["score"]."</td>";
                                 $reqSQL2 = "SELECT name FROM users WHERE id = ".$row["user"];
                                 $resultat2=$conn->query($reqSQL2);
                                 $row2 = $resultat2->fetch_assoc();
-                                echo "<td>".$row2["name"]."</td>";
+                                echo "<td class='case'>".$row2["name"]."</td>";
                                 echo"</tr>";
                             }
                         }
