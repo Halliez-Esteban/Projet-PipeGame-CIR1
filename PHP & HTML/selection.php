@@ -89,7 +89,7 @@
                 }
 
                 if(isset($_POST["level"])){
-                    $file=fopen("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\PHP & HTML\\Plomber.txt");
+                    $file=fopen("Plomber.txt");
                     if($file){
                         fwrite($file, $row["grid"]);
                 }
@@ -138,7 +138,7 @@
             if(mysqli_num_rows($resultat) > 0){
                 /* on écrit dans le Plumber.txt la grid du niveau <choisi></choisi>*/
                 $row = mysqli_fetch_assoc($resultat);
-                $file=fopen("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\PHP & HTML\\Plomber.txt","w");
+                $file=fopen("Plomber.txt","w");
                 if(!$file){
                     echo "Erreur d'ouverture du fichier";
                 }
@@ -159,23 +159,26 @@
                 echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
                 echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
                 echo "</form>";
+                setcookie("mode", "random", time()+3600, "/");
+
             }
                 
                 
 
-                if(isset($_POST["easy"]) && isset($_POST["levelsRandom"])){
+                if(isset($_POST["easy"]) && (isset($_COOKIE["mode"]) && $_COOKIE["mode"]="random")){
                     $size=5;
-                    exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_easy.exe");
+                    exec("exe_files\\generation_easy.exe");
                     $gameready=true;
                 }
-                if(isset($_POST["medium"])&& isset($_POST["levelsRandom"])){
+                if(isset($_POST["medium"])&& (isset($_COOKIE["mode"]) && $_COOKIE["mode"]="random")){
                     $size=7;
-                    exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_medium.exe");
+                    exec("exe_files\\generation_medium.exe");
                     $gameready=true;
                 }
-                if(isset($_POST["hard"])&& isset($_POST["levelsRandom"])){
+                if(isset($_POST["hard"])&& (isset($_COOKIE["mode"]) && $_COOKIE["mode"]="random")){
+                    echo "test";
                     $size=9;
-                    exec("C:\\MAMP\\htdocs\\projet-final-CIR1-master\\exe_files\\generation_hard.exe");
+                    exec("exe_files\\generation_hard.exe");
                     $gameready=true;
                 } 
 
