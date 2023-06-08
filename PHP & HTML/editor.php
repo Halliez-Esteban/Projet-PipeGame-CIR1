@@ -22,14 +22,7 @@ if(!isset($_SESSION["name"])){
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
                     <li><a class="score" href="score.php">SCORE</a></li>
                     <li><a class="theme" href="editor.php">EDITOR</a> </li>
-                    <?php
-                    if(isset($_SESSION["login"])){
-                        echo'<li><a class="login" href="logout.php">LOGOUT</a></li>';
-                    }
-                    else{
-                        echo'<li><a class="login" href="login_form.php">LOGIN</a></li>';
-                    }
-                    ?>
+                    <li><a class="login" href="logout.php">LOGOUT</a></li>
                     <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
             </nav>  

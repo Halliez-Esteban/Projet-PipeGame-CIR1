@@ -658,19 +658,11 @@ buttonCancel.addEventListener("click", ()=>{
 buttonsubmit.addEventListener("click", ()=>{
     let caseDebut = submittedGrid[0];
     let sentGrid = "";
-    if(1 === 1){
-        if(caseDebut !== "F" || caseDebut !== "G" || caseDebut !== "I" || caseDebut !== "E"){
-            alert("Please rotate the entry tile so the level can be started");
-            return;
-        }
-        else {
-            if(caseDebut === "I" || caseDebut === "E"){
-                submittedGrid[0] = "D";
-            }
-            else{
-                submittedGrid[0] = "A"
-            }
-        }
+    if(caseDebut === "I" || caseDebut === "E"){
+        submittedGrid[0] = "D";
+    }
+    else if(caseDebut === "F" || caseDebut === "G"){
+        submittedGrid[0] = "A"
     }
     if(activeGrid === grid5){
         let caseFin = submittedGrid[24];
