@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <title>MayneKraft 2.0</title>
         <script src="demo.js" defer></script>
-        <link rel="stylesheet" type="text/css" href="CSS/game.cs">
+        <link rel="stylesheet" type="text/css" href="CSS/game.css">
     </head>
     <?php if (isset($error)): ?>
         <div class="error"><?php echo $error; ?></div>
@@ -77,12 +77,10 @@
                 if(mysqli_num_rows($resultat) > 0){
                     echo "<div id='test'>";
                     while($row = mysqli_fetch_assoc($resultat)){
-                        echo "<div id='test'>";
                         echo "<form method='post' action=''>";
                         echo "<input type='submit' name='level' id='level' value='".$row["lvl_id"]."'>";
                         echo "</form>";
                         echo "<br>";
-                        echo "</div>";
                     }
                     echo "</div>";
                 }
@@ -101,11 +99,13 @@
         /* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux de la communauté*/
 
         if(isset($_POST["levelsCommunity"])){
+                echo "<div id='test'>";
                 echo "<form method='post' action=''>";
                 echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
                 echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
                 echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
                 echo "</form>";
+                echo "</div>";
                 setcookie("mode", "community", time()+3600, "/");
 
         }
@@ -119,12 +119,10 @@
             if(mysqli_num_rows($resultat) > 0){
                 echo "<div id='test'>";
                 while($row = mysqli_fetch_assoc($resultat)){
-                    echo "<div id='test'>";
                     echo "<form method='post' action=''>";
                     echo "<input type='submit' name='level' id='level' value='".$row["id"]."'>";
                     echo "</form>";
                     echo "<br>";
-                    echo "</div>";
 
                 }
                 echo "</div>";
@@ -156,11 +154,13 @@
 
         /* si l'utilisateur a choisit de prendre un niveau aléatoire*/    
             if(isset($_POST["levelsRandom"])){
+                echo "<div id='test'>";
                 echo "<form method='post' action=''>";
                 echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
                 echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
                 echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
                 echo "</form>";
+                echo "</div>";
                 setcookie("mode", "random", time()+3600, "/");
 
             }
