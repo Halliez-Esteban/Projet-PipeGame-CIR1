@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <title>MayneKraft 2.0</title>
         <script src="demo.js" defer></script>
-        <link rel="stylesheet" type="text/css" href="CSS/game.cs">
+        <link rel="stylesheet" type="text/css" href="CSS/game.css">
     </head>
     <?php if (isset($error)): ?>
         <div class="error"><?php echo $error; ?></div>
@@ -45,73 +45,77 @@
         </header>
 
         <main>
-    <section class="selection">
+        <?php
+        if(!isset($_POST["level"])){
+            echo'
+        <section class="selection">
         <div class="gameselect">
             <form method="post" action="">
                 <input type="submit" name="levelsAdmin" id="levelA" value="Choose in Game Levels">
                 <input type="submit" name="levelsCommunity" id="levelC" value="Choose in Community Levels">
                 <input type="submit" name="levelsRandom" id="levelR" value="Play a random Game">
             </form>
-        </div>
-        <?php
+        </div>';       
+        
+
         $gameready=false;
             /* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux officiels*/
             
-            if(isset($_POST["levelsAdmin"])){
-                    echo "<div id='test'>";
+        if(isset($_POST["levelsAdmin"])){
+                echo "<div id='test'>";
+                echo "<form method='post' action=''>";
+                echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
+                echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
+                echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
+                echo "</form>";
+                echo '</div>';
+                setcookie("mode", "admin", time()+3600, "/");
+        }
+        if(isset($_POST["easy"])) $difficulty="easy";
+        if(isset($_POST["medium"])) $difficulty="medium";
+        if(isset($_POST["hard"])) $difficulty="hard";
+
+        if(isset($difficulty) && (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="admin")){
+            $requete="SELECT * FROM levels WHERE difficulty = '$difficulty'"; //récupération des niveaux admins
+            $resultat=$conn->query($requete);
+            if(mysqli_num_rows($resultat) > 0){
+                echo "<div id='test'>";
+                while($row = mysqli_fetch_assoc($resultat)){
                     echo "<form method='post' action=''>";
-                    echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
-                    echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
-                    echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
+                    echo "<input type='submit' name='level' id='level' value='".$row["lvl_id"]."'>";
                     echo "</form>";
-                    echo "</div>";
-                    setcookie("mode", "admin", time()+3600, "/");
+                    echo "<br>";
+                }
+                echo '</div>';
             }
-                if(isset($_POST["easy"])) $difficulty="easy";
-                if(isset($_POST["medium"])) $difficulty="medium";
-                if(isset($_POST["hard"])) $difficulty="hard";
-
-            if(isset($difficulty) && (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="admin")){
-                $requete="SELECT * FROM levels WHERE difficulty = '$difficulty'"; //récupération des niveaux admins
-                $resultat=$conn->query($requete);
-                if(mysqli_num_rows($resultat) > 0){
-                    echo "<div id='test'>";
-                    while($row = mysqli_fetch_assoc($resultat)){
-                        echo "<div id='test'>";
-                        echo "<form method='post' action=''>";
-                        echo "<input type='submit' name='level' id='level' value='".$row["lvl_id"]."'>";
-                        echo "</form>";
-                        echo "<br>";
-                        echo "</div>";
-                    }
-                    echo "</div>";
-                }
-                else{
-                    echo "Aucun niveau n'a été trouvé";
-                }
-
-                if(isset($_POST["level"])){
-                    $file=fopen("Plomber.txt");
-                    if($file){
-                        fwrite($file, $row["grid"]);
+            else{
+                echo "Aucun niveau n'a été trouvé";
+            }
+            if(isset($_POST["level"])){
+                $file=fopen("Plomber.txt");
+                if($file){
+                    fwrite($file, $row["grid"]);
                 }
             }
         }
+        
 
         /* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux de la communauté*/
 
         if(isset($_POST["levelsCommunity"])){
+                echo "<div id='test'>";
                 echo "<form method='post' action=''>";
                 echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
                 echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
                 echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
                 echo "</form>";
                 setcookie("mode", "community", time()+3600, "/");
-
+                echo '</div>';
         }
-            if(isset($_POST["easy"])) $difficulty="easy";
-            if(isset($_POST["medium"])) $difficulty="medium";
-            if(isset($_POST["hard"])) $difficulty="hard";
+
+        if(isset($_POST["easy"])) $difficulty="easy";
+        if(isset($_POST["medium"])) $difficulty="medium";
+        if(isset($_POST["hard"])) $difficulty="hard";
             
         if(isset($difficulty) &&(isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="community")){
             $requete="SELECT * FROM user_made_lvls WHERE difficulty = '$difficulty'"; //récupération des niveaux admins
@@ -119,12 +123,10 @@
             if(mysqli_num_rows($resultat) > 0){
                 echo "<div id='test'>";
                 while($row = mysqli_fetch_assoc($resultat)){
-                    echo "<div id='test'>";
                     echo "<form method='post' action=''>";
                     echo "<input type='submit' name='level' id='level' value='".$row["id"]."'>";
                     echo "</form>";
                     echo "<br>";
-                    echo "</div>";
 
                 }
                 echo "</div>";
@@ -134,65 +136,77 @@
                 echo "Aucun niveau n'a été trouvé";
             }
         }
-        if(isset($_POST["level"])){
-            $requete="SELECT * FROM user_made_lvls WHERE id='".$_POST["level"]."'";
-            $resultat=$conn->query($requete);
-            if(mysqli_num_rows($resultat) > 0){
-                /* on écrit dans le Plumber.txt la grid du niveau <choisi></choisi>*/
-                $row = mysqli_fetch_assoc($resultat);
-                $file=fopen("Plomber.txt","w");
-                if(!$file){
-                    echo "Erreur d'ouverture du fichier";
-                }
-                else{
-                    fwrite($file,$row["grid"]);
-                    fclose($file);
-                    $gameready=true;
-                }
-        }
-    }
 
 
 
         /* si l'utilisateur a choisit de prendre un niveau aléatoire*/    
             if(isset($_POST["levelsRandom"])){
+                echo "<div id='test'>";
                 echo "<form method='post' action=''>";
                 echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
                 echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
                 echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
                 echo "</form>";
+                echo "</div>";
                 setcookie("mode", "random", time()+3600, "/");
-
             }
                 
                 
 
-                if(isset($_POST["easy"]) && (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
-                    $size=5;
-                    exec("exe_files\\generation_easy.exe");
-                    $file=fopen("Plomber.txt","r");
-                    $test=fread($file,filesize("Plomber.txt"));
-                    echo $test;
-                    $gameready=true;
-                    setcookie("difficulty", "easy", time()+3600*24*7);
+            if(isset($_POST["easy"]) && (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
+                $size=5;
+                exec("exe_files\\generation_easy.exe");
+                $file=fopen("Plomber.txt","r");
+                $test=fread($file,filesize("Plomber.txt"));
+                echo $test;
+                $gameready=true;
+                setcookie("difficulty", "easy", time()+3600*24*7);
 
-                }
-                if(isset($_POST["medium"])&& (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
-                    $size=7;
-                    exec("exe_files\\generation_medium.exe");
-                    $gameready=true;
-                    setcookie("difficulty", "medium", time()+3600*24*7);
-                }
-                if(isset($_POST["hard"])&& (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
-                    $size=9;
-                    exec("exe_files\\generation_hard.exe");
-                    setcookie("difficulty", "hard", time()+3600*24*7);
-                } 
-            echo"
-        </section>
+            }
+            if(isset($_POST["medium"])&& (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
+                $size=7;
+                exec("exe_files\\generation_medium.exe");
+                $gameready=true;
+                setcookie("difficulty", "medium", time()+3600*24*7);
+            }
+            if(isset($_POST["hard"])&& (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
+                $size=9;
+                exec("exe_files\\generation_hard.exe");
+                setcookie("difficulty", "hard", time()+3600*24*7);
+            } 
 
+            echo'
+            <video id="background-video" autoplay loop muted>
+                <source src="pictures/Background_video.mp4" type="video/mp4">
+            </video>';
+        }
+    
+
+
+
+
+            if(isset($_POST['level']))
+            {
+                $requete="SELECT * FROM user_made_lvls WHERE id='".$_POST["level"]."'";
+                $resultat=$conn->query($requete);
+                if(mysqli_num_rows($resultat) > 0){
+                    /* on écrit dans le Plumber.txt la grid du niveau <choisi></choisi>*/
+                    $row = mysqli_fetch_assoc($resultat);
+                    $file=fopen("Plomber.txt","w");
+                    if(!$file){
+                        echo "Erreur d'ouverture du fichier";
+                    }
+                    else{
+                        fwrite($file,$row["grid"]);
+                        fclose($file);
+                        $gameready=true;
+                    }
+                echo '</section>';
+            }
+                echo"
             <section class='Game'>
                 <form method='post' action=''>";
+                
                 $finished=false;
                 if(isset($_COOKIE["difficulty"])){
                     echo exec("exe_files\\IsGameEnd.exe");
@@ -247,23 +261,24 @@
                                 echo "Erreur d'ouverture du fichier";
                             }
                             else{
-                            $y=($case)%($size);
-                            $x=floor($case/$size);
-                            $coord=$x." ".$y;
-                            fwrite($file,$coord);
-                            fclose($file);
-                            exec("exe_files\\Turn_".$difficulty.".exe");
-                            header("Refresh:0");
-                            if(exec("exe_files\\IsGameEnd.exe")=="1"){
-                                setcookie("mode","",time()-3600);
-                                setcookie("difficulty","",time()-3600);
-                                echo "<script>alert('You won !');</script>";
-                                
-                            }
+                                $y=($case)%($size);
+                                $x=floor($case/$size);
+                                $coord=$x." ".$y;
+                                fwrite($file,$coord);
+                                fclose($file);
+                                exec("exe_files\\Turn_".$difficulty.".exe");
+                                header("Refresh:0");
+                                if(exec("exe_files\\IsGameEnd.exe")=="1"){
+                                    setcookie("mode","",time()-3600);
+                                    setcookie("difficulty","",time()-3600);
+                                    echo "<script>alert('You won !');</script>";
+                                }
                             }
                         }
                     }
+            
                 }
+            }
             
 
         

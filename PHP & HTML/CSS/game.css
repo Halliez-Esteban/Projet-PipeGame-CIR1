@@ -140,23 +140,19 @@ top:400px;
   float:left;
 }
 
-.gameselect{
+.selection{
 /*background-image: url(../pictures/charbon.jpg);*/
 background-color: white;
 width:100%;
 height:100%;
 }
 
-.gameselect form{
+.selection form{
   position:absolute;
   left: 50%; /* à 50%/50% du parent référent */
   transform: translate(-50%);
   margin-top:75px;
   z-index:10;
-}
-
-#test{
-  background-color: white;
 }
 
 #levelA, #levelC, #levelR{
