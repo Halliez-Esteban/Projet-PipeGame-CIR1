@@ -204,13 +204,14 @@
                     if($_COOKIE["difficulty"]=="medium"){
                         $difficulty="Medium";
                         $size=7;
-                        $decor="eau";
+                        $decor="redstone";
                     }
                     if($_COOKIE["difficulty"]=="hard"){
                         $difficulty="Hard";
                         $size=9;
-                        $decor="redstone";
+                        $decor="eau";
                     }
+                    echo '</form>';
                     $file=fopen("Plomber.txt","r");
                     if(isset($size)){
                         $j=0;
@@ -221,6 +222,9 @@
                             fseek($file, $i);
                             $char=fgetc($file);
                             //affichage pour chaque type de tuyau
+                            if($j%($size)==0){
+                                echo "<br>";
+                            }
                             if($char=="A") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_verti.png'> </button>";
                             if($char=="B") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_verti.png'> </button>";
                             if($char=="C") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_horiz.png'> </button>";
@@ -246,20 +250,20 @@
                             else{
                             var_dump($case);
                             var_dump($file);
-                            $y=($case)%($size-1);
+                            $y=($case)%($size);
                             $x=floor($case/$size);
                             $coord=$x." ".$y;
                             var_dump($coord);
                             fwrite($file,$coord);
                             fclose($file);
-                            echo "debogage 1";
                             exec("exe_files\\Turn_".$difficulty.".exe");
-                            echo "debogage 2";
+                            header("Refresh:0");
+                            }
                             }
                         }
                     }
                 
-            }
+            
             else if(isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="win"){
                 var_dump($_COOKIE["mode"]);
                 echo "<h1>Vous avez gagné !</h1>";
