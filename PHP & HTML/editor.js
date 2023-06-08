@@ -677,7 +677,7 @@ buttonsubmit.addEventListener("click", ()=>{
         }
         gridInput.value = sentGrid
     }
-    else if(activeGrid === "grid7"){
+    else if(activeGrid === grid7){
         let caseFin = submittedGrid[48];
         if(caseFin === "F" || caseFin === "I"){
             submittedGrid[48] = "C";
@@ -690,13 +690,13 @@ buttonsubmit.addEventListener("click", ()=>{
         }
         gridInput.value = sentGrid
     }
-    else{
+    else if(activeGrid === grid9){
         let caseFin = submittedGrid[80];
         if(caseFin === "F" || caseFin === "I"){
-            submittedGrid[48] = "C";
+            submittedGrid[80] = "C";
         }
         else{
-            submittedGrid[48] = "B"
+            submittedGrid[80] = "B"
         }
         for(let i = 0; i<submittedGrid.length;i++){
             sentGrid+=submittedGrid[i];
