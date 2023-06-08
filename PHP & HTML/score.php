@@ -1,12 +1,3 @@
-<?php
-session_start();
-require("conn_bdd.php");
-        if (!$conn) {
-            echo "Erreur de connexion".mysqli_connect_errno();
-            die();
-        }
-?>
-
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -49,17 +40,8 @@ require("conn_bdd.php");
                             <th>Id</th>
                         </tr>
                         <?php
-                        $reqSQL = "SELECT lvl, score FROM scores AS s, name FROM users AS u WHERE s.users = u.id ORDER BY score";
-                        $resultat=$conn->query($reqSQL);
-                        if(mysqli_num_rows($resultat) > 0){
-                            while($row = mysqli_fetch_assoc($resultat)){
-                                echo"<tr>";
-                                echo"<td>".$row["lvl"]."</td>";
-                                echo"<td>".$row["score"]."</td>";
-                                echo"<td>".$row["name"]."</td>";
-                                echo"</tr>";
-                            }
-                        }
+                        require("conn_bdd.php");
+                        $reqSQL = "SELECT lvl, score FROM scores as s, name FROM users as u WHERE s.user = u.id ORDER BY score";
                         ?>
                     </table>
                 </div>

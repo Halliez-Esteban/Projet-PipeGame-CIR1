@@ -3,8 +3,8 @@
     <head>
         <meta charset="utf-8">
         <title>MayneKraft 2.0</title>
-        <link href = "CSS/game.css" rel="stylesheet">
         <script src="demo.js" defer></script>
+        <link rel="stylesheet" type="text/css" href="CSS/game.css">
     </head>
     <?php if (isset($error)): ?>
         <div class="error"><?php echo $error; ?></div>
@@ -45,12 +45,14 @@
         </header>
 
         <main>
+    <section class="selection">
         <div class="gameselect">
             <form method="post" action="">
                 <input type="submit" name="levelsAdmin" id="levelA" value="Choose in Game Levels">
                 <input type="submit" name="levelsCommunity" id="levelC" value="Choose in Community Levels">
                 <input type="submit" name="levelsRandom" id="levelR" value="Play a random Game">
             </form>
+        </div>
         <?php
         $gameready=false;
             /* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux officiels*/
@@ -99,13 +101,11 @@
         /* si l'utilisateur a choisit de prendre un niveau dans la base de données des niveaux de la communauté*/
 
         if(isset($_POST["levelsCommunity"])){
-                echo "<div id='test'>";
                 echo "<form method='post' action=''>";
                 echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
                 echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
                 echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
                 echo "</form>";
-                echo "</div>";
                 setcookie("mode", "community", time()+3600, "/");
 
         }
@@ -156,43 +156,118 @@
 
         /* si l'utilisateur a choisit de prendre un niveau aléatoire*/    
             if(isset($_POST["levelsRandom"])){
-                echo "<div id='test'>";
                 echo "<form method='post' action=''>";
                 echo "<input type='submit' name='easy' id='easy' value='Easy (5x5)'>";
                 echo "<input type='submit' name='medium' id='medium' value='Medium (7x7)'>";
                 echo "<input type='submit' name='hard' id='hard' value='Hard (9x9)'>";
                 echo "</form>";
-                echo "</div>";
                 setcookie("mode", "random", time()+3600, "/");
+
             }
                 
                 
 
-                if(isset($_POST["easy"]) && (isset($_COOKIE["mode"]) && $_COOKIE["mode"]="random")){
+                if(isset($_POST["easy"]) && (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
                     $size=5;
                     exec("exe_files\\generation_easy.exe");
+                    $file=fopen("Plomber.txt","r");
+                    $test=fread($file,filesize("Plomber.txt"));
+                    echo $test;
                     $gameready=true;
+                    setcookie("difficulty", "easy", time()+3600*24*7);
+
                 }
-                if(isset($_POST["medium"])&& (isset($_COOKIE["mode"]) && $_COOKIE["mode"]="random")){
+                if(isset($_POST["medium"])&& (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
                     $size=7;
                     exec("exe_files\\generation_medium.exe");
                     $gameready=true;
+                    setcookie("difficulty", "medium", time()+3600*24*7);
                 }
-                if(isset($_POST["hard"])&& (isset($_COOKIE["mode"]) && $_COOKIE["mode"]="random")){
-                    echo "test";
+                if(isset($_POST["hard"])&& (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
                     $size=9;
                     exec("exe_files\\generation_hard.exe");
-                    $gameready=true;
+                    setcookie("difficulty", "hard", time()+3600*24*7);
                 } 
+            echo"
+        </section>
 
-                if($gameready){
-                    header("Location: game.php");
-                }
-            ?>
-            <video id="background-video" autoplay loop muted>
-                <source src="pictures/Background_video.mp4" type="video/mp4">
-            </video>
-            </div>
+            <section class='Game'>
+                <form class='game' action=''>";
+                $finished=false;
+                if(isset($_COOKIE["difficulty"])){
+                    echo exec("exe_files\\IsGameEnd.exe");
+                    if($_COOKIE["difficulty"]=="easy"){
+                        $difficulty="Easy";
+                        $size=5;
+                        $decor="rail";
+                    }
+                    if($_COOKIE["difficulty"]=="medium"){
+                        $difficulty="Medium";
+                        $size=7;
+                        $decor="redstone";
+                    }
+                    if($_COOKIE["difficulty"]=="hard"){
+                        $difficulty="Hard";
+                        $size=9;
+                        $decor="eau";
+                    }
+                    $file=fopen("Plomber.txt","r");
+                    if(isset($size)){
+                        $j=0;
+                        for($i=0;$i<($size*$size +2*$size);$i++){
+                            fseek($file, $i);
+                            $char=fgetc($file);
+                            echo "<form method='post' action=''>";
+                            //affichage pour chaque type de tuyau
+                            if($char=="A") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_verti.png'> </button>";
+                            if($char=="B") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_verti.png'> </button>";
+                            if($char=="C") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_horiz.png'> </button>";
+                            if($char=="D") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_horiz.png'> </button>";
+                            if($char=="E") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_horiz.png'> </button>";
+                            if($char=="F") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_verti.png'> </button>";
+                            if($char=="G") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_1.png'> </button>";
+                            if($char=="H") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_2.png'> </button>";
+                            if($char=="I") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_3.png'> </button>";
+                            if($char=="J") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_4.png'> </button>";
+                            if($char=="A" || $char=="B" || $char=="C" || $char=="D" || $char=="E" || $char=="F" || $char=="G" || $char=="H" || $char=="I" || $char=="J") $j++;
+                        }
+                        //fclose($file);
+                        echo "</form>";
+
+                        if(isset($_POST['button'])){
+                            echo "DEBOGAGE";
+                            $case=$_POST['case'];
+                            $file=fopen("Coord.txt","w");
+                            if(!$file){
+                                echo "Erreur d'ouverture du fichier";
+                            }
+                            else{
+                            var_dump($case);
+                            var_dump($file);
+                            $y=($case -1)%$size;
+                            $x=floor($num/$n);
+                            $coord=$x." ".$y;
+                            fwrite($file,$coord);
+                            fclose($file);
+                            echo "debogage 1";
+                            exec("exe_files\\Turn_".$difficulty.".exe");
+                            echo "debogage 2";
+                            }
+                        }
+                    }
+                
+            }
+            else if(isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="win"){
+                var_dump($_COOKIE["mode"]);
+                echo "<h1>Vous avez gagné !</h1>";
+                setcookie("difficulty","",time()-1);
+            }
+        
+                ?>
+            </form>
+            </section>
+
+
         </main>
 
 

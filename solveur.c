@@ -1,13 +1,6 @@
 #include "plomber.h"
 
-DoubleReturn2* SolveGame(Game*game) {
-	DoubleReturn2* retour = (DoubleReturn*)malloc(sizeof(DoubleReturn));
-	if (retour == NULL) {
-		printf("Allocation échouée");
-		retour->game = game;
-		retour->valretour = false;
-		return retour;
-	}
+bool SolveGame(Game* game) {
 	Stack* pileCorner;
 	NewStack(&pileCorner, 400);
 	Stack* pileGame;
@@ -21,15 +14,7 @@ DoubleReturn2* SolveGame(Game*game) {
 	}
 	push(pileCorner, currentPipe);
 	Pipe* previousPipe = (Pipe*)malloc(sizeof(Pipe));
-	if (previousPipe == NULL) {
-		printf("Allocation échouée");
-		retour->game = game;
-		retour->valretour = false;
-		return retour;
-	}
-	DoubleReturn*variables=TakeNextPipe(currentPipe, previousPipe,game);
-	previousPipe = variables->previousPipe;
-	currentPipe = variables->currentPipe;
+	TakeNextPipe(currentPipe, previousPipe, game);
 	if(currentPipe->x==-1) pull(pileCorner, currentPipe);
 	while (currentPipe->x != game->end->x && currentPipe->y != game->end->y) {
 		push(pileGame, currentPipe);
@@ -59,7 +44,7 @@ DoubleReturn2* SolveGame(Game*game) {
 				nextPipe = game->tab[currentPipe->x - 1][currentPipe->y];
 			}
 			for (int i = 0; i < (a.stackNbElemts); i++) {
-				if (nextPipe->x == a.tab[i]->x && nextPipe->y == a.tab[i]->y) {
+				if (nextPipe->x == a.tab[i].x && nextPipe->y == a.tab[i].y) {
 					pull(pileCorner, currentPipe);
 					turn(currentPipe);
 					while (ConnectedPipe(currentPipe, previousPipe) != true) {
@@ -68,25 +53,14 @@ DoubleReturn2* SolveGame(Game*game) {
 				}
 			}
 		}
-		DoubleReturn* variables = TakeNextPipe(currentPipe, previousPipe, game);
-		previousPipe = variables->previousPipe;
-		currentPipe = variables->currentPipe;
-		if (currentPipe->x == -1) {
-			if (pull(pileCorner, currentPipe) == EXIT_FAILURE) {
-				printf("Aucune solution trouvée");
-				retour->game = game;
-				retour->valretour = false;
-				return retour;
-			}
-		}
-		else if(isCorner(currentPipe) == true) {
+		TakeNextPipe(currentPipe, previousPipe, game);
+		if (currentPipe->x == -1) pull(pileCorner, currentPipe);
+		if (isCorner(currentPipe) == true) {
 			push(pileCorner, currentPipe);
 		}
 		if (isStackEmpty(pileCorner) && ((currentPipe->direction[UP] == 1 && currentPipe->y == 0) || (currentPipe->direction[RIGHT] == 1 && currentPipe->x == sqrt(game->size)) - 1 || (currentPipe->direction[DOWN] == 1 && currentPipe->y == sqrt(game->size)) || (currentPipe->direction[LEFT] == 1 && currentPipe->x == 0))) {
 			printf("Aucune solution trouvée");
-			retour->game = game;
-			retour->valretour = false;
-			return retour;
+			return false;
 			/*for (int i = 0; i < sqrt(game->size); i++) {
 				for (int j = 0; j < sqrt(game->size); j++) {
 					free(game->tab[i][j]);
@@ -101,7 +75,5 @@ DoubleReturn2* SolveGame(Game*game) {
 		turn(currentPipe);
 	}
 	printf("Une solution a été trouvée");
-	retour->game = game;
-	retour->valretour = true;
-	return retour;
+	return true;
 }

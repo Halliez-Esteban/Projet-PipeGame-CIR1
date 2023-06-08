@@ -38,7 +38,7 @@
                 echo"<img src='pictures/creeper.jpeg' id='creeper'>";
                 echo "<p class='hello'>You are connected !</p>";
                 echo "<p class='hello1'>Welcome ".$_SESSION["name"]." !</p>";
-                echo "<a href='game.php' class='play'>Play</a>";
+                echo "<a href='selection.php' class='play'>Play</a>";
                 echo "<a href='logout.php' class='log'>Log out here</a>";
             }
 

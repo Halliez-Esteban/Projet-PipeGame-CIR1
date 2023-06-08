@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Jun 08, 2023 at 09:05 AM
+-- Generation Time: Jun 07, 2023 at 04:42 PM
 -- Server version: 5.7.24
 -- PHP Version: 8.0.1
 
@@ -30,17 +30,8 @@ SET time_zone = "+00:00";
 CREATE TABLE `levels` (
   `lvl_id` int(11) NOT NULL,
   `difficulty` enum('test','easy','medium','hard') NOT NULL,
-  `grid` varchar(100) NOT NULL
+  `grid` varchar(81) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Dumping data for table `levels`
---
-
-INSERT INTO `levels` (`lvl_id`, `difficulty`, `grid`) VALUES
-(1, 'easy', 'BEGIG\r\nEGEFI\r\nJGEGH\r\nEHEHJ\r\nIIGED'),
-(2, 'medium', 'AEFJEIJ\r\nEJEJIGJ\r\nIFGEFFI\r\nEEFGFEH\r\nGGFEHFG\r\nFEJEFEE\r\nIEGEHJC'),
-(3, 'hard', 'AHFFGFFFI\r\nFEIFEFFEJ\r\nEFFHEFJFE\r\nEFEFGFEEF\r\nHHFEFIEFJ\r\nFEFHEEFFG\r\nEIFFEJEEI\r\nEEGHJFEEE\r\nGFEHEEJFC');
 
 -- --------------------------------------------------------
 
@@ -85,8 +76,15 @@ CREATE TABLE `user_made_lvls` (
   `id` int(11) NOT NULL,
   `difficulty` enum('test','easy','medium','hard') NOT NULL,
   `creator_id` int(11) NOT NULL,
-  `grid` varchar(100) NOT NULL
+  `grid` varchar(81) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `user_made_lvls`
+--
+
+INSERT INTO `user_made_lvls` (`id`, `difficulty`, `creator_id`, `grid`) VALUES
+(1, 'easy', 1, 'BEGIG\r\nEGEFI\r\nJGEGH\r\nEHEHJ\r\nIIGED');
 
 --
 -- Indexes for dumped tables
@@ -127,7 +125,7 @@ ALTER TABLE `user_made_lvls`
 -- AUTO_INCREMENT for table `levels`
 --
 ALTER TABLE `levels`
-  MODIFY `lvl_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `lvl_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `scores`
@@ -145,7 +143,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `user_made_lvls`
 --
 ALTER TABLE `user_made_lvls`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
