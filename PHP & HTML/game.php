@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <title>MayneKraft 2.0</title>
         <script src="demo.js" defer></script>
-        <link rel="stylesheet" type="text/css" href="CSS/game.css">
+        <link rel="stylesheet" type="text/css" href="CSS/game.cs">
     </head>
     <?php if (isset($error)): ?>
         <div class="error"><?php echo $error; ?></div>
@@ -192,7 +192,7 @@
         </section>
 
             <section class='Game'>
-                <form class='game' action=''>";
+                <form method='post' action=''>";
                 $finished=false;
                 if(isset($_COOKIE["difficulty"])){
                     echo exec("exe_files\\IsGameEnd.exe");
@@ -214,10 +214,12 @@
                     $file=fopen("Plomber.txt","r");
                     if(isset($size)){
                         $j=0;
+                        ?>
+                        <form method = 'post' action=''>
+                        <?php
                         for($i=0;$i<($size*$size +2*$size);$i++){
                             fseek($file, $i);
                             $char=fgetc($file);
-                            echo "<form method='post' action=''>";
                             //affichage pour chaque type de tuyau
                             if($char=="A") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_verti.png'> </button>";
                             if($char=="B") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_verti.png'> </button>";
@@ -236,7 +238,7 @@
 
                         if(isset($_POST['button'])){
                             echo "DEBOGAGE";
-                            $case=$_POST['case'];
+                            $case=$_POST['button'];
                             $file=fopen("Coord.txt","w");
                             if(!$file){
                                 echo "Erreur d'ouverture du fichier";
@@ -244,9 +246,10 @@
                             else{
                             var_dump($case);
                             var_dump($file);
-                            $y=($case -1)%$size;
-                            $x=floor($num/$n);
+                            $y=($case)%($size-1);
+                            $x=floor($case/$size);
                             $coord=$x." ".$y;
+                            var_dump($coord);
                             fwrite($file,$coord);
                             fclose($file);
                             echo "debogage 1";
