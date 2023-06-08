@@ -489,7 +489,7 @@ buttonreds.addEventListener("click", ()=>{
         buttonredt.classList.remove("selected");
     }
     selectedTile = "reds";
-    buttonreds.classList.remove("selected");
+    buttonreds.classList.setAttribute("selected", "true");
     buttonCancel.removeAttribute("disabled");
 });
 
@@ -498,7 +498,7 @@ buttonredt.addEventListener("click", ()=>{
         buttonreds.classList.remove("selected");
     }
     selectedTile = "redt";
-    buttonredt.classList.remove("selected");
+    buttonredt.classList.setAttribute("selected", "true");
     buttonCancel.removeAttribute("disabled");
 });
 
