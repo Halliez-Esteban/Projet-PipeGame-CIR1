@@ -133,9 +133,9 @@ width:97.5px;
 top:400px;
 }
 
-.game{
+.Game{
   background-image: url(../pictures/charbon.jpg);
-  width:70%;
+  width:100%;
   height:100%;
   float:left;
 }
@@ -298,7 +298,6 @@ margin-top:70px;
 }
 
 .Game form{
-  ;
   float:left;
 }
 

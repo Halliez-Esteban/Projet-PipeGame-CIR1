@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <title>MayneKraft 2.0</title>
         <script src="demo.js" defer></script>
-        <link rel="stylesheet" type="text/css" href="CSS/game.cs">
+        <link rel="stylesheet" type="text/css" href="CSS/game.css">
     </head>
     <?php if (isset($error)): ?>
         <div class="error"><?php echo $error; ?></div>
@@ -318,6 +318,25 @@
                                 header("Refresh:0");
                             }
                         }
+                        echo'
+                        <section class="menu">
+                        <form method="post" action="">
+                            <legend>Chronometer</legend>
+                            <div id="chrono">
+                                <span id="timer">0:0:0:0</span>
+                            </div>
+        
+                            <legend>Number of tiles rotated</legend>
+                            <div id="nbrota">
+                            </div>
+        
+                            <input type="submit" name="reset" id="reset" value="RESET"/>
+                            <input type="submit" name="newgame" id="newgame" value="NEW GAME"/>
+                            <button id="demoverif" onclick="return false">SOLVE</button>
+                        </form>
+                        
+                    </section>
+                    </section>';
                     }
             }
         }
