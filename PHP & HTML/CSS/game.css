@@ -140,16 +140,35 @@ top:400px;
   float:left;
 }
 
-.Game>form{
+.Game .form_game{
   margin: 20px;
   margin-left:100px;
 }
 
-.victory{
+.form_victory{
   height:400px;
 }
 
+.victory input{
+  position:absolute;
+  color:white;
+  top:200px;
+  left: 50%; /* à 50%/50% du parent référent */
+  transform: translate(-50%);
+  padding: 5px;
+  margin:5px;
+  margin-top:10px;
+  background-image: url(../pictures/stone.png);
+  text-decoration: none;
+  border:1px solid black;
+  border-radius:3px;
+  width:200px;
+  height:30px;
+}
 
+.victory input:hover{
+  background-image: url(../pictures/stone2.png);
+}
 
 .Game h1{
   position:absolute;
@@ -401,11 +420,13 @@ margin-bottom:40px;
 .case{
 border: solid 0.5px white;
 cursor: pointer;
+width: 70px;
+height: 70px;
 }
 
 .case img{
-width: 70px;
-height: 70px;
+width: 100%;
+height: 100%;
 }
 
 .rotate1{

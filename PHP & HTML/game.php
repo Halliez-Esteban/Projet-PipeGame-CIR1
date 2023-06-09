@@ -206,10 +206,6 @@
                 <source src="pictures/Background_video.mp4" type="video/mp4">
             </video>';
         }
-    
-
-
-
 
             if(isset($_COOKIE["difficulty"]))
             {   
@@ -232,7 +228,7 @@
                 echo '</section>';
                 }
                 echo"
-            <section class='Game'>";
+                <section class='Game'>";
                 if(isset($_COOKIE["difficulty"])){
                     if($_COOKIE["difficulty"]=="easy"){
                         $difficulty="Easy";
@@ -256,91 +252,97 @@
                     $file=fopen("Plomber.txt","r");
                     if(isset($size)){
                         $j=0;
-                        ?>
-                        <form method = 'post' action=''>
-                        <?php
-                            //vérification victoire
-                            exec("exe_files\\Is_Game_End_".$difficulty.".exe");
-                            $file=fopen("Coord.txt","r");
-                                    $char=fgetc($file);
-                                    if($char=="1"){
-                                        $score=0;
-                                        $score=($size*$size)-$nbcoup;
-                                        echo "<h1>Victoire ! Votre score est de".$score."</h1>";
-                                        echo "<form method='post action=''>
-                                         <input type='submit' name='back' id='back' value='Retour au lobby'>
-                                         </form>";
-                                        if(isset($_POST['back'])){
-                                            setcookie("difficulty", "", time()-3600);
-                                            setcookie("mode", "", time()-3600);
-                                            fclose($file);
-                                            header("Refresh:0");
-                                        }
-                                    }
-                                
-                        else{     
+                        //vérification victoire
+                        echo "<form class='form_victory' method='post' action=''>";
+                        exec("exe_files\\Is_Game_End_".$difficulty.".exe");
+                        $file=fopen("Coord.txt","r");
+                        $char=fgetc($file);
 
-                        for($i=0;$i<($size*$size +2*$size);$i++){
-                            $file=fopen("Plomber.txt","r");
-
-                            fseek($file, $i);
-                            $char=fgetc($file);
-                            //affichage pour chaque type de tuyau
-                            if($j%($size)==0){
-                                echo "<br>";
-                            }
-                            if($char=="A") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_haut.png'> </button>";
-                            if($char=="B") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_droite.png'> </button>";
-                            if($char=="C") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_bas.png'> </button>";
-                            if($char=="D") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_gauche.png'> </button>";
-                            if($char=="E") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_horiz.png'> </button>";
-                            if($char=="F") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_verti.png'> </button>";
-                            if($char=="G") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_1.png'> </button>";
-                            if($char=="H") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_2.png'> </button>";
-                            if($char=="I") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_3.png'> </button>";
-                            if($char=="J") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_4.png'> </button>";
-                            if($char=="A" || $char=="B" || $char=="C" || $char=="D" || $char=="E" || $char=="F" || $char=="G" || $char=="H" || $char=="I" || $char=="J") $j++;
-                        }
-                        fclose($file);
-                        echo "</form>";
-                        if(isset($_POST['button'])){
-                            $nbcoup++;
-                            $case=$_POST['button'];
-                            $file=fopen("Coord.txt","w");
-                            if(!$file){
-                                echo "Erreur d'ouverture du fichier";
-                            }
-                            else{
-                                $y=($case)%($size);
-                                $x=floor($case/$size);
-                                $coord=$x." ".$y;
-                                fwrite($file,$coord);
+                        if($char=="1"){
+                            $score=0;
+                            $score=($size*$size)-$nbcoup;
+                            echo "<h1>Victoire ! Votre score est de".$score."</h1>
+                                 <input type='submit' name='back' id='back' value='Retour au lobby'>";
+                                 
+                                 
+                            if(isset($_POST['back'])){
+                                setcookie("difficulty", "", time()-3600);
+                                setcookie("mode", "", time()-3600);
                                 fclose($file);
-                                exec("exe_files\\Turn_".$difficulty.".exe");
-                                setcookie("nbcoup",$_COOKIE["nbcoup"]+1,time()+3600*24*7);
                                 header("Refresh:0");
                             }
+                            
                         }
 
-                        echo'
-                        <section class="menu">
-                        <form method="post" action="">
-        
+                        
+                        echo '</form>';
+                        ?>
+                        <?php
+                        else{  
+                            echo '<form method = "post" action="" class="form_game">';  
+                            for($i=0;$i<($size*$size +2*$size);$i++)
+                            {
+                                $file=fopen("Plomber.txt","r");
+
+                                fseek($file, $i);
+                                $char=fgetc($file);
+                                //affichage pour chaque type de tuyau
+                                if($j%($size)==0){
+                                    echo "<br>";
+                                }
+                                if($char=="A") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_haut.png'> </button>";
+                                if($char=="B") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_droite.png'> </button>";
+                                if($char=="C") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_bas.png'> </button>";
+                                if($char=="D") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_gauche.png'> </button>";
+                                if($char=="E") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_horiz.png'> </button>";
+                                if($char=="F") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_verti.png'> </button>";
+                                if($char=="G") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_1.png'> </button>";
+                                if($char=="H") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_2.png'> </button>";
+                                if($char=="I") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_3.png'> </button>";
+                                if($char=="J") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_4.png'> </button>";
+                                if($char=="A" || $char=="B" || $char=="C" || $char=="D" || $char=="E" || $char=="F" || $char=="G" || $char=="H" || $char=="I" || $char=="J") $j++;
+                            }
+
+                            fclose($file);
+                            echo "</form>";
+                            if(isset($_POST['button'])){
+                                $nbcoup++;
+                                $case=$_POST['button'];
+                                $file=fopen("Coord.txt","w");
+                                if(!$file){
+                                    echo "Erreur d'ouverture du fichier";
+                                }
+                                else{
+                                    $y=($case)%($size);
+                                    $x=floor($case/$size);
+                                    $coord=$x." ".$y;
+                                    fwrite($file,$coord);
+                                    fclose($file);
+                                    exec("exe_files\\Turn_".$difficulty.".exe");
+                                    setcookie("nbcoup",$_COOKIE["nbcoup"]+1,time()+3600*24*7);
+                                    header("Refresh:0");
+                                }
+                            }
+
+                            echo'
+                            <section class="menu">
+                            <form method="post" action="">
+                            
                             <legend>Number of tiles rotated</legend>
                             <div id="nbrota">';
-                        echo $_COOKIE["nbcoup"];
-                        echo '
+                            echo $_COOKIE["nbcoup"];
+                            echo '
                             </div>
                             <input type="submit" name="reset" id="reset" value="RESET"/>
                             <input type="submit" name="newgame" id="newgame" value="NEW GAME"/>
                             <button id="demoverif" onclick="return false">SOLVE</button>
-                        </form>
+                            </form>
                         
-                    </section>
-                    </section>';
+                            </section>
+                            </section>';
+                        }
                     }
             }
-        }
             
                 
             
