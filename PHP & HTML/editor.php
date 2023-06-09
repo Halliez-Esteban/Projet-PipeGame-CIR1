@@ -193,29 +193,30 @@ if(!isset($_SESSION["name"])){
             </div>
             </div>
             <div class="tools">
-                <div>Choose a grid type</div>
+                <h2>Choose a grid type</h2>
                 <button id="b5x5">5x5</button>
                 <button id="b7x7">7x7</button>
                 <button id="b9x9">9x9</button>
+                <br>
                 <button id="rotate">Change to 'Rotating'</button>
                 <button id="cancel">Stop placing</button>
-                <br><br>
-                <div>Add a tile</div>
                 <br>
-                <div>Rails</div>
+                <h2>Add a tile</h2>
+                <br>
+                <h3>Rails</h3>
                 <button id="rastraight"><img src="pictures/rail_droit.png"></button>
                 <button id="raturn"><img src="pictures/rail_courbe_1.png"></button>
-                <br><br>
-                <div>Water</div>
+                <br>
+                <h3>Water</h3>
                 <button id="wstraight"><img src="pictures/eau_droit_plein.png"></button>
                 <button id="wturn"><img src="pictures/eau_courbe_plein.png"></button>
-                <br><br>
-                <div>Redstone</div>
+                <br>
+                <h3>Redstone</h3>
                 <button id="restraight"><img src="pictures/redstone_droit_plein.png"></button>
                 <button id="return"><img src="pictures/redstone_courbe_plein.png"></button>
-                <br><br>
+                <br>
                 <button id="clear">Delete all tiles placed</button>
-                <br><br>
+                <br>
                 <form action="submit_level.php" method="post">
                     <input id="gridInput" type="text" name="grid" hidden>
                     <input id="submit" type="submit" name="submit" value="Submit your level" disabled>

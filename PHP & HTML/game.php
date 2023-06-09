@@ -93,12 +93,11 @@
             $resultat=$conn->query($requete);
             if(mysqli_num_rows($resultat) > 0){
                 echo "<div id='test'>";
+                echo "<form method='post' action=''>";
                 while($row = mysqli_fetch_assoc($resultat)){
-                    echo "<form method='post' action=''>";
                     echo "<input type='submit' name='level' id='level' value='".$row["lvl_id"]."'>";
-                    echo "</form>";
-                    echo "<br>";
                 }
+                echo "</form>";
                 echo '</div>';
             }
             else{
@@ -144,13 +143,12 @@
             $resultat =$conn->query($requete);
             if(mysqli_num_rows($resultat) > 0){
                 echo "<div id='test'>";
+                echo "<form method='post' action=''>";
                 while($row = mysqli_fetch_assoc($resultat)){
-                    echo "<form method='post' action=''>";
                     echo "<input type='submit' name='level' id='level' value='".$row["id"]."'>";
-                    echo "</form>";
-                    echo "<br>";
 
                 }
+                echo "</form>";
                 echo "</div>";
                 
             }
