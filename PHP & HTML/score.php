@@ -45,27 +45,28 @@ require("conn_bdd.php");
                     <h3>Scoreboard</h3>
                     <table>
                         <tr>
-                            <th>Level</th>
+                            <th>Rank</th>
                             <th>Highscore</th>
                             <th>Username</th>
                         </tr>
                         <?php
-                    $reqSQL = "SELECT score,lvl,user FROM scores ORDER BY lvl ASC, score DESC";
+                    $reqSQL = "SELECT score,user FROM score ORDER BY score DESC";
                         $resultat=$conn->query($reqSQL);
                         if(!$resultat){
                             echo"Erreur de requête SQL";
                             die();}
                         if(mysqli_num_rows($resultat) > 0){
-                            while($row = mysqli_fetch_assoc($resultat)){
+                            $classement=1;
+                            while(($row = mysqli_fetch_assoc($resultat)) && $classement<=10){
                                 echo"<tr>";
-                                echo"<td class='case'>".$row["lvl"]."</td>";
+                                echo"<td class='case'>".$classement."</td>";
                                 echo"<td class='case'>".$row["score"]."</td>";
-                                $reqSQL2 = "SELECT name FROM users WHERE id = ".$row["user"];
-                                $resultat2=$conn->query($reqSQL2);
-                                $row2 = $resultat2->fetch_assoc();
-                                echo "<td class='case'>".$row2["name"]."</td>";
+                                echo "<td class='case'>".$row["user"]."</td>";
                                 echo"</tr>";
+                                $classement++;
                             }
+                            $name=$_SESSION["name"];
+                            
                         }
                         ?>
                     </table>

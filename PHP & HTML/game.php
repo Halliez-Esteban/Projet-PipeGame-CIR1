@@ -261,14 +261,21 @@
                     if($char=="1")
                     {
                         echo "<form class='form_victory' method='post' action=''>";
-                        $score=0;
-                        $score=($size*$size)-$nbcoup;
-                        echo "<h1>Victoire ! Votre score est de ".$score."</h1>
+                        $score=($size**3)-$_COOKIE["nbcoup"];
+                        echo "<h1>";
+                        echo "</h1>";
+                        echo "<h1>You win ! Score:".$score."</h1>
                              <input type='submit' name='back' id='back' value='Retour au lobby'>";
-                             
+                             //on ajoute le score dans la table score de la bdd
+                             $name=$_SESSION["name"];
+                             $difficulty=$_COOKIE["difficulty"];
+                            $requete="INSERT INTO score (user, score, difficulty) VALUES ('$name','$score','$difficulty')";
+                            $resultat=$conn->query($requete);
+
                         if(isset($_POST['back'])){
                             setcookie("difficulty", "", time()-3600);
                             setcookie("mode", "", time()-3600);
+                            setcookie("nbcoup","",time()-3600);
                             fclose($file);
                             header("Refresh:0");
                         }     
