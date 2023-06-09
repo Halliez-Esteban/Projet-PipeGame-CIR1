@@ -46,7 +46,9 @@
 
         <main>
         <?php
-        $nbcoup=0;
+        if(!isset($_COOKIE["nbcoup"])){
+        setcookie("nbcoup","0",time()+3600*24*7);
+        }
         if(!isset($_POST["level"]) && !isset($_COOKIE["difficulty"]) && !isset($_POST["mode"])){
             echo'
         <section class="selection">
@@ -252,7 +254,6 @@
 
                     }
                 }
-                    $file=fopen("Plomber.txt","r");
                     if(isset($size)){
                         $j=0;
                         ?>
@@ -264,7 +265,7 @@
                                     $char=fgetc($file);
                                     if($char=="1"){
                                         $score=0;
-                                        $score=($size*$size)-$nbcoup;
+                                        $score=($size*$size)-$_COOKIE["nbcoup"];
                                         echo "<h1>Victoire ! Votre score est de".$score."</h1>";
                                         echo "<form method='post action=''>
                                          <input type='submit' name='back' id='back' value='Retour au lobby'>
@@ -302,7 +303,7 @@
                         fclose($file);
                         echo "</form>";
                         if(isset($_POST['button'])){
-                            $nbcoup++;
+                            setcookie("nbcoup",$_COOKIE["nbcoup"]+1,time()+3600*24*7);
                             $case=$_POST['button'];
                             $file=fopen("Coord.txt","w");
                             if(!$file){
@@ -321,13 +322,10 @@
                         echo'
                         <section class="menu">
                         <form method="post" action="">
-                            <legend>Chronometer</legend>
-                            <div id="chrono">
-                                <span id="timer">0:0:0:0</span>
-                            </div>
-        
                             <legend>Number of tiles rotated</legend>
-                            <div id="nbrota">
+                            <div id="nbrota">';
+                                echo $_COOKIE["nbcoup"];
+                                echo'
                             </div>
         
                             <input type="submit" name="reset" id="reset" value="RESET"/>
