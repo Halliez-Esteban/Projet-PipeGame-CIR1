@@ -4,6 +4,7 @@
 
 .case{
     border: solid 0.5px black;
+    background-color:white;
     cursor: pointer;
 }
 
@@ -88,7 +89,7 @@ body {
       "accueil"
       "footer";
     grid-template-columns: 100%;
-    grid-template-rows: 30px 160vh 250px;
+    grid-template-rows: 30px auto 250px;
 }
 
 header {
@@ -110,6 +111,7 @@ main {
     margin-top:30px;
     grid-area: accueil;
     border-bottom:2px solid white;
+    background-image: url(../pictures/andesite.png);
 }
 
 header>a{
@@ -167,7 +169,7 @@ header ul li {
 }
 
 .grids{
-    width:70%;
+    width:70%-2px;
     height:100%;
     float:left;
 }
@@ -175,15 +177,26 @@ header ul li {
     background-image: url(../pictures/dirt.jpg);
     width:30%;
     height:100%;
-    display:inline-block;
+    display:inline;
+    border-left:2px solid rgb(84, 84, 84);
+    float:right;
+    padding-bottom:50px;
 }
 
 #rastraight, #raturn, #restraight, #return, #wstraight, #wturn{
-    width: 30%;
-    height: 15%;
+    width: 100px;
+    height: 100px;
     border-radius:10px;
-    margin-right: 25px;
-    margin-left: 35px;
+    margin:20px;
+}
+#rastraight, #restraight,#wstraight{
+    clear:left;
+    margin-left:45px;
+}
+
+#raturn,#return,#wturn{
+    float:right;
+    margin-right:45px;
 }
 
 button img{
@@ -191,20 +204,48 @@ button img{
     height: 60%;
 }
 
-.tools div{
+.tools h2{
     text-align:center;
     font-size:20px;
     padding-top:5px;
     color: white;
+    margin:20px;
+    margin-top:25px;
+}
+
+.tools h3{
+    text-align:center;
+    font-size:16px;
+    padding-top:5px;
+    color: white;
+    background-color:gray;
 }
 
 #b5x5, #b7x7, #b9x9, #rotate, #clear, #cancel, #submit{
     display:block;
-    margin:auto;
     height:30px;
     width:200px;
     background-color:#392A16;
     color: white;
+    border-radius:5px;
+    margin:10px;
+    margin:10px auto auto auto;
+}
+
+#clear{
+    margin-top:50px;
+}
+
+#b5x5:hover, #b7x7:hover, #b9x9:hover,#rotate:hover, #clear:hover, #cancel:hover, #submit:hover{
+    cursor:pointer;
+}
+
+#rotate,#cancel,#submit,#clear{
+    background-image: url(../pictures/stone.png);
+}
+
+#rotate:hover, #clear:hover, #cancel:hover, #submit:hover{
+    background-image: url(../pictures/stone2.png);
 }
 
 footer {
