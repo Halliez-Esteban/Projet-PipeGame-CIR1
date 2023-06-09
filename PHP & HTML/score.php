@@ -1,6 +1,16 @@
 
 <!DOCTYPE html>
-<html lang="fr">
+<?php 
+require("conn_bdd.php");
+        session_start();
+        $conn=mysqli_connect($servername, $username, $password, $database);
+
+        if (!$conn) {
+            echo "Erreur de connexion".mysqli_connect_errno();
+            die();
+        }
+?>
+        <html lang="fr">
     <head>
         <meta charset="utf-8">
         <link href="CSS/score.css" rel="stylesheet">
