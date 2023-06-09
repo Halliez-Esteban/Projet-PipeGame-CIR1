@@ -316,17 +316,9 @@ height:50px;
 width:200px;
 background-color:white;
 border:2px solid black;
+border-radius:5px;
 font-size: 32px;
 text-align: center;
-}
-
-.menu #chrono{
-display:block;
-margin:auto;
-height:50px;
-width:200px;
-background-color:white;
-border:2px solid black;
 }
 
 #reset,#newgame,#demoverif{
