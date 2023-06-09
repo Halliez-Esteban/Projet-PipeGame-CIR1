@@ -263,7 +263,7 @@
                         echo "<form class='form_victory' method='post' action=''>";
                         $score=0;
                         $score=($size*$size)-$nbcoup;
-                        echo "<h1>Victoire ! Votre score est de".$score."</h1>
+                        echo "<h1>Victoire ! Votre score est de ".$score."</h1>
                              <input type='submit' name='back' id='back' value='Retour au lobby'>";
                              
                         if(isset($_POST['back'])){

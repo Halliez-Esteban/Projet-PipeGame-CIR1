@@ -149,7 +149,7 @@ top:400px;
   height:400px;
 }
 
-.victory input{
+.form_victory input{
   position:absolute;
   color:white;
   top:200px;
@@ -166,8 +166,9 @@ top:400px;
   height:30px;
 }
 
-.victory input:hover{
+.form_victory input:hover{
   background-image: url(../pictures/stone2.png);
+  cursor:pointer;
 }
 
 .Game h1{
