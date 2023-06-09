@@ -270,7 +270,7 @@ for(let i = 0; i < cases5.length; i++){
             }
             else if(selectedTile === "railt"){
                 let image = document.createElement("img");
-                image.src = "pictures/rail_courbe.png";
+                image.src = "pictures/rail_courbe_1.png";
                 image.classList.add("img5");
                 if(cases5[i].children !== null){
                     while(cases5[i].firstChild){
@@ -300,7 +300,7 @@ for(let i = 0; i < cases7.length; i++){
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
-                        if(src === "pictures/eau_droit.png"){
+                        if(src === "pictures/eau_droit_plein.png"){
                             submittedGrid[i] = "F";
                         }
                         else{
@@ -310,7 +310,7 @@ for(let i = 0; i < cases7.length; i++){
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
-                        if(src === "pictures/eau_droit.png"){
+                        if(src === "pictures/eau_droit_plein.png"){
                             submittedGrid[i] = "E";
                         }
                         else{
@@ -319,7 +319,7 @@ for(let i = 0; i < cases7.length; i++){
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
-                        if(src === "pictures/eau_droit.png"){
+                        if(src === "pictures/eau_droit_plein.png"){
                             submittedGrid[i]= "F";
                         }
                         else{
@@ -328,7 +328,7 @@ for(let i = 0; i < cases7.length; i++){
                     }
                     else{
                         image.classList.add("rotate1");
-                        if(src === "pictures/eau_droit.png"){
+                        if(src === "pictures/eau_droit_plein.png"){
                             submittedGrid[i] = "E";
                         }
                         else{
@@ -339,7 +339,7 @@ for(let i = 0; i < cases7.length; i++){
             }
             else if(selectedTile === "waters"){
                 let image = document.createElement("img");
-                image.src = "pictures/eau_droit.png";
+                image.src = "pictures/eau_droit_plein.png";
                 image.classList.add("img7");
                 if(cases7[i].children !== null){
                     while(cases7[i].firstChild){
@@ -357,7 +357,7 @@ for(let i = 0; i < cases7.length; i++){
             }
             else if(selectedTile === "watert"){
                 let image = document.createElement("img");
-                image.src = "pictures/eau_courbe.png";
+                image.src = "pictures/eau_courbe_plein.png";
                 image.classList.add("img7");
                 if(cases7[i].children !== null){
                     while(cases7[i].firstChild){
@@ -389,7 +389,7 @@ for(let i = 0; i < cases9.length; i++){
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
-                        if(src === "pictures/redstone_droit.png"){
+                        if(src === "pictures/redstone_droit_plein.png"){
                             submittedGrid[i] = "F";
                         }
                         else{
@@ -399,7 +399,7 @@ for(let i = 0; i < cases9.length; i++){
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
-                        if(src === "pictures/redstone_droit.png"){
+                        if(src === "pictures/redstone_droit_plein.png"){
                             submittedGrid[i] = "E";
                         }
                         else{
@@ -408,7 +408,7 @@ for(let i = 0; i < cases9.length; i++){
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
-                        if(src === "pictures/redstone_droit.png"){
+                        if(src === "pictures/redstone_droit_plein.png"){
                             submittedGrid[i] = "F";
                         }
                         else{
@@ -417,7 +417,7 @@ for(let i = 0; i < cases9.length; i++){
                     }
                     else{
                         image.classList.add("rotate1");
-                        if(src === "pictures/redstone_droit.png"){
+                        if(src === "pictures/redstone_droit_plein.png"){
                             submittedGrid[i] = "E";
                         }
                         else{
@@ -428,7 +428,7 @@ for(let i = 0; i < cases9.length; i++){
             }
             else if(selectedTile === "reds"){
                 let image = document.createElement("img");
-                image.src = "pictures/redstone_droit.png";
+                image.src = "pictures/redstone_droit_plein.png";
                 image.classList.add("img9");
                 if(cases9[i].children !== null){
                     while(cases9[i].firstChild){
@@ -446,7 +446,7 @@ for(let i = 0; i < cases9.length; i++){
             }
             else if(selectedTile === "redt"){
                 let image = document.createElement("img");
-                image.src = "pictures/redstone_courbe.png";
+                image.src = "pictures/redstone_courbe_plein.png";
                 image.classList.add("img9");
                 if(cases9[i].children !== null){
                     while(cases9[i].firstChild){
@@ -658,75 +658,49 @@ buttonCancel.addEventListener("click", ()=>{
 buttonsubmit.addEventListener("click", ()=>{
     let caseDebut = submittedGrid[0];
     let sentGrid = "";
-    if(1 === 1){
-        if(caseDebut !== "F" || caseDebut !== "G" || caseDebut !== "I" || caseDebut !== "E"){
-            alert("Please rotate the entry tile so the level can be started");
-            return;
-        }
-        else {
-            if(caseDebut === "I" || caseDebut === "E"){
-                submittedGrid[0] = "D";
-            }
-            else{
-                submittedGrid[0] = "A"
-            }
-        }
+    if(caseDebut === "I" || caseDebut === "E"){
+        submittedGrid[0] = "D";
+    }
+    else if(caseDebut === "G" || caseDebut === "F"){
+        submittedGrid[0] = "A"
     }
     if(activeGrid === grid5){
-        let caseFin = submittedGrid[24];
-        if(caseFin !== "G" || caseFin !== "E" || caseFin !== "F" || caseFin !== "I"){
-            alert("Please rotate the exit tile so the level can be finished");
-            return;
+        let caseFin = submittedGrid[24]; 
+        if(caseFin === "F" || caseFin === "I"){
+            submittedGrid[24] = "C";
         }
-        else{ 
-            if(caseFin === "F" || caseFin === "I"){
-                submittedGrid[24] = "C";
-            }
-            else{
-                submittedGrid[24] = "B"
-            }
-            for(let i = 0; i<submittedGrid.length;i++){
-                sentGrid+=submittedGrid[i];
-            }
-            gridInput.value = sentGrid
+        else if(caseFin === "G" || caseFin === "E"){
+            submittedGrid[24] = "B"
         }
+        for(let i = 0; i<submittedGrid.length;i++){
+            sentGrid+=submittedGrid[i];
+        }
+        gridInput.value = sentGrid
     }
     else if(activeGrid === "grid7"){
         let caseFin = submittedGrid[48];
-        if(caseFin !== "G" || caseFin !== "E" || caseFin !== "F" || caseFin !== "I"){
-            alert("Please rotate the exit tile so the level can be finished");
-            return;
+        if(caseFin === "F" || caseFin === "I"){
+            submittedGrid[48] = "C";
         }
-        else{ 
-            if(caseFin === "F" || caseFin === "I"){
-                submittedGrid[48] = "C";
-            }
-            else{
-                submittedGrid[48] = "B"
-            }
-            for(let i = 0; i<submittedGrid.length;i++){
-                sentGrid+=submittedGrid[i];
-            }
-            gridInput.value = sentGrid
+        else if(caseFin === "G" || caseFin === "E"){
+            submittedGrid[48] = "B"
         }
+        for(let i = 0; i<submittedGrid.length;i++){
+            sentGrid+=submittedGrid[i];
+        }
+        gridInput.value = sentGrid
     }
     else{
         let caseFin = submittedGrid[80];
-        if(caseFin !== "G" || caseFin !== "E" || caseFin !== "F" || caseFin !== "I"){
-            alert("Please rotate the exit tile so the level can be finished");
-            return;
+        if(caseFin === "F" || caseFin === "I"){
+            submittedGrid[80] = "C";
         }
-        else{ 
-            if(caseFin === "F" || caseFin === "I"){
-                submittedGrid[48] = "C";
-            }
-            else{
-                submittedGrid[48] = "B"
-            }
-            for(let i = 0; i<submittedGrid.length;i++){
-                sentGrid+=submittedGrid[i];
-            }
-            gridInput.value = sentGrid
+        else if(caseFin === "G" || caseFin === "E"){
+            submittedGrid[80] = "B"
         }
+        for(let i = 0; i<submittedGrid.length;i++){
+            sentGrid+=submittedGrid[i];
+        }
+        gridInput.value = sentGrid
     }
 })

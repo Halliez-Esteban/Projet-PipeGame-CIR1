@@ -211,15 +211,15 @@ if(!isset($_SESSION["name"])){
                 <br>
                 <div>Rails</div>
                 <button id="rastraight"><img src="pictures/rail_droit.png"></button>
-                <button id="raturn"><img src="pictures/rail_courbe.png"></button>
+                <button id="raturn"><img src="pictures/rail_courbe_1.png"></button>
                 <br><br>
                 <div>Water</div>
-                <button id="wstraight"><img src="pictures/eau_droit.png"></button>
-                <button id="wturn"><img src="pictures/eau_courbe.png"></button>
+                <button id="wstraight"><img src="pictures/eau_droit_plein.png"></button>
+                <button id="wturn"><img src="pictures/eau_courbe_plein.png"></button>
                 <br><br>
                 <div>Redstone</div>
-                <button id="restraight"><img src="pictures/redstone_droit.png"></button>
-                <button id="return"><img src="pictures/redstone_courbe.png"></button>
+                <button id="restraight"><img src="pictures/redstone_droit_plein.png"></button>
+                <button id="return"><img src="pictures/redstone_courbe_plein.png"></button>
                 <br><br>
                 <button id="clear">Delete all tiles placed</button>
                 <br><br>
