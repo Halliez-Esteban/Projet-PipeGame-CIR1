@@ -277,16 +277,23 @@
                      
                 else
                     {  
-                        echo '<form method = "post" action="" class="form_game">';  
+                        if($size==5){
+                            echo '<form method = "post" action="" class="form_game">';  
+                        }
+                        else if($size==7){
+                            echo '<form method = "post" action="" class="form_game2">';  
+                        }
+
+                        else if($size==9){
+                            echo '<form method = "post" action="" class="form_game3">';  
+                        }
                         for($i=0;$i<($size*$size +2*$size);$i++)
                         {
                             $file=fopen("Plomber.txt","r");
                             fseek($file, $i);
                             $char=fgetc($file);
                             //affichage pour chaque type de tuyau
-                            if($j%($size)==0){
-                                echo "<br>";
-                            }
+    
                             if($char=="A") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_haut.png'> </button>";
                             if($char=="B") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_droite.png'> </button>";
                             if($char=="C") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_bas.png'> </button>";
