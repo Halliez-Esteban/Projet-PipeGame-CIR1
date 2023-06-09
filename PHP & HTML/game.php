@@ -31,6 +31,7 @@
                     <li><a class="score" href="score.php">SCORE</a></li>
                     <li><a class="theme" href="editor.php">EDITOR</a> </li>
                     <?php
+                    if(!isset($_COOKIE["nbcoup"])) setcookie("nbcoup","0",time()+3600*7*24);
                     if(isset($_SESSION["login"])){
                         echo'<li><a class="login" href="logout.php">LOGOUT</a></li>';
                     }
@@ -316,6 +317,7 @@
                                 fwrite($file,$coord);
                                 fclose($file);
                                 exec("exe_files\\Turn_".$difficulty.".exe");
+                                setcookie("nbcoup",$_COOKIE["nbcoup"]+1,time()+3600*24*7);
                                 header("Refresh:0");
                             }
                         }
@@ -325,9 +327,10 @@
                         <form method="post" action="">
         
                             <legend>Number of tiles rotated</legend>
-                            <div id="nbrota">
+                            <div id="nbrota">';
+                        echo $_COOKIE["nbcoup"];
+                        echo '
                             </div>
-        
                             <input type="submit" name="reset" id="reset" value="RESET"/>
                             <input type="submit" name="newgame" id="newgame" value="NEW GAME"/>
                             <button id="demoverif" onclick="return false">SOLVE</button>
