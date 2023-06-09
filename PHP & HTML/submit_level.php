@@ -8,6 +8,7 @@ if(isset($_POST["submit"])&& isset($_POST["grid"])){
             $file=fopen("Coord.txt","r");
             $char=fgetc($file);
             if($char==1){
+                exec("Melange_Easy.exe");
                 $reqSQL = "INSERT INTO user_made_lvls VALUES(id, 'easy', ?, ?)";
                 $req = $conn->prepare($reqSQL);
                 $req->execute(array($_SESSION["id"], $grid));
@@ -22,6 +23,7 @@ if(isset($_POST["submit"])&& isset($_POST["grid"])){
                 $file=fopen("Coord.txt","r");
                 $char=fgetc($file);
                     if($char== 1){
+                    exec("Melange_Medium.exe");
                     $reqSQL = "INSERT INTO user_made_lvls VALUES(id, 'medium', ?, ?)";
                     $req = $conn->prepare($reqSQL);
                     $req->execute(array($_SESSION["id"], $grid));
@@ -35,6 +37,7 @@ if(isset($_POST["submit"])&& isset($_POST["grid"])){
                 $file=fopen("Coord.txt","r");
                 $char=fgetc($file);
                     if($char==1){
+                    exec("Melange_Hard.exe");
                     $reqSQL = "INSERT INTO user_made_lvls VALUES(id, 'hard', ?, ?)";
                     $req = $conn->prepare($reqSQL);
                     $req->execute(array($_SESSION["id"], $grid));
