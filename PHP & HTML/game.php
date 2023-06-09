@@ -31,7 +31,7 @@
                     <li><a class="score" href="score.php">SCORE</a></li>
                     <li><a class="theme" href="editor.php">EDITOR</a> </li>
                     <?php
-                    if(isset($_SESSION["login"])){
+                    if(isset($_SESSION["name"])){
                         echo'<li><a class="login" href="logout.php">LOGOUT</a></li>';
                     }
                     else{
