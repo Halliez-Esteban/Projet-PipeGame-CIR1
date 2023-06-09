@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <title>MayneKraft 2.0</title>
         <script src="demo.js" defer></script>
-        <link rel="stylesheet" type="text/css" href="CSS/game.cs">
+        <link rel="stylesheet" type="text/css" href="CSS/game.css">
     </head>
     <?php if (isset($error)): ?>
         <div class="error"><?php echo $error; ?></div>
@@ -273,6 +273,7 @@
                                             setcookie("difficulty", "", time()-3600);
                                             setcookie("mode", "", time()-3600);
                                             fclose($file);
+                                            header("Refresh:0");
                                         }
                                     }
                                 
