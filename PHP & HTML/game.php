@@ -319,6 +319,22 @@
                                 header("Refresh:0");
                             }
                         }
+
+                        echo'
+                        <section class="menu">
+                        <form method="post" action="">
+        
+                            <legend>Number of tiles rotated</legend>
+                            <div id="nbrota">
+                            </div>
+        
+                            <input type="submit" name="reset" id="reset" value="RESET"/>
+                            <input type="submit" name="newgame" id="newgame" value="NEW GAME"/>
+                            <button id="demoverif" onclick="return false">SOLVE</button>
+                        </form>
+                        
+                    </section>
+                    </section>';
                     }
             }
         }

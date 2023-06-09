@@ -145,6 +145,23 @@ top:400px;
   margin-left:100px;
 }
 
+.victory{
+  height:400px;
+}
+
+
+
+.Game h1{
+  position:absolute;
+  left: 50%; /* à 50%/50% du parent référent */
+  transform: translate(-50%);
+  top:50px;
+  color:white;
+  font-size:25px;
+  margin:auto;
+  margin:auto;
+}
+
 .selection{
 /*background-image: url(../pictures/charbon.jpg);*/
 background-color: white;
