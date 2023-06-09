@@ -46,7 +46,9 @@
 
         <main>
         <?php
-        $nbcoup=0;
+        if(!isset($_COOKIE["nbcoup"])){
+        setcookie("nbcoup","0",time()+3600*24*7);
+        }
         if(!isset($_POST["level"]) && !isset($_COOKIE["difficulty"]) && !isset($_POST["mode"])){
             echo'
         <section class="selection">
@@ -102,6 +104,10 @@
             }
             else{
                 echo "Aucun niveau n'a été trouvé";
+                setcookie("mode", '',time()-3600);
+                setcookie("difficulty",'',time()-3600);
+                sleep(3);
+                header("game.php");
             }
             if(isset($_POST["level"])){
                 $file=fopen("Plomber.txt");
@@ -155,6 +161,8 @@
             }
             else{
                 echo "Aucun niveau n'a été trouvé";
+                setcookie("difficulty",'',time()-3600);
+                setcookie("mode",'',time()-3600);
             }
         }
 
@@ -212,7 +220,7 @@
 
             if(isset($_COOKIE["difficulty"]))
             {   
-                if((isset($_COOKIE["mode"]) && ($_COOKIE["mode"]=="community" || $_COOKIE["mode"]=="admin"))){
+                if((isset($_COOKIE["mode"]) && ($_COOKIE["mode"]=="community" || $_COOKIE["mode"]=="admin")) && isset($_POST["level"])){
                     $requete="SELECT * FROM user_made_lvls WHERE id='".$_POST["level"]."'";
                     $resultat=$conn->query($requete);
                 if(mysqli_num_rows($resultat) > 0){
@@ -252,7 +260,6 @@
 
                     }
                 }
-                    $file=fopen("Plomber.txt","r");
                     if(isset($size)){
                         $j=0;
                         ?>
@@ -264,7 +271,7 @@
                                     $char=fgetc($file);
                                     if($char=="1"){
                                         $score=0;
-                                        $score=($size*$size)-$nbcoup;
+                                        $score=($size*$size)-$_COOKIE["nbcoup"];
                                         echo "<h1>Victoire ! Votre score est de".$score."</h1>";
                                         echo "<form method='post action=''>
                                          <input type='submit' name='back' id='back' value='Retour au lobby'>
@@ -303,7 +310,7 @@
                         fclose($file);
                         echo "</form>";
                         if(isset($_POST['button'])){
-                            $nbcoup++;
+                            setcookie("nbcoup",$_COOKIE["nbcoup"]+1,time()+3600*24*7);
                             $case=$_POST['button'];
                             $file=fopen("Coord.txt","w");
                             if(!$file){
@@ -319,6 +326,22 @@
                                 header("Refresh:0");
                             }
                         }
+                        echo'
+                        <section class="menu">
+                        <form method="post" action="">
+                            <legend>Number of tiles rotated</legend>
+                            <div id="nbrota">';
+                                echo $_COOKIE["nbcoup"];
+                                echo'
+                            </div>
+        
+                            <input type="submit" name="reset" id="reset" value="RESET"/>
+                            <input type="submit" name="newgame" id="newgame" value="NEW GAME"/>
+                            <button id="demoverif" onclick="return false">SOLVE</button>
+                        </form>
+                        
+                    </section>
+                    </section>';
                     }
             }
         }
