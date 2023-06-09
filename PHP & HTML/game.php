@@ -31,7 +31,7 @@
                     <li><a class="score" href="score.php">SCORE</a></li>
                     <li><a class="theme" href="editor.php">EDITOR</a> </li>
                     <?php
-                    if(isset($_SESSION["name"])){
+                    if(isset($_SESSION["login"])){
                         echo'<li><a class="login" href="logout.php">LOGOUT</a></li>';
                     }
                     else{
@@ -46,6 +46,7 @@
 
         <main>
         <?php
+        $nbcoup=0;
         if(!isset($_POST["level"]) && !isset($_COOKIE["difficulty"]) && !isset($_POST["mode"])){
             echo'
         <section class="selection">
@@ -250,13 +251,36 @@
                         $decor="eau";
 
                     }
+                }
                     $file=fopen("Plomber.txt","r");
                     if(isset($size)){
                         $j=0;
                         ?>
                         <form method = 'post' action=''>
                         <?php
+                            //vérification victoire
+                            exec("exe_files\\Is_Game_End_".$difficulty.".exe");
+                            $file=fopen("Coord.txt","r");
+                                    $char=fgetc($file);
+                                    if($char=="1"){
+                                        $score=0;
+                                        $score=($size*$size)-$nbcoup;
+                                        echo "<h1>Victoire ! Votre score est de".$score."</h1>";
+                                        echo "<form method='post action=''>
+                                         <input type='submit' name='back' id='back' value='Retour au lobby'>
+                                         </form>";
+                                        if(isset($_POST['back'])){
+                                            setcookie("difficulty", "", time()-3600);
+                                            setcookie("mode", "", time()-3600);
+                                            fclose($file);
+                                        }
+                                    }
+                                
+                        else{     
+
                         for($i=0;$i<($size*$size +2*$size);$i++){
+                            $file=fopen("Plomber.txt","r");
+
                             fseek($file, $i);
                             $char=fgetc($file);
                             //affichage pour chaque type de tuyau
@@ -275,20 +299,16 @@
                             if($char=="J") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_4.png'> </button>";
                             if($char=="A" || $char=="B" || $char=="C" || $char=="D" || $char=="E" || $char=="F" || $char=="G" || $char=="H" || $char=="I" || $char=="J") $j++;
                         }
-                        //fclose($file);
+                        fclose($file);
                         echo "</form>";
-                        echo "test 0";
-                        var_dump($_POST);
                         if(isset($_POST['button'])){
-                            echo "test1";
-
+                            $nbcoup++;
                             $case=$_POST['button'];
                             $file=fopen("Coord.txt","w");
                             if(!$file){
                                 echo "Erreur d'ouverture du fichier";
                             }
                             else{
-                                echo "test2";
                                 $y=($case)%($size);
                                 $x=floor($case/$size);
                                 $coord=$x." ".$y;
@@ -296,43 +316,14 @@
                                 fclose($file);
                                 exec("exe_files\\Turn_".$difficulty.".exe");
                                 header("Refresh:0");
-                                exec("exe_files\\Is_Game_End_".$difficulty.".exe");
-                                echo "test";
-                                $file=fopen("Coord.txt","r");
-                                if($file){
-                                    $char=fgetc($file);
-                                    if($char=="1"){
-                                        echo "<p>Oui</p>";
-                                        if(isset($_POST['back'])){
-                                            setcookie("difficulty", "", time()-3600);
-                                            setcookie("mode", "", time()-3600);
-                                        }
-                                        
-                                        for($i=0;$i<$size*$size+$size*2;$i++){
-                                            fseek($file, $i);
-                                            $char=fgetc($file);
-                                            if($char=="A") echo "<img src='pictures/".$decor."_droit_verti.png'>";
-                                            if($char=="B") echo "<img src='pictures/".$decor."_droit_horiz.png'>";
-                                            if($char=="C") echo "<img src='pictures/".$decor."_droit_verti.png'>";
-                                            if($char=="D") echo "<img src='pictures/".$decor."_droit_horiz.png'>";
-                                            if($char=="E") echo "<img src='pictures/".$decor."_droit_horiz.png'>";
-                                            if($char=="F") echo "<img src='pictures/".$decor."_droit_verti.png'>";
-                                            if($char=="G") echo "<img src='pictures/".$decor."_courbe_1.png'>";
-                                            if($char=="H") echo "<img src='pictures/".$decor."_courbe_2.png'>";
-                                            if($char=="I") echo "<img src='pictures/".$decor."_courbe_3.png'>";
-                                            if($char=="J") echo "<img src='pictures/".$decor."_courbe_4.png'>";
-                                            if($char=="A" || $char=="B" || $char=="C" || $char=="D" || $char=="E" || $char=="F" || $char=="G" || $char=="H" || $char=="I" || $char=="J") $j++;
-                                        }
-
-                                    }
-                                    fclose($file);
-                                }
                             }
                         }
                     }
-            
-                }
             }
+        }
+            
+                
+            
             
 
         
