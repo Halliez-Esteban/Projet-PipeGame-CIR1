@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <title>MayneKraft 2.0</title>
         <script src="demo.js" defer></script>
-        <link rel="stylesheet" type="text/css" href="CSS/game.css">
+        <link rel="stylesheet" type="text/css" href="CSS/game.cs">
     </head>
     <?php if (isset($error)): ?>
         <div class="error"><?php echo $error; ?></div>
@@ -46,7 +46,7 @@
 
         <main>
         <?php
-        if(!isset($_POST["level"])){
+        if(!isset($_POST["level"]) && !isset($_COOKIE["difficulty"]) && !isset($_POST["mode"])){
             echo'
         <section class="selection">
         <div class="gameselect">
@@ -71,9 +71,20 @@
                 echo '</div>';
                 setcookie("mode", "admin", time()+3600, "/");
         }
-        if(isset($_POST["easy"])) $difficulty="easy";
-        if(isset($_POST["medium"])) $difficulty="medium";
-        if(isset($_POST["hard"])) $difficulty="hard";
+        if(isset($_POST["easy"])) {
+            $difficulty="easy";
+            setcookie("difficulty", "easy", time()+3600*24*7);
+        }
+
+        if(isset($_POST["medium"])) {
+            $difficulty="medium";
+            setcookie("difficulty", "medium", time()+3600*24*7);
+        }
+        if(isset($_POST["hard"])) {
+            $difficulty="hard";
+            setcookie("difficulty", "hard", time()+3600*24*7);
+        }
+
 
         if(isset($difficulty) && (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="admin")){
             $requete="SELECT * FROM levels WHERE difficulty = '$difficulty'"; //récupération des niveaux admins
@@ -113,9 +124,18 @@
                 echo '</div>';
         }
 
-        if(isset($_POST["easy"])) $difficulty="easy";
-        if(isset($_POST["medium"])) $difficulty="medium";
-        if(isset($_POST["hard"])) $difficulty="hard";
+        if(isset($_POST["easy"])){
+            $difficulty="easy";
+            setcookie("difficulty", "easy", time()+3600*24*7);
+        }
+        if(isset($_POST["medium"])){
+            $difficulty="medium";
+            setcookie("difficulty", "medium", time()+3600*24*7);
+        }
+        if(isset($_POST["hard"])) {
+            $difficulty="hard";
+            setcookie("difficulty", "hard", time()+3600*24*7);
+        }
             
         if(isset($difficulty) &&(isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="community")){
             $requete="SELECT * FROM user_made_lvls WHERE difficulty = '$difficulty'"; //récupération des niveaux admins
@@ -156,23 +176,27 @@
             if(isset($_POST["easy"]) && (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
                 $size=5;
                 exec("exe_files\\generation_easy.exe");
-                $file=fopen("Plomber.txt","r");
-                $test=fread($file,filesize("Plomber.txt"));
-                echo $test;
+
                 $gameready=true;
                 setcookie("difficulty", "easy", time()+3600*24*7);
+                header("Refresh:0");
+
 
             }
-            if(isset($_POST["medium"])&& (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
+            if(isset($_POST["medium"]) && (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
                 $size=7;
                 exec("exe_files\\generation_medium.exe");
                 $gameready=true;
                 setcookie("difficulty", "medium", time()+3600*24*7);
+                header("Refresh:0");
+
             }
-            if(isset($_POST["hard"])&& (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
+            if(isset($_POST["hard"]) && (isset($_COOKIE["mode"]) && $_COOKIE["mode"]=="random")){
                 $size=9;
                 exec("exe_files\\generation_hard.exe");
                 setcookie("difficulty", "hard", time()+3600*24*7);
+                header("Refresh:0");
+
             } 
 
             echo'
@@ -185,12 +209,13 @@
 
 
 
-            if(isset($_POST['level']))
-            {
-                $requete="SELECT * FROM user_made_lvls WHERE id='".$_POST["level"]."'";
-                $resultat=$conn->query($requete);
+            if(isset($_COOKIE["difficulty"]))
+            {   
+                if((isset($_COOKIE["mode"]) && ($_COOKIE["mode"]=="community" || $_COOKIE["mode"]=="admin"))){
+                    $requete="SELECT * FROM user_made_lvls WHERE id='".$_POST["level"]."'";
+                    $resultat=$conn->query($requete);
                 if(mysqli_num_rows($resultat) > 0){
-                    /* on écrit dans le Plumber.txt la grid du niveau <choisi></choisi>*/
+                    /* on écrit dans le Plumber.txt la grid du niveau choisi*/
                     $row = mysqli_fetch_assoc($resultat);
                     $file=fopen("Plomber.txt","w");
                     if(!$file){
@@ -201,31 +226,30 @@
                         fclose($file);
                         $gameready=true;
                     }
+                }
                 echo '</section>';
-            }
+                }
                 echo"
-            <section class='Game'>
-                <form method='post' action=''>";
-                
-                $finished=false;
+            <section class='Game'>";
                 if(isset($_COOKIE["difficulty"])){
-                    echo exec("exe_files\\IsGameEnd.exe");
                     if($_COOKIE["difficulty"]=="easy"){
                         $difficulty="Easy";
                         $size=5;
                         $decor="rail";
+
                     }
                     if($_COOKIE["difficulty"]=="medium"){
                         $difficulty="Medium";
                         $size=7;
                         $decor="redstone";
+
                     }
                     if($_COOKIE["difficulty"]=="hard"){
                         $difficulty="Hard";
                         $size=9;
                         $decor="eau";
+
                     }
-                    echo '</form>';
                     $file=fopen("Plomber.txt","r");
                     if(isset($size)){
                         $j=0;
@@ -239,10 +263,10 @@
                             if($j%($size)==0){
                                 echo "<br>";
                             }
-                            if($char=="A") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_verti.png'> </button>";
-                            if($char=="B") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_verti.png'> </button>";
-                            if($char=="C") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_horiz.png'> </button>";
-                            if($char=="D") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_horiz.png'> </button>";
+                            if($char=="A") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_haut.png'> </button>";
+                            if($char=="B") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_droite.png'> </button>";
+                            if($char=="C") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_bas.png'> </button>";
+                            if($char=="D") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_depart_fin_gauche.png'> </button>";
                             if($char=="E") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_horiz.png'> </button>";
                             if($char=="F") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_droit_verti.png'> </button>";
                             if($char=="G") echo "<button type='submit' class='case' name='button' value='".$j."'> <img src='pictures/".$decor."_courbe_1.png'> </button>";
@@ -253,14 +277,18 @@
                         }
                         //fclose($file);
                         echo "</form>";
-
+                        echo "test 0";
+                        var_dump($_POST);
                         if(isset($_POST['button'])){
+                            echo "test1";
+
                             $case=$_POST['button'];
                             $file=fopen("Coord.txt","w");
                             if(!$file){
                                 echo "Erreur d'ouverture du fichier";
                             }
                             else{
+                                echo "test2";
                                 $y=($case)%($size);
                                 $x=floor($case/$size);
                                 $coord=$x." ".$y;
@@ -268,10 +296,36 @@
                                 fclose($file);
                                 exec("exe_files\\Turn_".$difficulty.".exe");
                                 header("Refresh:0");
-                                if(exec("exe_files\\IsGameEnd.exe")=="1"){
-                                    setcookie("mode","",time()-3600);
-                                    setcookie("difficulty","",time()-3600);
-                                    echo "<script>alert('You won !');</script>";
+                                exec("exe_files\\Is_Game_End_".$difficulty.".exe");
+                                echo "test";
+                                $file=fopen("Coord.txt","r");
+                                if($file){
+                                    $char=fgetc($file);
+                                    if($char=="1"){
+                                        echo "<p>Oui</p>";
+                                        if(isset($_POST['back'])){
+                                            setcookie("difficulty", "", time()-3600);
+                                            setcookie("mode", "", time()-3600);
+                                        }
+                                        
+                                        for($i=0;$i<$size*$size+$size*2;$i++){
+                                            fseek($file, $i);
+                                            $char=fgetc($file);
+                                            if($char=="A") echo "<img src='pictures/".$decor."_droit_verti.png'>";
+                                            if($char=="B") echo "<img src='pictures/".$decor."_droit_horiz.png'>";
+                                            if($char=="C") echo "<img src='pictures/".$decor."_droit_verti.png'>";
+                                            if($char=="D") echo "<img src='pictures/".$decor."_droit_horiz.png'>";
+                                            if($char=="E") echo "<img src='pictures/".$decor."_droit_horiz.png'>";
+                                            if($char=="F") echo "<img src='pictures/".$decor."_droit_verti.png'>";
+                                            if($char=="G") echo "<img src='pictures/".$decor."_courbe_1.png'>";
+                                            if($char=="H") echo "<img src='pictures/".$decor."_courbe_2.png'>";
+                                            if($char=="I") echo "<img src='pictures/".$decor."_courbe_3.png'>";
+                                            if($char=="J") echo "<img src='pictures/".$decor."_courbe_4.png'>";
+                                            if($char=="A" || $char=="B" || $char=="C" || $char=="D" || $char=="E" || $char=="F" || $char=="G" || $char=="H" || $char=="I" || $char=="J") $j++;
+                                        }
+
+                                    }
+                                    fclose($file);
                                 }
                             }
                         }
