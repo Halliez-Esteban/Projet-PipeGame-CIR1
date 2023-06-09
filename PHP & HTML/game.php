@@ -104,6 +104,10 @@
             }
             else{
                 echo "Aucun niveau n'a été trouvé";
+                setcookie("mode", '',time()-3600);
+                setcookie("difficulty",'',time()-3600);
+                sleep(3);
+                header("game.php");
             }
             if(isset($_POST["level"])){
                 $file=fopen("Plomber.txt");
@@ -157,6 +161,8 @@
             }
             else{
                 echo "Aucun niveau n'a été trouvé";
+                setcookie("difficulty",'',time()-3600);
+                setcookie("mode",'',time()-3600);
             }
         }
 
@@ -214,7 +220,7 @@
 
             if(isset($_COOKIE["difficulty"]))
             {   
-                if((isset($_COOKIE["mode"]) && ($_COOKIE["mode"]=="community" || $_COOKIE["mode"]=="admin"))){
+                if((isset($_COOKIE["mode"]) && ($_COOKIE["mode"]=="community" || $_COOKIE["mode"]=="admin")) && isset($_POST["level"])){
                     $requete="SELECT * FROM user_made_lvls WHERE id='".$_POST["level"]."'";
                     $resultat=$conn->query($requete);
                 if(mysqli_num_rows($resultat) > 0){
