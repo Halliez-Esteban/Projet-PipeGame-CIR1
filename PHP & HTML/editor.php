@@ -22,7 +22,14 @@ if(!isset($_SESSION["name"])){
                     <li><a class="accueil" href="accueil.php">HOME</a></li>
                     <li><a class="score" href="score.php">SCORE</a></li>
                     <li><a class="theme" href="editor.php">EDITOR</a> </li>
-                    <li><a class="login" href="logout.php">LOGOUT</a></li>
+                    <?php
+                    if(isset($_SESSION["login"])){
+                        echo'<li><a class="login" href="logout.php">LOGOUT</a></li>';
+                    }
+                    else{
+                        echo'<li><a class="login" href="login_form.php">LOGIN</a></li>';
+                    }
+                    ?>
                     <li><a class="who" href="about.php">ABOUT US</a></li>
                 </ul>
             </nav>  
@@ -203,16 +210,16 @@ if(!isset($_SESSION["name"])){
                 <div>Add a tile</div>
                 <br>
                 <div>Rails</div>
-                <button id="rastraight"><img src="pictures/rail_droit_verti.png"></button>
+                <button id="rastraight"><img src="pictures/rail_droit.png"></button>
                 <button id="raturn"><img src="pictures/rail_courbe_1.png"></button>
                 <br><br>
                 <div>Water</div>
-                <button id="wstraight"><img src="pictures/eau_droit_plein_verti.png"></button>
-                <button id="wturn"><img src="pictures/eau_courbe_plein_1.png"></button>
+                <button id="wstraight"><img src="pictures/eau_droit_plein.png"></button>
+                <button id="wturn"><img src="pictures/eau_courbe_plein.png"></button>
                 <br><br>
                 <div>Redstone</div>
-                <button id="restraight"><img src="pictures/redstone_droit_plein_verti.png"></button>
-                <button id="return"><img src="pictures/redstone_courbe_plein_1.png"></button>
+                <button id="restraight"><img src="pictures/redstone_droit_plein.png"></button>
+                <button id="return"><img src="pictures/redstone_courbe_plein.png"></button>
                 <br><br>
                 <button id="clear">Delete all tiles placed</button>
                 <br><br>

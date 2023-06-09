@@ -53,15 +53,10 @@ bool isCorner(Pipe* pipe) {
     return false;
 }
 
-DoubleReturn* TakeNextPipe (Pipe* currentPipe, Pipe* previousPipe, Game* game){
+void TakeNextPipe(Pipe* currentPipe, Pipe* previousPipe, Game* game) {
     *previousPipe = *currentPipe;
     int x = currentPipe->x;
     int y = currentPipe->y;
-    DoubleReturn* var = (DoubleReturn*)malloc(2 * sizeof(Pipe));
-    if (var == NULL) {
-        printf("Allocation échouée");
-        return var;
-    }
     if (currentPipe->direction[UP] == 1 && previousPipe->previous[UP]!=1 && y!=0) {
         currentPipe = game->tab[x][y-1];
         currentPipe->previous[2] = 1;
@@ -78,16 +73,7 @@ DoubleReturn* TakeNextPipe (Pipe* currentPipe, Pipe* previousPipe, Game* game){
         currentPipe = game->tab[x - 1][y];
         currentPipe->previous[1] = 1;
     }
-    else {
-        currentPipe->x = -1;
-        var->previousPipe = previousPipe;
-        var->currentPipe = currentPipe;
-        return var;
-    }
-    
-    var->previousPipe=previousPipe;
-    var->currentPipe=currentPipe;
-    return var;
+    else currentPipe->x = -1;
 }
 
 /*

@@ -213,7 +213,7 @@ for(let i = 0; i < cases5.length; i++){
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
-                        if(src === "pictures/rail_droit_verti.png"){
+                        if(src === "pictures/rail_droit.png"){
                             submittedGrid[i] = "F";
                         }
                         else{
@@ -223,7 +223,7 @@ for(let i = 0; i < cases5.length; i++){
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
-                        if(src === "pictures/rail_droit_verti.png"){
+                        if(src === "pictures/rail_droit.png"){
                             submittedGrid[i] = "E";
                         }
                         else{
@@ -232,7 +232,7 @@ for(let i = 0; i < cases5.length; i++){
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
-                        if(src === "pictures/rail_droit_verti.png"){
+                        if(src === "pictures/rail_droit.png"){
                             submittedGrid[i] = "F";
                         }
                         else{
@@ -241,7 +241,7 @@ for(let i = 0; i < cases5.length; i++){
                     }
                     else{
                         image.classList.add("rotate1");
-                        if(src === "pictures/rail_droit_verti.png"){
+                        if(src === "pictures/rail_droit.png"){
                             submittedGrid[i] = "E";
                         }
                         else{
@@ -252,7 +252,7 @@ for(let i = 0; i < cases5.length; i++){
             }
             else if(selectedTile === "rails"){
                 let image = document.createElement("img");
-                image.src = "pictures/rail_droit_verti.png";
+                image.src = "pictures/rail_droit.png";
                 image.classList.add("img5");
                 if(cases5[i].children !== null){
                     while(cases5[i].firstChild){
@@ -300,7 +300,7 @@ for(let i = 0; i < cases7.length; i++){
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
-                        if(src === "pictures/eau_droit_plein_verti.png"){
+                        if(src === "pictures/eau_droit_plein.png"){
                             submittedGrid[i] = "F";
                         }
                         else{
@@ -310,7 +310,7 @@ for(let i = 0; i < cases7.length; i++){
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
-                        if(src === "pictures/eau_droit_plein_verti.png"){
+                        if(src === "pictures/eau_droit_plein.png"){
                             submittedGrid[i] = "E";
                         }
                         else{
@@ -319,7 +319,7 @@ for(let i = 0; i < cases7.length; i++){
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
-                        if(src === "pictures/eau_droit_plein_verti.png"){
+                        if(src === "pictures/eau_droit_plein.png"){
                             submittedGrid[i]= "F";
                         }
                         else{
@@ -328,7 +328,7 @@ for(let i = 0; i < cases7.length; i++){
                     }
                     else{
                         image.classList.add("rotate1");
-                        if(src === "pictures/eau_droit_plein_verti.png"){
+                        if(src === "pictures/eau_droit_plein.png"){
                             submittedGrid[i] = "E";
                         }
                         else{
@@ -339,7 +339,7 @@ for(let i = 0; i < cases7.length; i++){
             }
             else if(selectedTile === "waters"){
                 let image = document.createElement("img");
-                image.src = "pictures/eau_droit_plein_verti.png";
+                image.src = "pictures/eau_droit_plein.png";
                 image.classList.add("img7");
                 if(cases7[i].children !== null){
                     while(cases7[i].firstChild){
@@ -357,7 +357,7 @@ for(let i = 0; i < cases7.length; i++){
             }
             else if(selectedTile === "watert"){
                 let image = document.createElement("img");
-                image.src = "pictures/eau_courbe_plein_1.png";
+                image.src = "pictures/eau_courbe_plein.png";
                 image.classList.add("img7");
                 if(cases7[i].children !== null){
                     while(cases7[i].firstChild){
@@ -389,7 +389,7 @@ for(let i = 0; i < cases9.length; i++){
                     if(image.classList.contains("rotate1")){
                         image.classList.remove("rotate1");
                         image.classList.add("rotate2");
-                        if(src === "pictures/redstone_droit_plein_verti.png"){
+                        if(src === "pictures/redstone_droit_plein.png"){
                             submittedGrid[i] = "F";
                         }
                         else{
@@ -399,7 +399,7 @@ for(let i = 0; i < cases9.length; i++){
                     else if(image.classList.contains("rotate2")){
                         image.classList.remove("rotate2");
                         image.classList.add("rotate3");
-                        if(src === "pictures/redstone_droit_plein_verti.png"){
+                        if(src === "pictures/redstone_droit_plein.png"){
                             submittedGrid[i] = "E";
                         }
                         else{
@@ -408,7 +408,7 @@ for(let i = 0; i < cases9.length; i++){
                     }
                     else if(image.classList.contains("rotate3")){
                         image.classList.remove("rotate3");
-                        if(src === "pictures/redstone_droit_plein_verti.png"){
+                        if(src === "pictures/redstone_droit_plein.png"){
                             submittedGrid[i] = "F";
                         }
                         else{
@@ -417,7 +417,7 @@ for(let i = 0; i < cases9.length; i++){
                     }
                     else{
                         image.classList.add("rotate1");
-                        if(src === "pictures/redstone_droit_plein_verti.png"){
+                        if(src === "pictures/redstone_droit_plein.png"){
                             submittedGrid[i] = "E";
                         }
                         else{
@@ -428,7 +428,7 @@ for(let i = 0; i < cases9.length; i++){
             }
             else if(selectedTile === "reds"){
                 let image = document.createElement("img");
-                image.src = "pictures/redstone_droit_plein_verti.png";
+                image.src = "pictures/redstone_droit_plein.png";
                 image.classList.add("img9");
                 if(cases9[i].children !== null){
                     while(cases9[i].firstChild){
@@ -446,7 +446,7 @@ for(let i = 0; i < cases9.length; i++){
             }
             else if(selectedTile === "redt"){
                 let image = document.createElement("img");
-                image.src = "pictures/redstone_courbe_plein_1.png";
+                image.src = "pictures/redstone_courbe_plein.png";
                 image.classList.add("img9");
                 if(cases9[i].children !== null){
                     while(cases9[i].firstChild){
@@ -489,7 +489,7 @@ buttonreds.addEventListener("click", ()=>{
         buttonredt.classList.remove("selected");
     }
     selectedTile = "reds";
-    buttonreds.classList.add("selected");
+    buttonreds.classList.remove("selected");
     buttonCancel.removeAttribute("disabled");
 });
 
@@ -498,7 +498,7 @@ buttonredt.addEventListener("click", ()=>{
         buttonreds.classList.remove("selected");
     }
     selectedTile = "redt";
-    buttonredt.classList.add("selected");
+    buttonredt.classList.remove("selected");
     buttonCancel.removeAttribute("disabled");
 });
 
@@ -661,11 +661,11 @@ buttonsubmit.addEventListener("click", ()=>{
     if(caseDebut === "I" || caseDebut === "E"){
         submittedGrid[0] = "D";
     }
-    else if(caseDebut === "F" || caseDebut === "G"){
+    else if(caseDebut === "G" || caseDebut === "F"){
         submittedGrid[0] = "A"
     }
     if(activeGrid === grid5){
-        let caseFin = submittedGrid[24];
+        let caseFin = submittedGrid[24]; 
         if(caseFin === "F" || caseFin === "I"){
             submittedGrid[24] = "C";
         }
@@ -677,7 +677,7 @@ buttonsubmit.addEventListener("click", ()=>{
         }
         gridInput.value = sentGrid
     }
-    else if(activeGrid === grid7){
+    else if(activeGrid === "grid7"){
         let caseFin = submittedGrid[48];
         if(caseFin === "F" || caseFin === "I"){
             submittedGrid[48] = "C";
@@ -690,12 +690,12 @@ buttonsubmit.addEventListener("click", ()=>{
         }
         gridInput.value = sentGrid
     }
-    else if(activeGrid === grid9){
+    else{
         let caseFin = submittedGrid[80];
         if(caseFin === "F" || caseFin === "I"){
             submittedGrid[80] = "C";
         }
-        else{
+        else if(caseFin === "G" || caseFin === "E"){
             submittedGrid[80] = "B"
         }
         for(let i = 0; i<submittedGrid.length;i++){
