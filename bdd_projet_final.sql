@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Jun 09, 2023 at 10:58 AM
+-- Generation Time: Jun 09, 2023 at 11:55 AM
 -- Server version: 5.7.24
 -- PHP Version: 8.0.1
 
@@ -20,6 +20,52 @@ SET time_zone = "+00:00";
 --
 -- Database: `bdd_projet_final`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `levels`
+--
+
+CREATE TABLE `levels` (
+  `lvl_id` int(11) NOT NULL,
+  `difficulty` enum('test','easy','medium','hard') NOT NULL,
+  `grid` varchar(81) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `scores`
+--
+
+CREATE TABLE `scores` (
+  `entry` int(11) NOT NULL,
+  `score` int(11) NOT NULL,
+  `lvl` int(11) NOT NULL,
+  `user` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `name` varchar(50) NOT NULL,
+  `passwd` varchar(64) NOT NULL,
+  `last_lvl_reached` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `name`, `passwd`, `last_lvl_reached`) VALUES
+(1, 'Admin', '$2y$10$1.hyOYc3pHNu9Gz95jOwCu9h4gVIdIdc7Nwt9.qoE0udYthaCFRo6', 1),
+(2, 'Yesssirrr', '$2y$10$TsM1m3A1t0XqQ5.8XMdJMO3uKAnwxCTsthvEAyFXj.pflPMNRyAfS', 1);
 
 -- --------------------------------------------------------
 
@@ -55,6 +101,26 @@ INSERT INTO `user_made_lvls` (`id`, `difficulty`, `creator_id`, `grid`) VALUES
 --
 
 --
+-- Indexes for table `levels`
+--
+ALTER TABLE `levels`
+  ADD PRIMARY KEY (`lvl_id`);
+
+--
+-- Indexes for table `scores`
+--
+ALTER TABLE `scores`
+  ADD PRIMARY KEY (`entry`),
+  ADD KEY `user` (`user`),
+  ADD KEY `lvl` (`lvl`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `user_made_lvls`
 --
 ALTER TABLE `user_made_lvls`
@@ -66,6 +132,24 @@ ALTER TABLE `user_made_lvls`
 --
 
 --
+-- AUTO_INCREMENT for table `levels`
+--
+ALTER TABLE `levels`
+  MODIFY `lvl_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `scores`
+--
+ALTER TABLE `scores`
+  MODIFY `entry` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
 -- AUTO_INCREMENT for table `user_made_lvls`
 --
 ALTER TABLE `user_made_lvls`
@@ -74,6 +158,13 @@ ALTER TABLE `user_made_lvls`
 --
 -- Constraints for dumped tables
 --
+
+--
+-- Constraints for table `scores`
+--
+ALTER TABLE `scores`
+  ADD CONSTRAINT `scores_ibfk_1` FOREIGN KEY (`user`) REFERENCES `users` (`id`),
+  ADD CONSTRAINT `scores_ibfk_2` FOREIGN KEY (`lvl`) REFERENCES `levels` (`lvl_id`);
 
 --
 -- Constraints for table `user_made_lvls`
